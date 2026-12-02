@@ -139,8 +139,8 @@ fn pages_say_what_the_python_pages_say() {
     for entry in std::fs::read_dir(&dir).unwrap() {
         let path = entry.unwrap().path();
         let name = path.file_name().unwrap().to_str().unwrap().to_string();
-        if name.ends_with("_spec.html") {
-            continue; // below
+        if !name.ends_with(".html") || name.ends_with("_spec.html") {
+            continue; // the Markdown and its figures (tests/markdown.rs); the specs below
         }
         let rs = std::fs::read_to_string(&path).unwrap();
         let py = std::fs::read_to_string(root().join("primlib/primitives").join(&name)).unwrap();

@@ -37,6 +37,7 @@ python3 -m unittest discover tests     # plain Python, no FreeCAD needed
 python3 -m primlib list                # what exports as .prim
 tools/run.sh make_docs.py              # regenerate every primitive's .html and index.html, after any change
 tools/run.sh make_docs.py box          # only the pages named (and index.html)
+cargo run --release -p primlib -- markdown   # then: each page as .md for GitHub, its drawings in figures/ (primlib docs does this itself)
 python3 tools/signoff.py               # every page's sign-off; `signoff.py box` signs off box (the user does this, not an agent)
 tools/run.sh make_rail15_spec.py       # rail15_spec.html: measures the solids, won't write if they disagree
 tools/run.sh make_topeak_rail_spec.py  # topeak_rail_spec.html, likewise
@@ -114,7 +115,7 @@ Step-by-step guides for the work here, in `.claude/skills/<name>/SKILL.md`. Clau
 - **Names follow `docs/GLOSSARY.md`:** x length (left to right), y width (front to rear), z height (up), right-handed; angles in degrees, positive anticlockwise by the right-hand rule; a path's (u, v) is width and height; depth only for how far something goes into a face. Older names that differ keep their meaning.
 - **No brands or trademarks** in names, code, comments, sheets, file names or documentation. Use the generic term (a sailboard, not a Windsurfer) unless the brand name has become the common word. The one exception is Topeak, and only in the prototype's name (`topeak_rail`, `topeak_rail_housing`) and in documentation where it refers to the rack system the rail fits.
 - **General purpose:** one general `Primitive` per file. Shared building blocks go in `core.py`; anything specific to one design stays in the project that uses it.
-- **Docs are generated:** run `tools/run.sh make_docs.py` after a change. Never edit the `.html` by hand.
+- **Docs are generated:** run `tools/run.sh make_docs.py` after a change, then `primlib markdown` (its `.md` and `figures/`, which GitHub shows; a test fails while they are out of date). Never edit the `.html` or `.md` by hand.
 - **Sign-off:** `signoff.json` records who signed off each page's document and drawing, when, and a fingerprint of what they signed. A page or drawing that changes afterwards shows as changed, on the page, in the title block (NOT APPROVED) and on the index, until signed off again. Only the user signs off: never write to `signoff.json`.
 - **Saved files need no outside code.** A primitive's result must be plain FreeCAD objects (Part, PartDesign, Sketcher, Spreadsheet, Draft), so the file recomputes in stock FreeCAD.
   - Build small chamfers into the shape: lofts through inset sections, or `Builder.beyond` cuts, as `box_edge` and `box_corner` do.

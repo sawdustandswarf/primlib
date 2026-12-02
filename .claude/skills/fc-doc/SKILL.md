@@ -31,7 +31,11 @@ Every primitive has **one documentation page**, and it describes the primitive
    and the notes of the projects that use it. One **Status** line is allowed,
    because it is current: designed, printed, fits, or in use.
 3. **Generated, never hand-edited.** `tools/run.sh make_docs.py` builds every
-   page, and `index.html`, from the primitives. Every number on the page comes
+   page, and `index.html`, from the primitives; `primlib markdown` then writes
+   each page as `<key>.md` beside it, its drawings in `figures/`, for GitHub to
+   show (`primlib docs` does both). The `.md` is made from the `.html`, so it
+   says the same; `cargo test -p primlib --test markdown` fails while one is
+   out of date. Every number on the page comes
    from the model. The spec scripts (`make_rail15_spec.py`,
    `make_topeak_rail_spec.py`) also measure the real solids, and refuse to
    write if they disagree with the parameters.
@@ -121,7 +125,8 @@ same (`primlib/primitives/<key>.py` and `prim/src/primitives/<key>.rs`).
    - `variants` and `variant_views`, `fits`, `mates` where they apply (see
      `primlib/core.py` and `Page` in `prim/src/primitive.rs`).
 4. Generate it: `tools/run.sh make_docs.py <key>` for the page in the
-   repository, and `cargo run --release -p primlib -- docs DIR` for Rust's. The
+   repository, then `cargo run --release -p primlib -- markdown` for its `.md`,
+   and `cargo run --release -p primlib -- docs DIR` for Rust's. The
    two must say the same: compare their text (headings, paragraphs, tables)
    and run `cargo test -p primlib --test docs`. A change to `params` or
    `groups` changes the `.prim` file: regenerate the fixtures

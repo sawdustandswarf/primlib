@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 672 192" width="672" role="img"><style>
+:root { --bg:#fff; --fg:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7; --panel:#f5f5f7; --solid:#9fb8d8; --edge:#2b5d9b; --axis:#c0392b; --mate:#f0c48f; --mate-edge:#b35f12; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161618; --fg:#ececf0; --muted:#9a9aa2; --line:#3a3a40; --panel:#202024; --solid:#2f4a6e; --edge:#8db4e8; --axis:#e57368; --mate:#7a4f22; --mate-edge:#f0b071; } }
+svg { background:var(--panel); color:var(--fg); font-family:system-ui, sans-serif; }
+</style><path d="M 656.00,176.00 L 16.00,176.00 L 16.00,16.00 L 656.00,16.00 L 656.00,176.00 Z" fill="var(--solid)" fill-rule="evenodd" stroke="var(--edge)" stroke-width="1.5" stroke-linejoin="round"/></svg>

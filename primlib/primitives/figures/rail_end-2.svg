@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608 452" width="608" role="img"><style>
+:root { --bg:#fff; --fg:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7; --panel:#f5f5f7; --solid:#9fb8d8; --edge:#2b5d9b; --axis:#c0392b; --mate:#f0c48f; --mate-edge:#b35f12; }
+@media (prefers-color-scheme: dark) { :root { --bg:#161618; --fg:#ececf0; --muted:#9a9aa2; --line:#3a3a40; --panel:#202024; --solid:#2f4a6e; --edge:#8db4e8; --axis:#e57368; --mate:#7a4f22; --mate-edge:#f0b071; } }
+svg { background:var(--panel); color:var(--fg); font-family:system-ui, sans-serif; }
+</style><path d="M 88.04,196.10 L 174.49,196.10 L 179.89,201.51 L 181.69,203.31 L 181.69,239.33 L 217.72,239.33 L 224.92,246.53 L 224.92,332.98 L 592.33,332.98 L 592.33,436.00 L 199.80,436.00 L 16.00,252.20 L 16.00,149.28 L 54.90,129.83 L 88.04,129.83 L 88.04,196.10 Z M 88.04,89.48 L 54.90,89.48 L 16.00,70.03 L 16.00,23.20 L 23.20,16.00 L 80.84,16.00 L 88.04,23.20 L 88.04,89.48 Z" fill="var(--solid)" fill-rule="evenodd" stroke="var(--edge)" stroke-width="1.5" stroke-linejoin="round"/></svg>

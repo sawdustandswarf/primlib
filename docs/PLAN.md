@@ -260,6 +260,13 @@ baseline, kept as test data).
     nothing more. Against the Python's pages (`cli/tests/docs.rs`): word for word, the
     measured column to 0.0005 (FreeCAD's points along a round fall up to 0.0004 short
     of its extent; the rebuilt arcs give it exactly)
+  - [x] R7e The pages as Markdown, for GitHub (2026-12-02): `primlib markdown [DIR]`
+    (`cli/src/markdown.rs`) writes each `.html` page as `.md` beside it, from the page
+    itself, so the two say the same whichever generator wrote it; each drawing an
+    `.svg` in `figures/`, with the page's palette (light and dark), a repeated
+    attribute given once (XML) and a repeated style as a class. Links between pages go
+    to the `.md`. `primlib docs` writes them too; `cli/tests/markdown.rs` fails while
+    one is out of date (`--check`)
 - [ ] R8 view4d depends on `primlib-prim`, and drops its copy. primlib stays off GitHub
   for now, so in two steps:
   - [x] R8a Locally (2026-11-18): on view4d's branch `primlib-prim` (never pushed),

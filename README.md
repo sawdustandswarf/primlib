@@ -8,7 +8,7 @@ Parametric primitives for 3D-printed parts: hinges, latches, rails, box edges an
 - **In FreeCAD** the parameters are spreadsheet aliases: edit a cell, recompute, and the part follows. The objects are plain FreeCAD (spreadsheet, sketch, Part and PartDesign), so saved files open without primlib installed.
 - **As a file:** any primitive exports as a `.prim` file ([docs/FORMAT.md](docs/FORMAT.md)) that other programs can build at any values without FreeCAD. [view4d](https://github.com/sawdustandswarf/view4d) reads them.
 
-**Documentation:** every primitive has a generated page with drawings and its parameters: **https://sawdustandswarf.github.io/primlib/** (the same pages are `index.html` and `primlib/primitives/*.html` in this repository). The plan is in [docs/PLAN.md](docs/PLAN.md).
+**Documentation:** every primitive has a generated page with drawings and its parameters: **https://sawdustandswarf.github.io/primlib/** (the same pages are `index.html` and `primlib/primitives/*.html` in this repository). To read them here on GitHub, start at **[index.md](index.md)**: each page is also Markdown beside its `.html`, its drawings in `figures/`. The plan is in [docs/PLAN.md](docs/PLAN.md).
 
 Status: a working hobby library. Parts marked *not yet printed* are untested in the real world, and the deprecated ones are on their way out.
 
@@ -233,7 +233,7 @@ In FreeCAD, `primlib.prim.replay("pin.prim", doc, "Pin")` builds a file just as 
 
    A primitive can reuse another one's declarations, like `SleeveClearance` does with `Sleeve`, or `Plate` does with `Hole`. To build one primitive inside another, map its params to the outer primitive's names and use `b.part(Inner, suffix, bind)` (as `plate.py` does with `Hole`), with `Inner.nested(...)` and `Inner.nested_checks(...)` for its names and checks. Options for the docs page: `mates`, `fits`, `variants`, `section_y`, `front_view` and `front_dims` (see `primlib/core.py`). `summary` lists (expression, note) pairs printed to the console after a build. `intro` replaces the docstring on the page, and `views` draws the shape in third-angle projection (top, front, right side), dimensioned with labelled parameters (lengths and angles), straight after the intro, with a table of those parameters.
 2. Check it records: `tools/run.sh tools/record_check.py`, then `tools/run.sh tools/replay_check.py` (its file builds the same as `make`).
-3. Run `tools/run.sh make_docs.py` to write `<key>.html` and update `index.html` (not `freecadcmd make_docs.py`: that can pick up a same-named script from another installed add-on).
+3. Run `tools/run.sh make_docs.py` to write `<key>.html` and update `index.html` (not `freecadcmd make_docs.py`: that can pick up a same-named script from another installed add-on), then `cargo run --release -p primlib -- markdown` for `<key>.md`, the page as GitHub shows it.
 
 The primitive is discovered automatically: it appears in `primlib.available()`, `primlib.make()` and the toolbar.
 

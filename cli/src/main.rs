@@ -7,6 +7,7 @@
 //!     primlib mesh KEY|FILE.prim [--set NAME=VALUE ...] [--print] -o FILE.stl|FILE.3mf
 //!     primlib baseline [-o FILE.json] [--against FILE.json]
 //!     primlib docs [DIR]
+//!     primlib markdown [DIR] [--check]
 //!     primlib fcstd KEY|FILE.prim [--set NAME=VALUE ...] [--name NAME] -o FILE.FCStd
 //!     primlib print-check KEY|FILE.prim [--set NAME=VALUE ...]
 //!         [--max-overhang 45] [--rate 15] [--density 1.27]
@@ -18,6 +19,7 @@ mod docs;
 mod draw;
 mod fcstd;
 mod figures;
+mod markdown;
 mod path_page;
 mod signoff;
 mod spec;
@@ -38,6 +40,7 @@ const USAGE: &str = "usage: primlib list
        primlib mesh KEY|FILE.prim [--set NAME=VALUE ...] [--print] -o FILE.stl|FILE.3mf
        primlib baseline [-o FILE.json] [--against FILE.json]
        primlib docs [DIR]
+       primlib markdown [DIR] [--check]
        primlib fcstd KEY|FILE.prim [--set NAME=VALUE ...] [--name NAME] -o FILE.FCStd
        primlib print-check KEY|FILE.prim [--set NAME=VALUE ...] [--max-overhang 45] [--rate 15] [--density 1.27]";
 
@@ -53,6 +56,8 @@ struct Args {
     /// `export --recipe`: a recipe or assembly as a recipe file of
     /// primitives (0.1), its names, parts and placements written out.
     recipe: bool,
+    /// `markdown --check`: say which Markdown pages are out of date, write nothing.
+    check: bool,
     /// `--against`, `--max-overhang`, `--rate`, `--density`, `--name`, `--title`.
     options: Vec<(String, String)>,
 }
@@ -84,6 +89,7 @@ fn parse(args: &[String]) -> Result<Args, Error> {
             "--print" => out.print = true,
             "--embed" => out.embed = true,
             "--recipe" => out.recipe = true,
+            "--check" => out.check = true,
             "--against" | "--max-overhang" | "--rate" | "--density" | "--name" | "--title" => {
                 let v = next(a)?;
                 out.options.push((a[2..].to_string(), v));
@@ -348,6 +354,28 @@ fn run(args: &[String]) -> Result<ExitCode, Error> {
             let root = a.target.clone().unwrap_or_else(|| ".".into());
             for path in docs::write_all(std::path::Path::new(&root))? {
                 println!("wrote {}", path.display());
+            }
+            for path in markdown::write_all(std::path::Path::new(&root))? {
+                println!("wrote {}", path.display());
+            }
+        }
+        "markdown" => {
+            let root = a.target.clone().unwrap_or_else(|| ".".into());
+            let root = std::path::Path::new(&root);
+            if a.check {
+                let stale = markdown::out_of_date(root)?;
+                for path in &stale {
+                    println!("out of date: {}", path.display());
+                }
+                if !stale.is_empty() {
+                    println!("run: primlib markdown {}", root.display());
+                    return Ok(ExitCode::FAILURE);
+                }
+                println!("up to date: {} pages", markdown::pages(root).len());
+            } else {
+                for path in markdown::write_all(root)? {
+                    println!("wrote {}", path.display());
+                }
             }
         }
         "fcstd" => {
