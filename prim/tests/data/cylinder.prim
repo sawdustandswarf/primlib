@@ -1,0 +1,15 @@
+{
+  "format": "primlib.prim",
+  "version": 1,
+  "primitive": "cylinder",
+  "title": "Cylinder",
+  "params": [{"name": "diameter", "default": "20", "note": "across, in x and y", "group": null}, {"name": "height", "default": "30", "note": "size along z", "group": null}, {"name": "start_angle", "default": "0", "note": "where it starts round z, in degrees anticlockwise from +x", "group": null}, {"name": "stop_angle", "default": "360", "note": "where it stops round z, in degrees anticlockwise from +x", "group": null}],
+  "fixed": [],
+  "derived": [{"name": "radius", "expr": "diameter / 2", "note": "half the diameter"}],
+  "checks": [{"expr": "diameter", "message": "diameter must be positive"}, {"expr": "height", "message": "height must be positive"}, {"expr": "stop_angle - start_angle", "message": "stop_angle must be more than start_angle"}, {"expr": "360.000001 - (stop_angle - start_angle)", "message": "start_angle to stop_angle must be 360 or less"}],
+  "result": 0,
+  "motion": [],
+  "ops": [
+    {"id": 0, "op": "sector", "name": "solid", "r": "radius", "span": ["0", "height"], "start": "start_angle", "angle": "stop_angle - start_angle"}
+  ]
+}

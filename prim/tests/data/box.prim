@@ -1,0 +1,15 @@
+{
+  "format": "primlib.prim",
+  "version": 1,
+  "primitive": "box",
+  "title": "Box",
+  "params": [{"name": "length", "default": "40", "note": "size along x", "group": null}, {"name": "width", "default": "30", "note": "size along y", "group": null}, {"name": "height", "default": "20", "note": "size along z", "group": null}],
+  "fixed": [],
+  "derived": [],
+  "checks": [{"expr": "length", "message": "length must be positive"}, {"expr": "width", "message": "width must be positive"}, {"expr": "height", "message": "height must be positive"}],
+  "result": 0,
+  "motion": [],
+  "ops": [
+    {"id": 0, "op": "box", "name": "solid", "x": ["0", "length"], "y": ["0", "width"], "z": ["0", "height"]}
+  ]
+}

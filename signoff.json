@@ -1,0 +1,235 @@
+{
+  "box": [
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "bdbf10eb2450bd9a",
+      "item": "document",
+      "version": "0.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "49f65d94151f65e7",
+      "item": "drawing",
+      "version": "0.1"
+    }
+  ],
+  "box_corner": [
+    {
+      "by": "RB",
+      "date": "2026-11-26",
+      "fingerprint": "25fe2ac60753a3ad",
+      "item": "document",
+      "version": "0.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-26",
+      "fingerprint": "dab06142eabaaad7",
+      "item": "drawing",
+      "version": "0.1"
+    }
+  ],
+  "box_edge": [
+    {
+      "by": "RB",
+      "date": "2026-11-26",
+      "fingerprint": "342bf4dff9f8f2f9",
+      "item": "drawing",
+      "version": "0.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-26",
+      "fingerprint": "21b5e3d13a0f5848",
+      "item": "document",
+      "note": "all except the derived parameters' equations",
+      "version": "0.1"
+    },
+    {
+      "by": "claude",
+      "date": "2026-11-26",
+      "fingerprint": "21b5e3d13a0f5848",
+      "item": "document",
+      "note": "the derived parameters' equations",
+      "version": "0.1"
+    }
+  ],
+  "cone": [
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "c284300900b5509d",
+      "item": "document",
+      "version": "0.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "f7fb5ab011c24105",
+      "item": "drawing",
+      "version": "0.1"
+    }
+  ],
+  "cylinder": [
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "3558721baa9bc979",
+      "item": "document",
+      "version": "0.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "514e76b39e0670e4",
+      "item": "drawing",
+      "version": "0.1"
+    }
+  ],
+  "hinge": [
+    {
+      "by": "RB",
+      "date": "2026-11-26",
+      "fingerprint": "1287d27f4c548d90",
+      "item": "document",
+      "version": "0.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-26",
+      "fingerprint": "8c71be9e9c51bad6",
+      "item": "drawing",
+      "version": "0.1"
+    }
+  ],
+  "hole": [
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "8ba813d84286f130",
+      "item": "document",
+      "version": "0.1.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "2a2db36c37305cf3",
+      "item": "drawing",
+      "version": "0.1.1"
+    }
+  ],
+  "obround": [
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "a7d8d088c41fd119",
+      "item": "document",
+      "version": "0.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "995c7fc475c8ed20",
+      "item": "drawing",
+      "version": "0.1"
+    }
+  ],
+  "panel": [
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "bc54a81d29e03c46",
+      "item": "document",
+      "version": "0.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "d1d26469adad3d88",
+      "item": "drawing",
+      "version": "0.1"
+    }
+  ],
+  "pin": [
+    {
+      "by": "RB",
+      "date": "2026-11-26",
+      "fingerprint": "526ce13d76cda11e",
+      "item": "document",
+      "version": "0.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-26",
+      "fingerprint": "8eaf30d1e36bd6d2",
+      "item": "drawing",
+      "version": "0.1"
+    }
+  ],
+  "plate": [
+    {
+      "by": "RB",
+      "date": "2026-11-28",
+      "fingerprint": "3eba2946017889aa",
+      "item": "document",
+      "version": "0.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-28",
+      "fingerprint": "344bb6f3b4f210b6",
+      "item": "drawing",
+      "version": "0.1"
+    }
+  ],
+  "sleeve": [
+    {
+      "by": "RB",
+      "date": "2026-11-26",
+      "fingerprint": "6e96227192b6aee1",
+      "item": "document",
+      "version": "0.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-26",
+      "fingerprint": "9643b111445a2d59",
+      "item": "drawing",
+      "version": "0.1"
+    }
+  ],
+  "sleeve_clearance": [
+    {
+      "by": "RB",
+      "date": "2026-11-26",
+      "fingerprint": "018ae7c80a9bfd91",
+      "item": "document",
+      "version": "0.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-26",
+      "fingerprint": "bab3013d304f8593",
+      "item": "drawing",
+      "version": "0.1"
+    }
+  ],
+  "sphere": [
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "5f8614c80dfc81c1",
+      "item": "document",
+      "version": "0.1"
+    },
+    {
+      "by": "RB",
+      "date": "2026-11-25",
+      "fingerprint": "29d9e4df2dd8489b",
+      "item": "drawing",
+      "version": "0.1"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "format": "primlib.prim",
+  "version": 1,
+  "primitive": "sphere",
+  "title": "Sphere",
+  "params": [{"name": "diameter", "default": "30", "note": "across, in every direction", "group": null}],
+  "fixed": [],
+  "derived": [{"name": "radius", "expr": "diameter / 2", "note": "half the diameter"}],
+  "checks": [{"expr": "diameter", "message": "diameter must be positive"}],
+  "result": 0,
+  "motion": [],
+  "ops": [
+    {"id": 0, "op": "sphere", "name": "solid", "centre": ["0", "0", "0"], "r": "radius"}
+  ]
+}

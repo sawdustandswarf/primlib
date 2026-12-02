@@ -1,0 +1,71 @@
+<Property name="Angle" type="App::PropertyAngle" group="Polar array" doc="Angle to cover with copies" attr="0" ro="0" hide="0" status="2097408">
+                    <Float value="360.0000000000000000"/>
+                </Property>
+<Property name="ArrayType" type="App::PropertyEnumeration" group="Objects" doc="The type of array to create.&#10;- Ortho: places the copies in the direction of the global X, Y, Z axes.&#10;- Polar: places the copies along a circular arc, up to a specified angle, and with certain orientation defined by a center and an axis.&#10;- Circular: places the copies in concentric circles around the base object." attr="0" ro="0" hide="0" status="2097408">
+                    <Integer value="1" CustomEnum="true"/>
+                    <CustomEnumList count="3">
+                        <Enum value="ortho"/>
+                        <Enum value="polar"/>
+                        <Enum value="circular"/>
+                    </CustomEnumList>
+                </Property>
+<Property name="Axis" type="App::PropertyVector" group="Polar/circular array" doc="The axis direction around which the elements in a polar or a circular array will be created" attr="0" ro="0" hide="0" status="2097408">
+                    <PropertyVector valueX="0.0000000000000000" valueY="0.0000000000000000" valueZ="1.0000000000000000"/>
+                </Property>
+<Property name="AxisReference" type="App::PropertyLinkGlobal" group="Objects" doc="The axis object that overrides the value of &apos;Axis&apos; and &apos;Center&apos;, for example, a datum line.&#10;Its placement, position and rotation, will be used when creating polar and circular arrays.&#10;Leave this property empty to be able to set &apos;Axis&apos; and &apos;Center&apos; manually." attr="0" ro="0" hide="0" status="2097408">
+                    <Link value=""/>
+                </Property>
+<Property name="Base" type="App::PropertyLink" group="Objects" doc="The base object that will be duplicated" attr="0" ro="0" hide="0" status="2097408">
+                    <Link value="{BASE}"/>
+                </Property>
+<Property name="Center" type="App::PropertyVectorDistance" group="Polar/circular array" doc="Center point for polar and circular arrays.&#10;The &apos;Axis&apos; passes through this point." attr="0" ro="0" hide="0" status="2097408">
+                    <PropertyVector valueX="0.0000000000000000" valueY="0.0000000000000000" valueZ="0.0000000000000000"/>
+                </Property>
+<Property name="Count" type="App::PropertyInteger" group="Objects" doc="Total number of elements in the array.&#10;This property is read-only, as the number depends on the parameters of the array." attr="0" ro="0" hide="0" status="2097412">
+                    <Integer value="2"/>
+                </Property>
+<Property name="Fuse" type="App::PropertyBool" group="Objects" doc="Specifies if the copies should be fused together if they touch each other (slower)" attr="0" ro="0" hide="0" status="2097408">
+                    <Bool value="true"/>
+                </Property>
+<Property name="IntervalAxis" type="App::PropertyVectorDistance" group="Polar array" doc="Distance and orientation of intervals in &apos;Axis&apos; direction" attr="0" ro="0" hide="0" status="2097408">
+                    <PropertyVector valueX="0.0000000000000000" valueY="0.0000000000000000" valueZ="0.0000000000000000"/>
+                </Property>
+<Property name="IntervalX" type="App::PropertyVectorDistance" group="Orthogonal array" doc="Distance and orientation of intervals in X-direction" attr="0" ro="0" hide="0" status="2097416">
+                    <PropertyVector valueX="50.0000000000000000" valueY="0.0000000000000000" valueZ="0.0000000000000000"/>
+                </Property>
+<Property name="IntervalY" type="App::PropertyVectorDistance" group="Orthogonal array" doc="Distance and orientation of intervals in Y-direction" attr="0" ro="0" hide="0" status="2097416">
+                    <PropertyVector valueX="0.0000000000000000" valueY="50.0000000000000000" valueZ="0.0000000000000000"/>
+                </Property>
+<Property name="IntervalZ" type="App::PropertyVectorDistance" group="Orthogonal array" doc="Distance and orientation of intervals in Z-direction" attr="0" ro="0" hide="0" status="2097416">
+                    <PropertyVector valueX="0.0000000000000000" valueY="0.0000000000000000" valueZ="50.0000000000000000"/>
+                </Property>
+<Property name="NumberCircles" type="App::PropertyInteger" group="Circular array" doc="Number of concentric circle. The &apos;Base&apos; object counts as one circle." attr="0" ro="0" hide="0" status="2097416">
+                    <Integer value="3"/>
+                </Property>
+<Property name="NumberPolar" type="App::PropertyInteger" group="Polar array" doc="Number of copies in the polar direction" attr="0" ro="0" hide="0" status="2097408">
+                    <Integer value="2"/>
+                </Property>
+<Property name="NumberX" type="App::PropertyInteger" group="Orthogonal array" doc="Number of copies in X-direction" attr="0" ro="0" hide="0" status="2097416">
+                    <Integer value="2"/>
+                </Property>
+<Property name="NumberY" type="App::PropertyInteger" group="Orthogonal array" doc="Number of copies in Y-direction" attr="0" ro="0" hide="0" status="2097416">
+                    <Integer value="2"/>
+                </Property>
+<Property name="NumberZ" type="App::PropertyInteger" group="Orthogonal array" doc="Number of copies in Z-direction" attr="0" ro="0" hide="0" status="2097416">
+                    <Integer value="1"/>
+                </Property>
+<Property name="PlacementList" type="App::PropertyPlacementList" group="Objects" doc="The placement for each array element" attr="0" ro="0" hide="0" status="2097408">
+                    <PlacementList file="{PLIST}"/>
+                </Property>
+<Property name="Proxy" type="App::PropertyPythonObject">
+                    <Python value="eyJ1c2VfbGluayI6IGZhbHNlLCAiVHlwZSI6ICJBcnJheSJ9" encoded="yes" module="draftobjects.array" class="Array"/>
+                </Property>
+<Property name="RadialDistance" type="App::PropertyDistance" group="Circular array" doc="Distance between concentric circles" attr="0" ro="0" hide="0" status="2097416">
+                    <Float value="50.0000000000000000"/>
+                </Property>
+<Property name="Symmetry" type="App::PropertyInteger" group="Circular array" doc="A parameter that determines how many symmetry planes the circular array will have" attr="0" ro="0" hide="0" status="2097416">
+                    <Integer value="1"/>
+                </Property>
+<Property name="TangentialDistance" type="App::PropertyDistance" group="Circular array" doc="Distance between copies in the same circle" attr="0" ro="0" hide="0" status="2097416">
+                    <Float value="25.0000000000000000"/>
+                </Property>

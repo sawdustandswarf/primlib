@@ -1,0 +1,24 @@
+{
+  "format": "primlib.prim",
+  "version": 1,
+  "primitive": "fcstd_sketches",
+  "title": "Every sketch the FreeCAD writer takes",
+  "params": [{"name": "w", "default": "10", "note": "a profile's width", "group": null}, {"name": "rr", "default": "1.5", "note": "a round's radius", "group": null}, {"name": "sharp", "default": "0", "note": "a round of 0: a sharp corner", "group": null}],
+  "fixed": [],
+  "derived": [],
+  "checks": [{"expr": "w - 4 * rr", "message": "the rounds don't fit"}],
+  "result": 9,
+  "motion": [],
+  "ops": [
+    {"id": 0, "op": "prism", "name": "flat", "plane": "xy", "points": [["0", "0"], ["w", "0", "rr"], ["w", "w / 2"], ["0", "w", "sharp"]], "span": ["0", "3"]},
+    {"id": 1, "op": "prism", "name": "side", "plane": "yz", "points": [["0", "0", "rr"], ["w", "0"], ["w / 2", "w", "rr"]], "span": ["20", "24"]},
+    {"id": 2, "op": "prism", "name": "front", "plane": "zx", "points": [["0", "0"], ["w", "0"], ["w", "w", "rr"], ["0", "w"]], "span": ["-30", "-26"]},
+    {"id": 3, "op": "loft", "name": "taper", "plane": "yz", "sections": [{"points": [["-w / 2", "0", "rr"], ["w / 2", "0", "rr"], ["w / 2", "w", "rr"], ["-w / 2", "w", "rr"]], "at": "-40"}, {"points": [["-w / 4", "0", "rr / 2"], ["w / 4", "0", "rr / 2"], ["w / 4", "w / 2", "rr / 2"], ["-w / 4", "w / 2", "rr / 2"]], "at": "-30"}]},
+    {"id": 4, "op": "loft_about", "name": "twist", "sections": [{"points": [["30", "0"], ["30 + w", "0"], ["30 + w", "w", "rr"], ["30", "w"]], "angle": "0"}, {"points": [["32", "2"], ["32 + w", "2"], ["32 + w", "2 + w", "rr"], ["32", "2 + w"]], "angle": "20"}, {"points": [["30", "4"], ["30 + w", "4"], ["30 + w", "4 + w", "rr"], ["30", "4 + w"]], "angle": "40"}]},
+    {"id": 5, "op": "revolve", "name": "arc", "points": [["50", "0"], ["50 + w", "0", "rr"], ["50 + w", "w"], ["50", "w", "rr"]], "span": ["90", "200"]},
+    {"id": 6, "op": "revolve", "name": "ring", "points": [["5", "-20"], ["5 + w / 2", "-20"], ["5 + w / 2", "-20 + w"], ["5", "-20 + w"]], "span": ["0", "360"]},
+    {"id": 7, "op": "move", "name": null, "base": 1, "by": ["0", "0", "5"]},
+    {"id": 8, "op": "turn", "name": null, "base": 0, "axis": "z", "angle": "45"},
+    {"id": 9, "op": "compound", "name": null, "of": [8, 7, 2, 3, 4, 5, 6]}
+  ]
+}

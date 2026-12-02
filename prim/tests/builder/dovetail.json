@@ -1,0 +1,610 @@
+{
+ "declare": {
+  "": {
+   "params": [
+    [
+     "width",
+     "15",
+     "the outside width, between vertical tangents to the tip radii, what calipers read"
+    ],
+    [
+     "angle",
+     "60",
+     "the slope of the sides, flank to the tip face, deg"
+    ],
+    [
+     "depth",
+     "4",
+     "root to tip, down v: how far the tongue goes into its slot"
+    ],
+    [
+     "tip_radius",
+     "1",
+     "the radius of the two tip corners"
+    ],
+    [
+     "root_radius",
+     "0.2",
+     "the radius of the two root corners, where the flanks turn onto the base"
+    ],
+    [
+     "base_width",
+     "15",
+     "the base above the root: its width, centred"
+    ],
+    [
+     "base_height",
+     "1",
+     "the base's height, up from the root line"
+    ]
+   ],
+   "derived": [
+    [
+     "t_tip",
+     "tip_radius / tan(angle / 2)",
+     "tip radius's tangent length"
+    ],
+    [
+     "t_root",
+     "root_radius / tan(angle / 2)",
+     "root radius's tangent length, into a base wider than the root"
+    ],
+    [
+     "tip_hw",
+     "width / 2 + t_tip - tip_radius",
+     "tip half-width, sharp"
+    ],
+    [
+     "root_hw",
+     "tip_hw - depth / tan(angle)",
+     "root half-width, sharp"
+    ],
+    [
+     "width_check",
+     "2 * (tip_hw - t_tip + tip_radius)",
+     "the width, worked back from the sharp corners"
+    ]
+   ],
+   "checks": [
+    [
+     "angle",
+     "angle must be more than 0"
+    ],
+    [
+     "90 - angle",
+     "angle must be less than 90"
+    ],
+    [
+     "tip_radius >= 0 ? 1 : 0",
+     "tip_radius can't be negative"
+    ],
+    [
+     "root_radius >= 0 ? 1 : 0",
+     "root_radius can't be negative"
+    ],
+    [
+     "0.000001 - abs(width_check - width)",
+     "the tip radii don't come to the width"
+    ],
+    [
+     "root_hw",
+     "depth leaves no root"
+    ],
+    [
+     "depth / sin(angle) - t_tip - t_root",
+     "depth is too small: the flanks are too short for their radii"
+    ],
+    [
+     "base_width / 2 - root_hw - t_root",
+     "base_width is narrower than the root and its radius"
+    ],
+    [
+     "base_height",
+     "base_height must be more than 0"
+    ]
+   ]
+  },
+  "groove": {
+   "params": [
+    [
+     "width",
+     "15",
+     "the outside width, between vertical tangents to the tip radii, what calipers read"
+    ],
+    [
+     "angle",
+     "60",
+     "the slope of the sides, flank to the tip face, deg"
+    ],
+    [
+     "depth",
+     "4",
+     "root to tip, down v: how far the tongue goes into its slot"
+    ],
+    [
+     "tip_radius",
+     "1",
+     "the radius of the two tip corners"
+    ],
+    [
+     "root_radius",
+     "0.2",
+     "the radius of the two root corners, where the flanks turn onto the base"
+    ],
+    [
+     "base_width",
+     "15",
+     "the base above the root: its width, centred"
+    ],
+    [
+     "base_height",
+     "1",
+     "the base's height, up from the root line"
+    ],
+    [
+     "groove_width",
+     "6",
+     "the width of the centre groove at the tip face"
+    ],
+    [
+     "groove_depth",
+     "0.6",
+     "the depth of the centre groove, up from the tip face"
+    ],
+    [
+     "groove_angle",
+     "45",
+     "the slope of the groove's sides to the tip face, deg"
+    ]
+   ],
+   "derived": [
+    [
+     "t_tip",
+     "tip_radius / tan(angle / 2)",
+     "tip radius's tangent length"
+    ],
+    [
+     "t_root",
+     "root_radius / tan(angle / 2)",
+     "root radius's tangent length, into a base wider than the root"
+    ],
+    [
+     "tip_hw",
+     "width / 2 + t_tip - tip_radius",
+     "tip half-width, sharp"
+    ],
+    [
+     "root_hw",
+     "tip_hw - depth / tan(angle)",
+     "root half-width, sharp"
+    ],
+    [
+     "width_check",
+     "2 * (tip_hw - t_tip + tip_radius)",
+     "the width, worked back from the sharp corners"
+    ]
+   ],
+   "checks": [
+    [
+     "angle",
+     "angle must be more than 0"
+    ],
+    [
+     "90 - angle",
+     "angle must be less than 90"
+    ],
+    [
+     "tip_radius >= 0 ? 1 : 0",
+     "tip_radius can't be negative"
+    ],
+    [
+     "root_radius >= 0 ? 1 : 0",
+     "root_radius can't be negative"
+    ],
+    [
+     "0.000001 - abs(width_check - width)",
+     "the tip radii don't come to the width"
+    ],
+    [
+     "root_hw",
+     "depth leaves no root"
+    ],
+    [
+     "depth / sin(angle) - t_tip - t_root",
+     "depth is too small: the flanks are too short for their radii"
+    ],
+    [
+     "base_width / 2 - root_hw - t_root",
+     "base_width is narrower than the root and its radius"
+    ],
+    [
+     "base_height",
+     "base_height must be more than 0"
+    ],
+    [
+     "groove_depth",
+     "groove_depth must be more than 0"
+    ],
+    [
+     "depth - groove_depth",
+     "the groove is deeper than the dovetail"
+    ],
+    [
+     "groove_angle",
+     "groove_angle must be more than 0"
+    ],
+    [
+     "90 - groove_angle >= 0 ? 1 : 0",
+     "groove_angle can't be more than 90"
+    ],
+    [
+     "groove_width / 2 - groove_depth / tan(groove_angle)",
+     "the groove's sides meet before its top (groove_width or groove_depth)"
+    ],
+    [
+     "tip_hw - t_tip - groove_width / 2",
+     "the groove and the tip radii leave no tip face between them"
+    ]
+   ]
+  }
+ },
+ "points": [
+  [
+   {},
+   [
+    [
+     "-root_hw",
+     "0",
+     "root_radius"
+    ],
+    [
+     "-tip_hw",
+     "-depth",
+     "tip_radius"
+    ],
+    [
+     "tip_hw",
+     "-depth",
+     "tip_radius"
+    ],
+    [
+     "root_hw",
+     "0",
+     "root_radius"
+    ],
+    [
+     "base_width / 2",
+     "0"
+    ],
+    [
+     "base_width / 2",
+     "base_height"
+    ],
+    [
+     "-(base_width / 2)",
+     "base_height"
+    ],
+    [
+     "-(base_width / 2)",
+     "0"
+    ]
+   ]
+  ],
+  [
+   {
+    "grow": "c"
+   },
+   [
+    [
+     "-(root_hw + c / sin(angle) + c / tan(angle))",
+     "-c",
+     "root_radius - c"
+    ],
+    [
+     "-(tip_hw + c / tan(angle / 2))",
+     "-depth - c",
+     "tip_radius + c"
+    ],
+    [
+     "tip_hw + c / tan(angle / 2)",
+     "-depth - c",
+     "tip_radius + c"
+    ],
+    [
+     "root_hw + c / sin(angle) + c / tan(angle)",
+     "-c",
+     "root_radius - c"
+    ],
+    [
+     "base_width / 2 + c",
+     "-c"
+    ],
+    [
+     "base_width / 2 + c",
+     "base_height + c"
+    ],
+    [
+     "-(base_width / 2 + c)",
+     "base_height + c"
+    ],
+    [
+     "-(base_width / 2 + c)",
+     "-c"
+    ]
+   ]
+  ],
+  [
+   {
+    "grow": "c",
+    "face": "0"
+   },
+   [
+    [
+     "-(root_hw + c / sin(angle))",
+     "0",
+     "root_radius"
+    ],
+    [
+     "-(tip_hw + c / tan(angle / 2))",
+     "-depth - c",
+     "tip_radius + c"
+    ],
+    [
+     "tip_hw + c / tan(angle / 2)",
+     "-depth - c",
+     "tip_radius + c"
+    ],
+    [
+     "root_hw + c / sin(angle)",
+     "0",
+     "root_radius"
+    ],
+    [
+     "base_width / 2",
+     "0"
+    ],
+    [
+     "base_width / 2",
+     "base_height"
+    ],
+    [
+     "-(base_width / 2)",
+     "base_height"
+    ],
+    [
+     "-(base_width / 2)",
+     "0"
+    ]
+   ]
+  ],
+  [
+   {
+    "grow": "-e",
+    "face": "0",
+    "widen": "printer_width_offset"
+   },
+   [
+    [
+     "-(root_hw - e / sin(angle) + printer_width_offset)",
+     "0",
+     "root_radius"
+    ],
+    [
+     "-(tip_hw - e / tan(angle / 2) + printer_width_offset)",
+     "-depth + e",
+     "tip_radius - e"
+    ],
+    [
+     "tip_hw - e / tan(angle / 2) + printer_width_offset",
+     "-depth + e",
+     "tip_radius - e"
+    ],
+    [
+     "root_hw - e / sin(angle) + printer_width_offset",
+     "0",
+     "root_radius"
+    ],
+    [
+     "base_width / 2 + printer_width_offset",
+     "0"
+    ],
+    [
+     "base_width / 2 + printer_width_offset",
+     "base_height"
+    ],
+    [
+     "-(base_width / 2 + printer_width_offset)",
+     "base_height"
+    ],
+    [
+     "-(base_width / 2 + printer_width_offset)",
+     "0"
+    ]
+   ]
+  ],
+  [
+   {
+    "grow": "c + e",
+    "face": "c",
+    "groove": true
+   },
+   [
+    [
+     "-(root_hw + (c + e) / sin(angle) + c / tan(angle))",
+     "-c",
+     "root_radius - c"
+    ],
+    [
+     "-(tip_hw + (c + e) / tan(angle / 2))",
+     "-depth - (c + e)",
+     "tip_radius + (c + e)"
+    ],
+    [
+     "-(groove_width / 2 + (c + e) / tan(groove_angle) - (c + e) / sin(groove_angle))",
+     "-depth - (c + e)"
+    ],
+    [
+     "-(groove_width / 2 - groove_depth / tan(groove_angle) + (c + e) / tan(groove_angle) - (c + e) / sin(groove_angle))",
+     "-depth + groove_depth - (c + e)"
+    ],
+    [
+     "groove_width / 2 - groove_depth / tan(groove_angle) + (c + e) / tan(groove_angle) - (c + e) / sin(groove_angle)",
+     "-depth + groove_depth - (c + e)"
+    ],
+    [
+     "groove_width / 2 + (c + e) / tan(groove_angle) - (c + e) / sin(groove_angle)",
+     "-depth - (c + e)"
+    ],
+    [
+     "tip_hw + (c + e) / tan(angle / 2)",
+     "-depth - (c + e)",
+     "tip_radius + (c + e)"
+    ],
+    [
+     "root_hw + (c + e) / sin(angle) + c / tan(angle)",
+     "-c",
+     "root_radius - c"
+    ],
+    [
+     "base_width / 2 + c",
+     "-c"
+    ],
+    [
+     "base_width / 2 + c",
+     "base_height + c"
+    ],
+    [
+     "-(base_width / 2 + c)",
+     "base_height + c"
+    ],
+    [
+     "-(base_width / 2 + c)",
+     "-c"
+    ]
+   ]
+  ],
+  [
+   {
+    "grow": "-(a - b)",
+    "face": "-c",
+    "widen": "w",
+    "groove": true
+   },
+   [
+    [
+     "-(root_hw - (a - b) / sin(angle) - c / tan(angle) + w)",
+     "-(-c)",
+     "root_radius + c"
+    ],
+    [
+     "-(tip_hw - (a - b) / tan(angle / 2) + w)",
+     "-depth + (a - b)",
+     "tip_radius - (a - b)"
+    ],
+    [
+     "-(groove_width / 2 - (a - b) / tan(groove_angle) + (a - b) / sin(groove_angle))",
+     "-depth + (a - b)"
+    ],
+    [
+     "-(groove_width / 2 - groove_depth / tan(groove_angle) - (a - b) / tan(groove_angle) + (a - b) / sin(groove_angle))",
+     "-depth + groove_depth + (a - b)"
+    ],
+    [
+     "groove_width / 2 - groove_depth / tan(groove_angle) - (a - b) / tan(groove_angle) + (a - b) / sin(groove_angle)",
+     "-depth + groove_depth + (a - b)"
+    ],
+    [
+     "groove_width / 2 - (a - b) / tan(groove_angle) + (a - b) / sin(groove_angle)",
+     "-depth + (a - b)"
+    ],
+    [
+     "tip_hw - (a - b) / tan(angle / 2) + w",
+     "-depth + (a - b)",
+     "tip_radius - (a - b)"
+    ],
+    [
+     "root_hw - (a - b) / sin(angle) - c / tan(angle) + w",
+     "-(-c)",
+     "root_radius + c"
+    ],
+    [
+     "base_width / 2 - c + w",
+     "-(-c)"
+    ],
+    [
+     "base_width / 2 - c + w",
+     "base_height - c"
+    ],
+    [
+     "-(base_width / 2 - c + w)",
+     "base_height - c"
+    ],
+    [
+     "-(base_width / 2 - c + w)",
+     "-(-c)"
+    ]
+   ]
+  ],
+  [
+   {
+    "grow": "0",
+    "face": "0",
+    "groove": true
+   },
+   [
+    [
+     "-root_hw",
+     "0",
+     "root_radius"
+    ],
+    [
+     "-tip_hw",
+     "-depth",
+     "tip_radius"
+    ],
+    [
+     "-(groove_width / 2)",
+     "-depth"
+    ],
+    [
+     "-(groove_width / 2 - groove_depth / tan(groove_angle))",
+     "-depth + groove_depth"
+    ],
+    [
+     "groove_width / 2 - groove_depth / tan(groove_angle)",
+     "-depth + groove_depth"
+    ],
+    [
+     "groove_width / 2",
+     "-depth"
+    ],
+    [
+     "tip_hw",
+     "-depth",
+     "tip_radius"
+    ],
+    [
+     "root_hw",
+     "0",
+     "root_radius"
+    ],
+    [
+     "base_width / 2",
+     "0"
+    ],
+    [
+     "base_width / 2",
+     "base_height"
+    ],
+    [
+     "-(base_width / 2)",
+     "base_height"
+    ],
+    [
+     "-(base_width / 2)",
+     "0"
+    ]
+   ]
+  ]
+ ]
+}

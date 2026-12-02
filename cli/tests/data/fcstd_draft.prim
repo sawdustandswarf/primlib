@@ -1,0 +1,24 @@
+{
+  "format": "primlib.prim",
+  "version": 1,
+  "primitive": "fcstd_draft",
+  "title": "The Draft objects the FreeCAD writer takes",
+  "params": [{"name": "nx", "default": "3", "note": "copies along x", "group": null}, {"name": "ny", "default": "2", "note": "copies along y", "group": null}, {"name": "spokes", "default": "5", "note": "a polar array's copies", "group": null}, {"name": "word", "default": "'PRIM", "note": "the text", "group": "Text"}, {"name": "font", "default": "'/usr/share/fonts/liberation/LiberationSans-Bold.ttf", "note": "the font file", "group": "Text"}, {"name": "cap", "default": "8", "note": "capital height", "group": "Text"}],
+  "fixed": [],
+  "derived": [],
+  "checks": [{"expr": "nx", "message": "nx must be positive"}],
+  "result": 9,
+  "motion": [],
+  "ops": [
+    {"id": 0, "op": "box", "name": "peg", "x": ["0", "2"], "y": ["0", "2"], "z": ["0", "3"]},
+    {"id": 1, "op": "array", "name": "pegs", "base": 0, "along": {"x": {"count": "nx", "start": "-10", "step": "5"}, "y": {"count": "ny", "start": "1", "step": "-6"}}},
+    {"id": 2, "op": "box", "name": "spoke", "x": ["3", "12"], "y": ["-1", "1"], "z": ["0", "2"]},
+    {"id": 3, "op": "polar", "name": "spokes", "base": 2, "count": "spokes", "angle": "360"},
+    {"id": 4, "op": "move", "name": null, "base": 3, "by": ["40", null, null]},
+    {"id": 5, "op": "polar", "name": "fan", "base": 2, "count": "3", "angle": "90"},
+    {"id": 6, "op": "move", "name": null, "base": 5, "by": ["70", null, null]},
+    {"id": 7, "op": "text", "name": "label", "string": "word", "font": "font", "size": "cap", "at": ["0", "30", "0"], "justify": "4"},
+    {"id": 8, "op": "extrude", "name": "letters", "base": 7, "length": "2", "z": "1"},
+    {"id": 9, "op": "compound", "name": null, "of": [1, 4, 6, 8]}
+  ]
+}

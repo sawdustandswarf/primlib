@@ -1,0 +1,79 @@
+<Property name="AttacherEngine" type="App::PropertyEnumeration">
+                    <Integer value="0" CustomEnum="true"/>
+                    <CustomEnumList count="4">
+                        <Enum value="Engine 3D"/>
+                        <Enum value="Engine Plane"/>
+                        <Enum value="Engine Line"/>
+                        <Enum value="Engine Point"/>
+                    </CustomEnumList>
+                </Property>
+<Property name="AttacherType" type="App::PropertyString" status="83886080">
+                    <String value="Attacher::AttachEnginePlane"/>
+                </Property>
+<Property name="AttachmentOffset" type="App::PropertyPlacement" status="8">
+                    <PropertyPlacement Px="0.0000000000000000" Py="0.0000000000000000" Pz="0.0000000000000000" Q0="0.0000000000000000" Q1="0.0000000000000000" Q2="0.0000000000000000" Q3="1.0000000000000000" A="0.0000000000000000" Ox="0.0000000000000000" Oy="0.0000000000000000" Oz="1.0000000000000000"/>
+                </Property>
+<Property name="AttachmentSupport" type="App::PropertyLinkSubList">
+                    <LinkSubList count="0">
+                    </LinkSubList>
+                </Property>
+<Property name="FontFile" type="App::PropertyFile" group="Draft" doc="Font file name" attr="0" ro="0" hide="0" status="2097408">
+                    <String value="/usr/share/fonts/liberation/LiberationSans-Bold.ttf"/>
+                </Property>
+<Property name="Fuse" type="App::PropertyBool" group="Draft" doc="Fuse faces if faces overlap, usually not required (can be very slow)" attr="0" ro="0" hide="0" status="2097408">
+                    <Bool value="false"/>
+                </Property>
+<Property name="Justification" type="App::PropertyEnumeration" group="Draft" doc="Horizontal and vertical alignment" attr="0" ro="0" hide="0" status="2097408">
+                    <Integer value="6" CustomEnum="true"/>
+                    <CustomEnumList count="9">
+                        <Enum value="Top-Left"/>
+                        <Enum value="Top-Center"/>
+                        <Enum value="Top-Right"/>
+                        <Enum value="Middle-Left"/>
+                        <Enum value="Middle-Center"/>
+                        <Enum value="Middle-Right"/>
+                        <Enum value="Bottom-Left"/>
+                        <Enum value="Bottom-Center"/>
+                        <Enum value="Bottom-Right"/>
+                    </CustomEnumList>
+                </Property>
+<Property name="JustificationReference" type="App::PropertyEnumeration" group="Draft" doc="Height reference used for justification" attr="0" ro="0" hide="0" status="2097408">
+                    <Integer value="0" CustomEnum="true"/>
+                    <CustomEnumList count="2">
+                        <Enum value="Cap Height"/>
+                        <Enum value="Shape Height"/>
+                    </CustomEnumList>
+                </Property>
+<Property name="KeepLeftMargin" type="App::PropertyBool" group="Draft" doc="Keep left margin and leading white space when justification is left" attr="0" ro="0" hide="0" status="2097408">
+                    <Bool value="false"/>
+                </Property>
+<Property name="MakeFace" type="App::PropertyBool" group="Draft" doc="Fill letters with faces" attr="0" ro="0" hide="0" status="2097408">
+                    <Bool value="true"/>
+                </Property>
+<Property name="MapMode" type="App::PropertyEnumeration">
+                    <Integer value="0"/>
+                </Property>
+<Property name="MapPathParameter" type="App::PropertyFloat" status="8">
+                    <Float value="0.0000000000000000"/>
+                </Property>
+<Property name="MapReversed" type="App::PropertyBool" status="8">
+                    <Bool value="false"/>
+                </Property>
+<Property name="ObliqueAngle" type="App::PropertyAngle" group="Draft" doc="Oblique (slant) angle" attr="0" ro="0" hide="0" status="2097408">
+                    <Float value="0.0000000000000000"/>
+                </Property>
+<Property name="Proxy" type="App::PropertyPythonObject">
+                    <Python value="IlNoYXBlU3RyaW5nIg==" encoded="yes" module="draftobjects.shapestring" class="ShapeString"/>
+                </Property>
+<Property name="ScaleToSize" type="App::PropertyBool" group="Draft" doc="Scale to ensure cap height is equal to size" attr="0" ro="0" hide="0" status="2097408">
+                    <Bool value="true"/>
+                </Property>
+<Property name="Size" type="App::PropertyLength" group="Draft" doc="Height of text" attr="0" ro="0" hide="0" status="2097408">
+                    <Float value="10.0000000000000000"/>
+                </Property>
+<Property name="String" type="App::PropertyString" group="Draft" doc="Text string" attr="0" ro="0" hide="0" status="2097408">
+                    <String value="H"/>
+                </Property>
+<Property name="Tracking" type="App::PropertyDistance" group="Draft" doc="Inter-character spacing" attr="0" ro="0" hide="0" status="2097408">
+                    <Float value="0.0000000000000000"/>
+                </Property>

@@ -1,0 +1,15 @@
+{
+  "format": "primlib.prim",
+  "version": 1,
+  "primitive": "obround",
+  "title": "Obround",
+  "params": [{"name": "length", "default": "50", "note": "end to end, along x", "group": null}, {"name": "width", "default": "20", "note": "across, along y: the ends' diameter", "group": null}, {"name": "height", "default": "10", "note": "size along z", "group": null}],
+  "fixed": [],
+  "derived": [{"name": "radius", "expr": "width / 2", "note": "the ends' radius"}, {"name": "straight", "expr": "length - width", "note": "the length of the straight sides"}],
+  "checks": [{"expr": "width", "message": "width must be positive"}, {"expr": "height", "message": "height must be positive"}, {"expr": "straight", "message": "length must be more than width: use a cylinder"}],
+  "result": 0,
+  "motion": [],
+  "ops": [
+    {"id": 0, "op": "slot", "name": "solid", "axis": "z", "centre": ["0", "0"], "r": "radius", "along": "x", "travel": "straight", "span": ["0", "height"]}
+  ]
+}
