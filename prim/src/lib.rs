@@ -100,6 +100,9 @@ pub struct Prim {
     pub ops: Vec<Json>,
     /// The operation that is the part.
     pub result: usize,
+    /// Colours of named pieces (`colours`: piece name → [r, g, b], 0 to 1),
+    /// in the file's order. A piece is named by the operation that made it.
+    pub colours: Vec<(String, [f64; 3])>,
 }
 
 fn text<'a>(v: &'a Json, key: &str, what: &str) -> Result<&'a str, Error> {
@@ -315,6 +318,21 @@ impl Prim {
         }
         let result = doc.get("result").and_then(Json::as_index).filter(|&r| r < ops.len());
         let result = result.ok_or_else(|| Error(format!("\"result\" is not an {what}")))?;
+        let colours = match doc.get("colours") {
+            None | Some(Json::Null) => vec![],
+            Some(v) => v
+                .as_object()
+                .ok_or_else(|| Error("\"colours\" is not an object".into()))?
+                .iter()
+                .map(|(k, v)| {
+                    let rgb: Option<Vec<f64>> = v.as_array().map(|a| a.iter().filter_map(Json::as_f64).collect());
+                    match rgb.as_deref() {
+                        Some(&[r, g, b]) if [r, g, b].iter().all(|c| (0.0..=1.0).contains(c)) => Ok((k.clone(), [r, g, b])),
+                        _ => Err(Error(format!("colour of {k} is not [r, g, b], each 0 to 1"))),
+                    }
+                })
+                .collect::<Result<_, Error>>()?,
+        };
         Ok(Prim {
             primitive: text(doc, "primitive", "the file")?.to_string(),
             title: opt_text(doc, "title"),
@@ -325,7 +343,14 @@ impl Prim {
             values,
             ops,
             result,
+            colours,
         })
+    }
+
+    /// The colour the file gives the piece called `name`, if any.
+    pub fn colour(&self, name: Option<&str>) -> Option<[f64; 3]> {
+        let name = name?;
+        self.colours.iter().find(|(n, _)| n == name).map(|&(_, c)| c)
     }
 
     /// Every name (fixed, params, derived) → its value: each param from

@@ -122,6 +122,7 @@ A definition is one primitive, kept as a tree of operations (version 1), or a re
 | `values` | Optional. Parameter values to build at, name → expression, in place of the defaults. |
 | `ops` | The operations. Each one's `id` is its place in the list, and it refers only to operations before it. |
 | `result` | The id of the operation that is the part. |
+| `colours` | Optional. Piece name → `[r, g, b]`, each 0 to 1: the colour a viewer draws that piece in. A piece is named by the operation that made it (a compound's parts, or the result's own name). Pieces not listed keep the viewer's colours. |
 | `motion` | Empty in version 1; time tracks come later (view4d M6). A reader ignores what it doesn't know here. |
 
 ## Operations
