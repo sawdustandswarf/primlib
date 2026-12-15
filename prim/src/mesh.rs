@@ -55,8 +55,8 @@ impl Document {
 
     /// What is printed, each as it is printed: a primitive's pieces, or a
     /// recipe's parts on the print list (all its parts, if none are on it),
-    /// each once in its own frame (mirrored, not placed), with how many of it
-    /// there are.
+    /// each once in its own frame (mirrored, not placed) as it prints (its
+    /// `prints`), with how many of it there are.
     pub fn printed(&self, env: &Env) -> Result<Vec<(Mesh, usize)>, Error> {
         let Document::Recipe(r) = self else {
             return Ok(self.meshes(env, false)?.into_iter().map(|m| (m, 1)).collect());
@@ -71,7 +71,10 @@ impl Document {
             .map(|l| (l, placed.iter().filter(|p| p.part == l.path).count()))
             .filter(|(_, n)| *n > 0)
             .collect();
-        let chosen: Vec<&Leaf> = counted.iter().map(|(l, _)| *l).collect();
+        // Each as it prints: the pieces it prints as, if not those it takes.
+        let as_printed: Vec<Leaf> =
+            counted.iter().map(|(l, _)| Leaf { pieces: l.prints.or(l.pieces), ..(*l).clone() }).collect();
+        let chosen: Vec<&Leaf> = as_printed.iter().collect();
         let made = leaf_meshes(&chosen, true)?;
         for ((_, count), ms) in counted.iter().zip(made) {
             out.extend(ms.into_iter().map(|m| (m, *count)));

@@ -38,8 +38,10 @@ class Part:
     "x", "y" or "z" to mirror it across the plane through its origin normal
     to that axis; `colour`: (r, g, b), 0 to 1, or None. `pieces`: the names
     of the compound's pieces to take (a hinge's ("side_a",)), or None for
-    all. `to_print`: on the print list. In an assembly `primitive` may name
-    a recipe or an assembly: the part is that, laid out at its values."""
+    all. `to_print`: on the print list. `prints`: the compound's pieces it
+    prints as, if not those it takes (a hinge placed in halves prints whole),
+    counted by its placements. In an assembly `primitive` may name a recipe
+    or an assembly: the part is that, laid out at its values."""
 
     name: str
     primitive: str
@@ -48,6 +50,17 @@ class Part:
     colour: tuple = None
     pieces: tuple = None
     to_print: bool = False
+    prints: tuple = None
+
+
+def _part(p):
+    """A part as the document records it: `prints` only if it has it."""
+    out = {"name": p.name, "primitive": p.primitive, "bind": {k: str(v) for k, v in p.bind.items()},
+           "mirror": p.mirror, "colour": list(p.colour) if p.colour else None,
+           "pieces": list(p.pieces) if p.pieces is not None else None, "print": p.to_print}
+    if p.prints is not None:
+        out["prints"] = list(p.prints)
+    return out
 
 
 class Recipe:
@@ -230,10 +243,7 @@ def record_recipe(cls):
         "derived": [{"name": n, "expr": str(e), "note": note} for n, e, note in cls.derived],
         "checks": [{"expr": str(e), "message": m} for e, m in cls.checks],
         "slots": cls.slots,
-        "parts": [{"name": p.name, "primitive": p.primitive, "bind": {k: str(v) for k, v in p.bind.items()},
-                   "mirror": p.mirror, "colour": list(p.colour) if p.colour else None,
-                   "pieces": list(p.pieces) if p.pieces is not None else None, "print": p.to_print}
-                  for p in cls.parts],
+        "parts": [_part(p) for p in cls.parts],
         "place": r.nodes,
         "result": result,
         "uses": uses,
@@ -540,8 +550,8 @@ def _part_values(part, env):
 def leaf_parts(doc, values=None, prefix="", printed=False):
     """Every primitive part, nested ones by path ("hinges/T"): path ->
     {"doc": the primitive's document, "values": its values, "mirror",
-    "pieces", "colour", "print"}, as layout's Placed.part names them. A
-    part to print prints all of a recipe or assembly it is."""
+    "pieces", "colour", "print", "prints"}, as layout's Placed.part names
+    them. A part to print prints all of a recipe or assembly it is."""
     out = {}
     vals = part_values(doc, values)
     for p in doc["parts"]:
@@ -551,7 +561,8 @@ def leaf_parts(doc, values=None, prefix="", printed=False):
             out.update(leaf_parts(used, vals[p["name"]], f"{path}/", printed or p.get("print", False)))
         else:
             out[path] = {"doc": used, "values": vals[p["name"]], "mirror": p["mirror"], "pieces": p.get("pieces"),
-                         "colour": p.get("colour"), "print": printed or p.get("print", False)}
+                         "colour": p.get("colour"), "print": printed or p.get("print", False),
+                         "prints": p.get("prints")}
     return out
 
 

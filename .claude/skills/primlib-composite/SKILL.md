@@ -59,6 +59,12 @@ parts and how they're placed:
   - `pieces` takes some pieces of a compound (a hinge's `("side_a",)`), so a
     part that spans a joint can be split across it.
   - `to_print` puts the part on the print list; `colour` is (r, g, b), 0 to 1.
+  - `prints` (with `to_print`) is the pieces it prints as, when they aren't
+    those it takes, counted by its placements: a hinge placed in halves
+    prints whole from its base half; a catch's housing prints with its web
+    support. In FreeCAD it is an "(as printed)" compound in the print list.
+  - A part to print that is never placed (a tunable piece, any length) is
+    built at its values, on the print list, with no count.
   - In an assembly, `primitive` may name a recipe or an assembly, laid out at
     its bound values.
 - **`place(r)`** places the parts with the `Placer` `r` and returns the

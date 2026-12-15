@@ -386,8 +386,9 @@ impl Composite for HybridCaseBottom {
             .print(),
             // The strap's catches: strap_anchor's rail plate, housing (with the strap's back) and leaves locked.
             part("strap_rail", "strap_anchor", &catch).pieces(&["rail"]).print(),
-            part("strap_housing", "strap_anchor", &catch).pieces(&["housing"]).print(),
-            part("strap_leaves", "strap_anchor", &catch).pieces(&["leaf_locked"]),
+            // The housing prints with its web support; the leaves print as laid out to print.
+            part("strap_housing", "strap_anchor", &catch).pieces(&["housing"]).prints(&["housing", "web_support"]),
+            part("strap_leaves", "strap_anchor", &catch).pieces(&["leaf_locked"]).prints(&["leaf"]),
             // Tunable: printed on their own at any length; not placed.
             part(
                 "edge_odd",

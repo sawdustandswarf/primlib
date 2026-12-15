@@ -105,7 +105,10 @@ impl Composite for HingeRun {
         for c in LETTERS.chars() {
             let values = hinge(if c == 'F' { "fit_hinge" } else { sized(c) }, c == 'T');
             let bind: Vec<(&str, &str)> = values.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
-            out.push(part(&c.to_string(), "hinge", &bind).pieces(&["side_b", "pins"]));
+            // Each hinge prints whole, in place: its base half is on the print list as the whole hinge.
+            out.push(
+                part(&c.to_string(), "hinge", &bind).pieces(&["side_b", "pins"]).prints(&["side_a", "side_b", "pins"]),
+            );
             out.push(part(&format!("{c}_lid"), "hinge", &bind).pieces(&["side_a"]));
         }
         out

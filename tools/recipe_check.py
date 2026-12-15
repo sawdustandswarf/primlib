@@ -76,7 +76,9 @@ def compare(tree, name, doc, values):
     want = [(p.name, master[p.part], p.rotation, p.at) for p in layout(tree, values)]
     got = placed(group)
     out = []
-    printed = sorted(master[k] for k, v in leaves.items() if v["print"])
+    # A part that prints as other pieces (`prints`) is on the list as those.
+    printed = sorted(f"{name} {k} (as printed)" if v.get("prints") else master[k]
+                     for k, v in leaves.items() if v["print"])
     if print_list(doc, name) != printed:
         out.append(f"print list {print_list(doc, name)}, want {printed}")
     if [w[:2] for w in want] != [g[:2] for g in got]:

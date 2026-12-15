@@ -26,6 +26,9 @@ pub struct Part {
     pub pieces: Option<Vec<String>>,
     /// On the print list (a recipe or assembly: all its primitives).
     pub print: bool,
+    /// The compound's pieces it prints as, if not those it takes (a hinge
+    /// placed in halves prints whole).
+    pub prints: Option<Vec<String>>,
 }
 
 /// Each leaf's pieces (only those it takes, all there or Err), neither
@@ -139,6 +142,8 @@ pub struct Leaf<'a> {
     pub colour: Option<[f64; 3]>,
     pub pieces: Option<&'a [String]>,
     pub print: bool,
+    /// The pieces it prints as, if not `pieces`.
+    pub prints: Option<&'a [String]>,
 }
 
 /// A rotation (rows) and a place.
@@ -274,17 +279,22 @@ impl Recipe {
                     Some([r, g, b]) => Some([r, g, b].map(|c| c.as_f64().unwrap_or(0.0).clamp(0.0, 1.0))),
                     _ => None,
                 };
-                let pieces = match p.get("pieces") {
-                    None | Some(Json::Null) => None,
-                    Some(Json::Array(a)) => Some(
-                        a.iter()
-                            .map(|n| n.as_str().map(String::from).ok_or_else(|| Error(format!("{what}: pieces {n:?}"))))
-                            .collect::<Result<_, _>>()?,
-                    ),
-                    Some(v) => return Err(Error(format!("{what}: pieces {v:?}"))),
+                let names = |key: &str| -> Result<Option<Vec<String>>, Error> {
+                    match p.get(key) {
+                        None | Some(Json::Null) => Ok(None),
+                        Some(Json::Array(a)) => Ok(Some(
+                            a.iter()
+                                .map(|n| {
+                                    n.as_str().map(String::from).ok_or_else(|| Error(format!("{what}: {key} {n:?}")))
+                                })
+                                .collect::<Result<_, _>>()?,
+                        )),
+                        Some(v) => Err(Error(format!("{what}: {key} {v:?}"))),
+                    }
                 };
+                let (pieces, prints) = (names("pieces")?, names("prints")?);
                 let print = matches!(p.get("print"), Some(Json::Bool(true)));
-                Ok(Part { name, primitive, bind, mirror, colour, pieces, print })
+                Ok(Part { name, primitive, bind, mirror, colour, pieces, print, prints })
             })
             .collect::<Result<_, Error>>()?;
         let slots =
@@ -452,6 +462,7 @@ impl Recipe {
                     colour: part.colour,
                     pieces: part.pieces.as_deref(),
                     print,
+                    prints: part.prints.as_deref(),
                 }),
                 Used::Recipe(r) => {
                     let env = r.names(&values).map_err(|e| Error(format!("part {}: {e}", part.name)))?;

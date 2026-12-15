@@ -55,6 +55,8 @@ pub struct Part {
     pub pieces: Option<Vec<String>>,
     /// On the print list.
     pub to_print: bool,
+    /// The compound's pieces it prints as, if not those it takes.
+    pub prints: Option<Vec<String>>,
 }
 
 /// A part: `primitive` with `bind`. Chain `.mirror`, `.colour`, `.pieces`,
@@ -68,6 +70,7 @@ pub fn part(name: &str, primitive: &str, bind: &[(&str, &str)]) -> Part {
         colour: None,
         pieces: None,
         to_print: false,
+        prints: None,
     }
 }
 
@@ -83,6 +86,11 @@ impl Part {
     }
     pub fn print(self) -> Part {
         Part { to_print: true, ..self }
+    }
+    /// On the print list as these pieces of its compound (a hinge placed in
+    /// halves prints whole).
+    pub fn prints(self, names: &[&str]) -> Part {
+        Part { to_print: true, prints: Some(names.iter().map(|s| s.to_string()).collect()), ..self }
     }
 }
 
@@ -448,7 +456,7 @@ pub fn record_composite(c: &dyn Composite) -> Result<Json, Error> {
             let bind = Json::Object(p.bind.into_iter().map(|(k, v)| (k, Json::String(v))).collect());
             let colour = p.colour.map_or(Json::Null, |rgb| Json::Array(rgb.iter().map(|&v| Json::Number(v)).collect()));
             let pieces = p.pieces.map_or(Json::Null, |ps| Json::Array(ps.into_iter().map(Json::String).collect()));
-            obj(vec![
+            let mut fields = vec![
                 ("name", s(p.name)),
                 ("primitive", s(p.primitive)),
                 ("bind", bind),
@@ -456,7 +464,11 @@ pub fn record_composite(c: &dyn Composite) -> Result<Json, Error> {
                 ("colour", colour),
                 ("pieces", pieces),
                 ("print", Json::Bool(p.to_print)),
-            ])
+            ];
+            if let Some(ps) = p.prints {
+                fields.push(("prints", Json::Array(ps.into_iter().map(Json::String).collect())));
+            }
+            obj(fields)
         })
         .collect();
     let mut fields = vec![

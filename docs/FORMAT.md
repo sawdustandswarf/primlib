@@ -73,7 +73,7 @@ A recipe file is a recipe of its own, made from the library's primitives: its va
 | `primitive` | What it was written from; a reader doesn't look it up. |
 | `params` | Each parameter → its value, plain as in a part file. |
 | `names` | Each name → its expression ([EXPRESSIONS.md](EXPRESSIONS.md)), in order: each may use the parameters and any name before it, and a part's name (`latch_base.joint_y`). |
-| `parts` | Each part: `name`; `primitive`, a key of the library; `bind`, its parameters → expressions; and if it has them `colour`, `pieces`, `mirror`, `print` (as [below](#recipes)). |
+| `parts` | Each part: `name`; `primitive`, a key of the library; `bind`, its parameters → expressions; and if it has them `colour`, `pieces`, `mirror`, `print`, `prints` (as [below](#recipes)). |
 | `place` | The placements, as [below](#placements). |
 | `result`, `slots`, `motion` | Written only when not the last placement, 8 and none. |
 
@@ -220,7 +220,7 @@ A recipe (version 2, `"kind": "recipe"`) is a pattern of parts worked out from i
 |---|---|
 | `kind` | `"recipe"`. A file without `kind` is a primitive. |
 | `slots` | The longest key, and the most a `series` holds, that the FreeCAD target lays out: it makes that many places, as a sheet can't grow. Readers have no limit. |
-| `parts` | Each a primitive at values: `bind` maps its params to expressions over the recipe's names (a param not bound keeps its default). `mirror` is `"x"`, `"y"` or `"z"`, the part mirrored across the plane through its origin normal to that axis, or null. `colour` is `[r, g, b]`, 0 to 1, or null. `pieces` is null (all of it) or a list of the names of a compound's pieces to take (a hinge's `side_a`). `print` is true for a part on the print list. A bind can't use a series' index: each part is built once, wherever it is placed. |
+| `parts` | Each a primitive at values: `bind` maps its params to expressions over the recipe's names (a param not bound keeps its default). `mirror` is `"x"`, `"y"` or `"z"`, the part mirrored across the plane through its origin normal to that axis, or null. `colour` is `[r, g, b]`, 0 to 1, or null. `pieces` is null (all of it) or a list of the names of a compound's pieces to take (a hinge's `side_a`). `print` is true for a part on the print list. `prints`, if present, is the list of the compound's pieces the part prints as, when they aren't those it takes: a hinge placed as two halves prints whole, as many as its base half is placed. A bind can't use a series' index: each part is built once, wherever it is placed. |
 | `place` | The placements, each referring only to those before it. |
 | `result` | The id of the placement that is the recipe. |
 | `uses` | Each primitive the parts use, as a version 1 document at its defaults: the file needs nothing else. |

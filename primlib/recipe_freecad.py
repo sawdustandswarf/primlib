@@ -277,6 +277,18 @@ class _Compiler:
                 raise RecipeError(f"part {part['name']}: its checks fail (see the report view)")
             obj.Label = f"{self.title}{part['name']}"
             group = sh.print_group if printed else sh.parts_group
+            if printed and part.get("prints"):
+                # It prints as other pieces of its compound (a hinge placed in halves prints
+                # whole): those, on the print list; what it places goes with the parts.
+                if part["mirror"]:
+                    raise RecipeError(f"part {part['name']}: prints and mirror together")
+                names = compound_pieces(used)
+                shown_as = self.doc.addObject("Part::Compound", f"{self.name}_{part['name']}_print")
+                shown_as.Links = [obj.Links[names.index(n)] for n in part["prints"]]
+                shown_as.Label = f"{self.title}{part['name']} (as printed)"
+                _hide(shown_as)
+                sh.print_group.addObject(shown_as)
+                group = sh.parts_group
             if part.get("pieces"):
                 # Some of the compound's pieces: a compound of those, the whole one kept hidden.
                 names = compound_pieces(used)

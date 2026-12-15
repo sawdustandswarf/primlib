@@ -74,8 +74,10 @@ class HingeRun(Recipe):
         ("count(fallback; <<F>>)", "fallback needs an F"),
         ("fit_length >= min_fit", "the run is too short, even with the fallback key"),
     )
+    # Each hinge prints whole, in place: its base half is on the print list as the whole hinge.
     parts = tuple(
-        Part(f"{c}{tail}", "hinge", _hinge("fit_hinge" if c == "F" else SIZED[c], c == "T"), pieces=pieces)
+        Part(f"{c}{tail}", "hinge", _hinge("fit_hinge" if c == "F" else SIZED[c], c == "T"), pieces=pieces,
+             to_print=not tail, prints=None if tail else ("side_a", "side_b", "pins"))
         for c in LETTERS for tail, pieces in (("", ("side_b", "pins")), ("_lid", ("side_a",)))
     )
 

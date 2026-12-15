@@ -150,7 +150,7 @@ the print list, joints).
       with other keys (the hinges' too) and length 400, 48 rail off, 53 dropped,
       0 differ. Not yet: the original's tunable parts (odd lengths to print on their own)
       and its print list of whole hinges
-- [ ] 2.2f The case as published, v11 (BikeBox, 2026-12-15): `tools/case_check.py` now
+- [x] 2.2f The case as published, v11 (BikeBox, 2026-12-15): `tools/case_check.py` now
   compares against `BikeBox.FCStd` at its sizes and keys (300 by 220 by 160, `'SMSFSMS`,
   `'TSMSFSMST`, the latches `length / 2` apart). The assembly's defaults stay the v10 box.
   Against v10 the latches no longer match: fc_lib's rotary_latch was reworked after v10
@@ -172,7 +172,13 @@ the print list, joints).
     placed at its values (it bound it to its defaults, as a hidden one).
     `tools/case_check.py` compares them with v11's Tunable parts too: 104 parts at its
     values, 86, 94 and 100 in the other variants, 0 differ
-  - [ ] 2.2f5 The print list: a count of each piece the box shows, whole hinges
+  - [x] 2.2f5 The print list: a part may print as other pieces of its compound than it
+    takes (`prints`, FORMAT.md; Python, FreeCAD and Rust). Each hinge prints whole from
+    its base half; the strap catch's housing with its web support and its leaves as laid
+    out to print. `primlib print-check hybrid_case` at v11's values counts what v11's
+    Print counts sheet does, all 28 kinds: 8 corners, 16 S, 8 M, the fits, the rail's
+    pieces, the plate, 4 S, 2 M, 1 fit and 2 T hinges, the latches' 4 pieces twice, the
+    catches' rail plates and housings twice and their leaves, a pair a catch
 
 ## P3 — Paths
 

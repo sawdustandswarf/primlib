@@ -208,9 +208,11 @@ class HybridCaseBottom(Recipe):
         # The strap's catches: strap_anchor's rail plate, housing (with the strap's back) and leaves locked.
         Part("strap_rail", "strap_anchor", {"ply": "panel_t", "rail_base": "catch_base"}, pieces=("rail",),
              to_print=True),
+        # The housing prints with its web support; the leaves print as laid out to print.
         Part("strap_housing", "strap_anchor", {"ply": "panel_t", "rail_base": "catch_base"}, pieces=("housing",),
-             to_print=True),
-        Part("strap_leaves", "strap_anchor", {"ply": "panel_t", "rail_base": "catch_base"}, pieces=("leaf_locked",)),
+             to_print=True, prints=("housing", "web_support")),
+        Part("strap_leaves", "strap_anchor", {"ply": "panel_t", "rail_base": "catch_base"}, pieces=("leaf_locked",),
+             to_print=True, prints=("leaf",)),
         # Tunable: printed on their own at any length; not placed.
         Part("edge_odd", "box_edge", dict({"length": "edge_odd", "size": "edge_size",
                                            "nominal_spacing": "nominal_spacing", "min_spacing": "min_spacing"},
