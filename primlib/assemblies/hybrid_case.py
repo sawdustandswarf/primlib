@@ -50,7 +50,10 @@ _SHARED = ("length", "width", "panel_t", "corner_size", "skin", "panel_gap", "be
            "key_y")
 _RAIL = ("rail_on", "key_rail", "notch_width", "rack_gap", "notch_clear", "drop_on", "taper", "drop_clear",
          "drop_chamfer", "rail_screws")
-BOTTOM_BIND = dict({n: n for n in _SHARED}, height="split_height", key_z="key_z_lower", **{n: n for n in _RAIL})
+_MOUNT = ("mount_on", "mount_length", "mount_width", "mount_fixing", "mount_rows", "mount_row_spacing",
+          "mount_hole_spacing", "mount_bar_type", "mount_bar_size")
+BOTTOM_BIND = dict({n: n for n in _SHARED}, height="split_height", key_z="key_z_lower",
+                   **{n: n for n in _RAIL + _MOUNT})
 TOP_BIND = dict({n: n for n in _SHARED}, height="height - split_height", key_z="key_z_upper")
 
 
@@ -77,6 +80,11 @@ class HybridCase(Assembly):
     deepens until the rack passes `notch_clear` under the edges, which
     aren't cut, and the notched pieces go. Too narrow even for that, the
     rail is left off.
+
+    **The mounting plate** (`mount_on`, rail_mount_plate) is the rail's mate,
+    fixed to the bike's rack: centred under the rail while it shows. Its
+    flanges step down beyond the notch so the plain bottom Y edges pass
+    `notch_clear` over them as the box slides on.
 
     **The hinge row** (`key_hinge`, hinge_run) runs between the rear Z
     edges at the split, its axis the lid's: S, M, L and fit hinges, and T,
@@ -138,6 +146,15 @@ class HybridCase(Assembly):
         Param("drop_clear", "0.5", "the key inside the tongue's neck, each side"),
         Param("drop_chamfer", "1", "45 degrees on the key's tip edges"),
         Param("rail_screws", "1", "1: two rows of screws up through the rail into the bottom panel; 0 none"),
+        Param("mount_on", "1", "1 puts the mounting plate on the rail, 0 leaves it off"),
+        Param("mount_length", "150", "the mounting plate, along the rail"),
+        Param("mount_width", "140", "the mounting plate, across: its flanges reach out to this"),
+        Param("mount_fixing", "0", "the mounting plate to the rack: 0 screws, 1 cable ties"),
+        Param("mount_rows", "2", "the mounting plate's rows of fixings, along the rail, centred"),
+        Param("mount_row_spacing", "120", "between the mounting plate's rows"),
+        Param("mount_hole_spacing", "50", "along each row: as many fixings as fit, centred"),
+        Param("mount_bar_type", "0", "cable ties: the rack's bars, 0 round, 1 square"),
+        Param("mount_bar_size", "10", "cable ties: the bar's diameter, or its width"),
         Param("key_hinge", "'TFT", "the hinge row, from the left rear Z edge: S, M, L, F, and T the little one"),
         Param("hinge_pitch", "10", "the hinges' ring pitch; rings: the length over it, at least 2"),
         Param("hinge_side", "18", "each hinge leaf beyond its tab"),
@@ -155,6 +172,8 @@ class HybridCase(Assembly):
                    "key_x", "key_y", "key_z_lower", "key_z_upper")),
         ("Rail", ("rail_on", "key_rail", "notch_width", "rack_gap", "notch_clear", "drop_on", "taper", "drop_clear",
                   "drop_chamfer", "rail_screws")),
+        ("Mounting plate", ("mount_on", "mount_length", "mount_width", "mount_fixing", "mount_rows",
+                            "mount_row_spacing", "mount_hole_spacing", "mount_bar_type", "mount_bar_size")),
         ("Hinges and latches", ("key_hinge", "hinge_pitch", "hinge_side", "hinge_little", "hinge_pitch_little",
                                 "latch_spacing")),
     )

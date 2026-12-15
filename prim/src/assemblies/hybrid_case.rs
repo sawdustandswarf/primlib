@@ -7,7 +7,8 @@
 //! Its halves are assemblies of their own, split at the joint:
 //! `hybrid_case_bottom` (the base, with the rail) and `hybrid_case_top` (the
 //! lid), each in its own frame from its floor; the top is placed at
-//! `split_height` and turns with the latch plates. **The hinge row**
+//! `split_height` and turns with the latch plates. The base carries the
+//! mounting plate (`mount_on`, `rail_mount_plate`) on its rail. **The hinge row**
 //! (`key_hinge`, `hinge_run`) runs between the rear Z edges at the split, and
 //! **two rotary latches** sit on the front across it, `latch_spacing` apart:
 //! they cross the split, so they are the case's (docs/PLAN.md, C6).
@@ -153,6 +154,17 @@ const RAIL: [&str; 10] = [
     "drop_chamfer",
     "rail_screws",
 ];
+const MOUNT: [&str; 9] = [
+    "mount_on",
+    "mount_length",
+    "mount_width",
+    "mount_fixing",
+    "mount_rows",
+    "mount_row_spacing",
+    "mount_hole_spacing",
+    "mount_bar_type",
+    "mount_bar_size",
+];
 
 /// A half's binds: the shared names, then its height and Z key, then `more`.
 fn half<'a>(height: &'a str, key_z: &'a str, more: &[&'a str]) -> Vec<(&'a str, &'a str)> {
@@ -224,6 +236,15 @@ impl Composite for HybridCase {
                 param("drop_clear", "0.5", "the key inside the tongue's neck, each side"),
                 param("drop_chamfer", "1", "45 degrees on the key's tip edges"),
                 param("rail_screws", "1", "1: two rows of screws up through the rail into the bottom panel; 0 none"),
+                param("mount_on", "1", "1 puts the mounting plate on the rail, 0 leaves it off"),
+                param("mount_length", "150", "the mounting plate, along the rail"),
+                param("mount_width", "140", "the mounting plate, across: its flanges reach out to this"),
+                param("mount_fixing", "0", "the mounting plate to the rack: 0 screws, 1 cable ties"),
+                param("mount_rows", "2", "the mounting plate's rows of fixings, along the rail, centred"),
+                param("mount_row_spacing", "120", "between the mounting plate's rows"),
+                param("mount_hole_spacing", "50", "along each row: as many fixings as fit, centred"),
+                param("mount_bar_type", "0", "cable ties: the rack's bars, 0 round, 1 square"),
+                param("mount_bar_size", "10", "cable ties: the bar's diameter, or its width"),
                 param(
                     "key_hinge",
                     "'TFT",
@@ -269,6 +290,20 @@ impl Composite for HybridCase {
                         "drop_clear",
                         "drop_chamfer",
                         "rail_screws",
+                    ],
+                ),
+                (
+                    "Mounting plate",
+                    &[
+                        "mount_on",
+                        "mount_length",
+                        "mount_width",
+                        "mount_fixing",
+                        "mount_rows",
+                        "mount_row_spacing",
+                        "mount_hole_spacing",
+                        "mount_bar_type",
+                        "mount_bar_size",
                     ],
                 ),
                 (
@@ -340,7 +375,11 @@ impl Composite for HybridCase {
     }
     fn parts(&self) -> Vec<Part> {
         vec![
-            part("bottom", "hybrid_case_bottom", &half("split_height", "key_z_lower", &RAIL)),
+            part(
+                "bottom",
+                "hybrid_case_bottom",
+                &half("split_height", "key_z_lower", &[&RAIL[..], &MOUNT[..]].concat()),
+            ),
             part("top", "hybrid_case_top", &half("height - split_height", "key_z_upper", &[])),
             part(
                 "hinges",

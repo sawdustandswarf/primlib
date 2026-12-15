@@ -254,10 +254,15 @@ class _Compiler:
             cls = primitive(used)
             # The primitive's checks over the recipe's cells, its unbound params at their
             # defaults, for the Status cell.
+            # A formula default may name the primitive's fixed values too (rail_mount_plate's
+            # boss_depth, `=depth + plate_thickness`).
+            consts = {}
+            for name, expr, _ in cls.fixed:
+                consts[name] = expand(expr, consts)
             full = {}
             for p in cls.params:
                 d = str(p.default)
-                full[p.name] = bind.get(p.name) or (expand(d[1:], full) if d.startswith("=") else
+                full[p.name] = bind.get(p.name) or (expand(d[1:], {**consts, **full}) if d.startswith("=") else
                                                     f"<<{d[1:]}>>" if d.startswith("'") else d)
             for test, message in cls.nested_checks(full, guard=f"{shown} > 0" if shown else None):
                 self.check(f"+({test}) <= 0", f"part {part['name']}: {message}")

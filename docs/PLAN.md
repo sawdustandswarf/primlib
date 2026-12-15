@@ -157,7 +157,11 @@ the print list, joints).
   was saved (plate 80 to 84 wide, `joint_y` 7.6 to 7.35), and primlib has the rework.
   - [x] 2.2f1 The hinge row holds 9 hinges (`hinge_run.slots`), as v11's: every hinge
     matches, the latches too; 7 parts differ at v11's values, all v11's new ones
-  - [ ] 2.2f2 The mounting plate (`rail_mount_plate`) on the rail, under the box
+  - [x] 2.2f2 The mounting plate (`rail_mount_plate`, `mount_on`) on the rail, centred, its
+    flanges stepped down to pass under the plain bottom Y edges; matches v11 in every
+    variant. Dropped, it has no step: v11's narrower step fell inside the slot's block and
+    failed the plate's check. `recipe_freecad` now expands a part's formula default over
+    its fixed values too (`boss_depth`, `=depth + plate_thickness`)
   - [ ] 2.2f3 The shoulder strap's catches: a `rail_catch` on each end panel of the base,
     `strap_gap` under the split
   - [ ] 2.2f4 The tunable parts: an edge, a notched edge, a rail section and a corner

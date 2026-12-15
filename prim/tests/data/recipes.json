@@ -1712,6 +1712,19 @@
      "head_r": "2.75",
      "head_h": "2.7"
     },
+    "mount_plate": {
+     "length": "150.0",
+     "plate_width": "140.0",
+     "fixing": "0.0",
+     "rows": "2.0",
+     "row_spacing": "120.0",
+     "hole_spacing": "50.0",
+     "bar_type": "0.0",
+     "bar_size": "10.0",
+     "step_width": "123.0",
+     "step_fillet": "1.1",
+     "step_drop": "3.7"
+    },
     "panel_floor": {
      "length": "344.0",
      "width": "254.0",
@@ -1742,6 +1755,7 @@
     "edge_z/L",
     "edge_z/M",
     "edge_z/S",
+    "mount_plate",
     "rail_end",
     "rail_notch",
     "rail_plain",
@@ -2163,6 +2177,32 @@
      ],
      [
       28.7,
+      130.0,
+      -8.5
+     ]
+    ],
+    [
+     "MountPlate_on_rail",
+     "mount_plate",
+     [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     [
+      100.0,
       130.0,
       -8.5
      ]
@@ -3816,6 +3856,19 @@
      "head_r": "2.75",
      "head_h": "2.7"
     },
+    "bottom/mount_plate": {
+     "length": "150.0",
+     "plate_width": "140.0",
+     "fixing": "0.0",
+     "rows": "2.0",
+     "row_spacing": "120.0",
+     "hole_spacing": "50.0",
+     "bar_type": "0.0",
+     "bar_size": "10.0",
+     "step_width": "123.0",
+     "step_fillet": "1.1",
+     "step_drop": "3.7"
+    },
     "bottom/panel_floor": {
      "length": "344.0",
      "width": "254.0",
@@ -4158,6 +4211,7 @@
     "bottom/edge_z/L",
     "bottom/edge_z/M",
     "bottom/edge_z/S",
+    "bottom/mount_plate",
     "bottom/rail_end",
     "bottom/rail_notch",
     "bottom/rail_plain",
@@ -4596,6 +4650,32 @@
      ],
      [
       28.7,
+      130.0,
+      -8.5
+     ]
+    ],
+    [
+     "Bottom/MountPlate_on_rail",
+     "bottom/mount_plate",
+     [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     [
+      100.0,
       130.0,
       -8.5
      ]
@@ -6034,6 +6114,19 @@
      "head_r": "2.75",
      "head_h": "2.7"
     },
+    "bottom/mount_plate": {
+     "length": "150.0",
+     "plate_width": "140.0",
+     "fixing": "0.0",
+     "rows": "2.0",
+     "row_spacing": "120.0",
+     "hole_spacing": "50.0",
+     "bar_type": "0.0",
+     "bar_size": "10.0",
+     "step_width": "123.0",
+     "step_fillet": "1.1",
+     "step_drop": "3.7"
+    },
     "bottom/panel_floor": {
      "length": "394.0",
      "width": "254.0",
@@ -6376,6 +6469,7 @@
     "bottom/edge_z/L",
     "bottom/edge_z/M",
     "bottom/edge_z/S",
+    "bottom/mount_plate",
     "bottom/rail_end",
     "bottom/rail_notch",
     "bottom/rail_plain",
@@ -6970,6 +7064,32 @@
      ],
      [
       28.7,
+      130.0,
+      -8.5
+     ]
+    ],
+    [
+     "Bottom/MountPlate_on_rail",
+     "bottom/mount_plate",
+     [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     [
+      125.0,
       130.0,
       -8.5
      ]
@@ -8781,6 +8901,19 @@
      "head_r": "2.75",
      "head_h": "2.7"
     },
+    "bottom/mount_plate": {
+     "length": "150.0",
+     "plate_width": "140.0",
+     "fixing": "0.0",
+     "rows": "2.0",
+     "row_spacing": "120.0",
+     "hole_spacing": "50.0",
+     "bar_type": "0.0",
+     "bar_size": "10.0",
+     "step_width": "123.0",
+     "step_fillet": "1.1",
+     "step_drop": "3.7"
+    },
     "bottom/panel_floor": {
      "length": "344.0",
      "width": "254.0",
@@ -9123,6 +9256,7 @@
     "bottom/edge_z/L",
     "bottom/edge_z/M",
     "bottom/edge_z/S",
+    "bottom/mount_plate",
     "bottom/rail_end",
     "bottom/rail_notch",
     "bottom/rail_plain",
@@ -10761,6 +10895,19 @@
      "head_r": "2.75",
      "head_h": "2.7"
     },
+    "bottom/mount_plate": {
+     "length": "150.0",
+     "plate_width": "140.0",
+     "fixing": "0.0",
+     "rows": "2.0",
+     "row_spacing": "120.0",
+     "hole_spacing": "50.0",
+     "bar_type": "0.0",
+     "bar_size": "10.0",
+     "step_width": "140.0",
+     "step_fillet": "1.1",
+     "step_drop": "0.0"
+    },
     "bottom/panel_floor": {
      "length": "344.0",
      "width": "174.0",
@@ -11103,6 +11250,7 @@
     "bottom/edge_z/L",
     "bottom/edge_z/M",
     "bottom/edge_z/S",
+    "bottom/mount_plate",
     "bottom/rail_end",
     "bottom/rail_notch",
     "bottom/rail_plain",
@@ -11541,6 +11689,32 @@
      ],
      [
       32.50660171779822,
+      90.0,
+      -12.35
+     ]
+    ],
+    [
+     "Bottom/MountPlate_on_rail",
+     "bottom/mount_plate",
+     [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     [
+      100.0,
       90.0,
       -12.35
      ]
@@ -12871,6 +13045,19 @@
      "head_r": "2.75",
      "head_h": "2.7"
     },
+    "bottom/mount_plate": {
+     "length": "150.0",
+     "plate_width": "140.0",
+     "fixing": "0.0",
+     "rows": "2.0",
+     "row_spacing": "120.0",
+     "hole_spacing": "50.0",
+     "bar_type": "0.0",
+     "bar_size": "10.0",
+     "step_width": "140.0",
+     "step_fillet": "1.1",
+     "step_drop": "0.0"
+    },
     "bottom/panel_floor": {
      "length": "344.0",
      "width": "114.0",
@@ -13213,6 +13400,7 @@
     "bottom/edge_z/L",
     "bottom/edge_z/M",
     "bottom/edge_z/S",
+    "bottom/mount_plate",
     "bottom/rail_end",
     "bottom/rail_notch",
     "bottom/rail_plain",

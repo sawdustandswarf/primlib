@@ -9,7 +9,8 @@
 //! the rack, the end piece, and the same again. A box too narrow for the
 //! notch drops the rail; too narrow even for that, or with the rail off, the
 //! bottom Y edges are plain edge runs. These choices make what is placed
-//! depend on the values: a recipe under docs/PLAN.md's C5 rule.
+//! depend on the values: a recipe under docs/PLAN.md's C5 rule. The mounting
+//! plate (`mount_on`, `rail_mount_plate`) sits on the rail, centred.
 
 use crate::assemblies::hybrid_case::{
     ALONG_Y, AS_IS, FRONT, Facing, PLYWOOD, Placing, RAIL_ROW, SIDE, corner, edge_run, placing, with_section,
@@ -114,6 +115,15 @@ impl Composite for HybridCaseBottom {
                 param("drop_clear", "0.5", "the key inside the tongue's neck, each side"),
                 param("drop_chamfer", "1", "45 degrees on the key's tip edges"),
                 param("rail_screws", "1", "1: two rows of screws up through the rail into the bottom panel; 0 none"),
+                param("mount_on", "1", "1 puts the mounting plate on the rail, 0 leaves it off"),
+                param("mount_length", "150", "the mounting plate, along the rail"),
+                param("mount_width", "140", "the mounting plate, across: its flanges reach out to this"),
+                param("mount_fixing", "0", "the mounting plate to the rack: 0 screws, 1 cable ties"),
+                param("mount_rows", "2", "the mounting plate's rows of fixings, along the rail, centred"),
+                param("mount_row_spacing", "120", "between the mounting plate's rows"),
+                param("mount_hole_spacing", "50", "along each row: as many fixings as fit, centred"),
+                param("mount_bar_type", "0", "cable ties: the rack's bars, 0 round, 1 square"),
+                param("mount_bar_size", "10", "cable ties: the bar's diameter, or its width"),
             ],
             &[
                 ("Box", &["length", "width", "height", "panel_t"]),
@@ -150,6 +160,20 @@ impl Composite for HybridCaseBottom {
                         "rail_screws",
                     ],
                 ),
+                (
+                    "Mounting plate",
+                    &[
+                        "mount_on",
+                        "mount_length",
+                        "mount_width",
+                        "mount_fixing",
+                        "mount_rows",
+                        "mount_row_spacing",
+                        "mount_hole_spacing",
+                        "mount_bar_type",
+                        "mount_bar_size",
+                    ],
+                ),
             ],
         );
         with_first_order(params, &FIRST_ORDER)
@@ -162,6 +186,7 @@ impl Composite for HybridCaseBottom {
                 "the rail's modelled width (printed narrower by its printer_width_offset)",
             ),
             named("rail_depth", "rail_end.depth", "the rail's tongue, root to tip"),
+            named("mount_clear", "mount_plate.clearance", "the mounting plate's gap round the rail"),
             named(
                 "rail_key_hw",
                 "rail_end.width / 2 + rail_end.tip_radius / tan(30) - rail_end.tip_radius - rail_end.depth / tan(60) + 1 / tan(30) - 1",
@@ -310,6 +335,30 @@ impl Composite for HybridCaseBottom {
                 ],
             )
             .print(),
+            // The box slides on over the plate: beside the rail the notched pieces clear
+            // its top face already; beyond them its flanges step down so the plain
+            // pieces pass notch_clear over them, the step's gusset only as wide as the
+            // room before them.
+            // Dropped, nothing is notched and the step is 0 deep: no step (a narrower one
+            // would fall inside the slot's block).
+            part(
+                "mount_plate",
+                "rail_mount_plate",
+                &[
+                    ("length", "mount_length"),
+                    ("plate_width", "mount_width"),
+                    ("fixing", "mount_fixing"),
+                    ("rows", "mount_rows"),
+                    ("row_spacing", "mount_row_spacing"),
+                    ("hole_spacing", "mount_hole_spacing"),
+                    ("bar_type", "mount_bar_type"),
+                    ("bar_size", "mount_bar_size"),
+                    ("step_width", "rail_dropped > 0 ? mount_width : min(mount_width; rail_span - 2 * notch_clear)"),
+                    ("step_fillet", "notch_clear + gap / 2"),
+                    ("step_drop", "max(0; skin + notch_clear - rail_base - mount_clear)"),
+                ],
+            )
+            .print(),
             panel("panel_floor", "panel_l", "panel_w"),
             panel("panel_side", "side_h", "panel_w"),
             panel("panel_front", "panel_l", "side_h"),
@@ -334,6 +383,13 @@ impl Composite for HybridCaseBottom {
             ("end_length - (panel_t + skin)", "width / 2", "-panel_t - rail_base"),
             &[],
         )?];
+        let plate = r.instance(
+            "MountPlate_on_rail",
+            "mount_plate",
+            ("length / 2 - mount_length / 2", "width / 2", "-panel_t - rail_base"),
+            &[],
+        )?;
+        rail.push(r.choose("mount_on", plate, None));
         for side in ["Left", "Right"] {
             let mut notched = vec![];
             for (piece, part, start) in RAIL_ROW {

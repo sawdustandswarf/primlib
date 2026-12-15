@@ -29,6 +29,9 @@ from primlib.recipe_freecad import make_recipe  # noqa: E402
 
 LATER = ()      # the case's parts the assembly doesn't hold yet
 
+# The case's labels the assembly names otherwise: its object name.
+CASE_LABELS = {"Mounting plate (on the rail)": "MountPlate_on_rail"}
+
 # BikeBox's first order values where they aren't the assembly's defaults
 BIKEBOX = {"length": "300", "width": "220", "height": "160", "key_x": "'SMSFSMS", "key_hinge": "'TSMSFSMST",
            "latch_spacing": "=length / 2"}
@@ -98,7 +101,7 @@ def compare(case_path, values, cells, angle):
         sheet.set(sheet.getCellFromAlias(alias), formula)
     case.getObject("Lid").OpenAngle = angle
     case.recompute()
-    want = measure(case.getObject("Assembly"))
+    want = {CASE_LABELS.get(k, k): v for k, v in measure(case.getObject("Assembly")).items()}
     App.closeDocument(case.Name)
     shutil.rmtree(tmp)
 

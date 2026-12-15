@@ -52,7 +52,8 @@ class HybridCaseBottom(Recipe):
     to the rear. A box too narrow for the notch drops the rail: its support
     deepens until the rack passes `notch_clear` under the edges, which
     aren't cut, and the notched pieces go. Too narrow even for that, or with
-    the rail off, the bottom Y edges are plain edge runs. These choices make
+    the rail off, the bottom Y edges are plain edge runs. The mounting plate
+    (`mount_on`, rail_mount_plate) sits on the rail, centred. These choices make
     what is placed depend on the values: it is a recipe under docs/PLAN.md's
     C5 rule."""
 
@@ -97,6 +98,15 @@ class HybridCaseBottom(Recipe):
         Param("drop_clear", "0.5", "the key inside the tongue's neck, each side"),
         Param("drop_chamfer", "1", "45 degrees on the key's tip edges"),
         Param("rail_screws", "1", "1: two rows of screws up through the rail into the bottom panel; 0 none"),
+        Param("mount_on", "1", "1 puts the mounting plate on the rail, 0 leaves it off"),
+        Param("mount_length", "150", "the mounting plate, along the rail"),
+        Param("mount_width", "140", "the mounting plate, across: its flanges reach out to this"),
+        Param("mount_fixing", "0", "the mounting plate to the rack: 0 screws, 1 cable ties"),
+        Param("mount_rows", "2", "the mounting plate's rows of fixings, along the rail, centred"),
+        Param("mount_row_spacing", "120", "between the mounting plate's rows"),
+        Param("mount_hole_spacing", "50", "along each row: as many fixings as fit, centred"),
+        Param("mount_bar_type", "0", "cable ties: the rack's bars, 0 round, 1 square"),
+        Param("mount_bar_size", "10", "cable ties: the bar's diameter, or its width"),
     )
     first_order = ("length", "width", "height", "panel_t", "key_x", "key_y", "key_z", "rail_on", "key_rail")
     groups = (
@@ -107,9 +117,12 @@ class HybridCaseBottom(Recipe):
                    "key_x", "key_y", "key_z")),
         ("Rail", ("rail_on", "key_rail", "notch_width", "rack_gap", "notch_clear", "drop_on", "taper", "drop_clear",
                   "drop_chamfer", "rail_screws")),
+        ("Mounting plate", ("mount_on", "mount_length", "mount_width", "mount_fixing", "mount_rows",
+                            "mount_row_spacing", "mount_hole_spacing", "mount_bar_type", "mount_bar_size")),
     )
     fixed = (("rail_w", "rail_end.rail_w", "the rail's modelled width (printed narrower by its printer_width_offset)"),
              ("rail_depth", "rail_end.depth", "the rail's tongue, root to tip"),
+             ("mount_clear", "mount_plate.clearance", "the mounting plate's gap round the rail"),
              ("rail_key_hw", "rail_end.width / 2 + rail_end.tip_radius / tan(30) - rail_end.tip_radius "
                              "- rail_end.depth / tan(60) + 1 / tan(30) - 1",
               "the rail's root half-width with its radius: the drop-on key's at the neck"))
@@ -164,6 +177,20 @@ class HybridCaseBottom(Recipe):
                                       "drill_inset": "drill_inset", "nominal_spacing": "nominal_spacing",
                                       "min_spacing": "min_spacing", "screw_r": "screw_r", "head_r": "head_r",
                                       "head_h": "head_h"}, to_print=True),
+        # The box slides on over the plate: beside the rail the notched pieces clear its top
+        # face already; beyond them its flanges step down so the plain pieces pass
+        # notch_clear over them, the step's gusset only as wide as the room before them.
+        # Dropped, nothing is notched and the step is 0 deep: no step (a narrower one
+        # would fall inside the slot's block).
+        Part("mount_plate", "rail_mount_plate", {"length": "mount_length", "plate_width": "mount_width",
+                                                 "fixing": "mount_fixing", "rows": "mount_rows",
+                                                 "row_spacing": "mount_row_spacing",
+                                                 "hole_spacing": "mount_hole_spacing", "bar_type": "mount_bar_type",
+                                                 "bar_size": "mount_bar_size",
+                                                 "step_width": "rail_dropped > 0 ? mount_width : min(mount_width; rail_span - 2 * notch_clear)",
+                                                 "step_fillet": "notch_clear + gap / 2",
+                                                 "step_drop": "max(0; skin + notch_clear - rail_base - mount_clear)"},
+             to_print=True),
         Part("panel_floor", "panel", {"length": "panel_l", "width": "panel_w", "thickness": "panel_t"},
              colour=PLYWOOD),
         Part("panel_side", "panel", {"length": "side_h", "width": "panel_w", "thickness": "panel_t"},
@@ -182,6 +209,9 @@ class HybridCaseBottom(Recipe):
             out.append(r.instance(name, part, at=at, turn=turns))
         plain_y = [r.instance(name, part, at=at, turn=turns) for name, part, at, turns in EDGES_Y]
         rail = [r.instance("Rail", "sections", at=("end_length - (panel_t + skin)", "width / 2", "-panel_t - rail_base"))]
+        plate = r.instance("MountPlate_on_rail", "mount_plate",
+                           at=("length / 2 - mount_length / 2", "width / 2", "-panel_t - rail_base"))
+        rail.append(r.choose("mount_on", plate))
         for side in ("Left", "Right"):
             notched = []
             for piece, part, start in RAIL_ROW:
