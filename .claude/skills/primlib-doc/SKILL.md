@@ -1,5 +1,5 @@
 ---
-name: fc-doc
+name: primlib-doc
 description: >
   How to document a primitive in primlib: one generated page per primitive
   (primlib/primitives/<key>.html, from make_docs.py
@@ -47,12 +47,12 @@ Every primitive has **one documentation page**, and it describes the primitive
 5. **A third angle drawing is always there**, for the whole primitive and for
    each part of an assembly. No page is finished without it. How it is drawn
    (which way the views face, line types, dimensions, titles, the projection
-   symbol) and the isometric view are in `fc-third-angle`.
+   symbol) and the isometric view are in `primlib-drawing`.
 6. **No brands or trademarks.** Don't name a brand, a trademark, or anything
    that could be linked to one company's products. Use the generic term (a
    sailboard, not a Windsurfer), unless the brand name has become the common
    word. Describe where an idea came from by the idea itself. The Topeak
-   exception is in `fc-prototype`.
+   exception is in `primlib-prototype`.
 
 ## The importance of parameters
 
@@ -154,7 +154,7 @@ same (`primlib/primitives/<key>.py` and `prim/src/primitives/<key>.rs`).
 primitive one page, and `index.html` lists them (with the paths). For
 non-revolved primitives with `views`, it draws a shaded isometric view
 (`iso_svg`) and a dimensioned third angle drawing (`views_svg`), both to
-`fc-third-angle`, and the section cutaway (`cutaway_figure`). It also gives the
+`primlib-drawing`, and the section cutaway (`cutaway_figure`). It also gives the
 grouped parameter table with the drawings' letters, the derived values, the
 checks, the FreeCAD, prim format and recipe sections, review notes and the
 sign-off: everything on hinge's page.

@@ -1,6 +1,6 @@
 # box: documentation overrides
 
-The author's requests for this primitive's page. They win over the fc-doc skill
+The author's requests for this primitive's page. They win over the primlib-doc skill
 and its template, for this primitive only. Each entry has the author's words and the date.
 Remove an entry when the author withdraws it.
 

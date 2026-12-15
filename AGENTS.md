@@ -35,6 +35,7 @@ The Python, the reference until Rust replaces it:
 ```bash
 python3 -m unittest discover tests     # plain Python, no FreeCAD needed
 python3 -m primlib list                # what exports as .prim
+python3 primlib/csg.py                 # primlib.csg's self-test: scriptable CSG for parts outside the library, written as .prim and meshed by primlib (the primcad-modelling skill)
 tools/run.sh make_docs.py              # regenerate every primitive's .html and index.html, after any change
 tools/run.sh make_docs.py box          # only the pages named (and index.html)
 cargo run --release -p primlib -- markdown   # then: each page as .md for GitHub, its drawings in figures/ (primlib docs does this itself)
@@ -103,12 +104,12 @@ Step-by-step guides for the work here, in `.claude/skills/<name>/SKILL.md`. Clau
 
 | Skill | When |
 |---|---|
-| `fc-prototype` | first, for any new part or feature: new prototype or not, the rules every printed part keeps, the check tools |
-| `fc-primitive` | writing or changing a primitive, and the project script around it |
-| `fc-doc` | a primitive's generated page: the template and `<key>.doc.md` overrides |
-| `fc-third-angle` | the drawings on a page: third angle projection and the isometric view, drawn one way everywhere |
-| `fc-composite` | recipes and assemblies: primitives placed together, compiled for FreeCAD |
-| `fc-configurator` | a dialog in FreeCAD to configure a composite (draft) |
+| `primlib-prototype` | first, for any new part or feature: new prototype or not, the rules every printed part keeps, the check tools |
+| `primlib-primitive` | writing or changing a primitive, and the project script around it |
+| `primlib-doc` | a primitive's generated page: the template and `<key>.doc.md` overrides |
+| `primlib-drawing` | the drawings on a page: third angle projection and the isometric view, drawn one way everywhere |
+| `primlib-composite` | recipes and assemblies: primitives placed together, compiled for FreeCAD |
+| `primlib-configurator` | a dialog in FreeCAD to configure a composite (draft) |
 
 ## Rules
 

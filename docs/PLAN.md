@@ -504,7 +504,7 @@ target, not the format; **the FreeCAD file stays parametric**: every first order
 parameter, changed on the sheet, lays out again on recompute, as Rust's layout does.
 
 - [x] C1 (2026-11-24) `first_order` on a parameter (`.prim` definitions, written only
-  when true): the parameters a user tailors a part with (`fc-doc`'s class), declared as
+  when true): the parameters a user tailors a part with (`primlib-doc`'s class), declared as
   `first_order` (Python) and `with_first_order` (Rust), read back into `Param`. The
   hybrid case's 14 marked: its sizes, `open_angle`, `panel_t`, the six keys, `rail_on`,
   `latch_spacing` (to confirm). Fixtures regenerated: only `hybrid_case.prim` changed.

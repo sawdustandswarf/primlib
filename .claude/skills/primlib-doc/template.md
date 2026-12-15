@@ -35,7 +35,7 @@ word the same**, one paragraph per blank line:
   - For several solids (`**Sides:**` on hinge): the solids' names
     (`{name}_side_a`, ...), so a project can place them apart.
 
-Names in backticks become code on the page. No brands (fc-prototype), no
+Names in backticks become code on the page. No brands (primlib-prototype), no
 history.
 
 ## 2. Isometric View
@@ -43,7 +43,7 @@ history.
 The whole primitive at its defaults, from front, right and above, the origin
 marked, the axes beside it. Dimensioned with the **first order parameters**:
 `iso` (Python) / `Page.iso` with `iso_dim(...)` (Rust). Drawn by the generator
-whenever `views` is set. How to draw it: `fc-third-angle`.
+whenever `views` is set. How to draw it: `primlib-drawing`.
 
 For several parts, more isometric views can follow it, each of some parts
 alone (rotary_latch: its two plates, which the knob hides; rail_catch: the

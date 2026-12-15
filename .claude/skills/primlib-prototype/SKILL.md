@@ -1,13 +1,13 @@
 ---
-name: fc-prototype
+name: primlib-prototype
 description: >
   The entry point for adding a feature or part to primlib, the library of parametric
   primitives for 3D-printed parts (FreeCAD and the .prim format): deciding whether it needs
   a new prototype or an existing primitive, recipe or assembly can do it, the rules every
   printed part must keep (one surface-normal clearance, a size offset only where absolute
   size matters, no supports, a file that recomputes in stock FreeCAD, reuse of existing
-  primitives), the check tools, and which skill does each later step (fc-primitive, fc-doc,
-  fc-composite, fc-configurator). Use before designing or building a new latch, hinge, rail,
+  primitives), the check tools, and which skill does each later step (primlib-primitive, primlib-doc,
+  primlib-composite, primlib-configurator). Use before designing or building a new latch, hinge, rail,
   connector, mount or any other new printed part, or a feature on an existing one, and
   before handing a prototype over as done.
 ---
@@ -17,7 +17,7 @@ description: >
 A **prototype** is a part (or a set of mating parts) built by a script, saved as a
 FreeCAD file, documented, and printed to test it. Once it works, it becomes a
 primlib primitive, and recipes and assemblies put it together with others
-(`fc-composite`): a file tailored by editing its sheet.
+(`primlib-composite`): a file tailored by editing its sheet.
 
 Read `AGENTS.md` first: its commands, rules and docs map apply throughout.
 
@@ -25,11 +25,11 @@ Read `AGENTS.md` first: its commands, rules and docs map apply throughout.
 
 | Step | Skill | What it covers |
 |---|---|---|
-| Decide, and the shared rules | **fc-prototype** (this one) | New prototype or not; clearance, size offset, supports, portability; the check tools |
-| Write the primitive | **fc-primitive** | The primitive and the project script around it: frame, parameters, checks, loads, motion, print layout, proving defaults |
-| Document it | **fc-doc** | One generated page per primitive, current state only, the template, per-primitive overrides |
-| Put it together | **fc-composite** | Recipes and assemblies: primitives placed together, compiled for FreeCAD (the hybrid case) |
-| Configure it | **fc-configurator** | A dialog in FreeCAD that sets up a configuration of a composite (draft) |
+| Decide, and the shared rules | **primlib-prototype** (this one) | New prototype or not; clearance, size offset, supports, portability; the check tools |
+| Write the primitive | **primlib-primitive** | The primitive and the project script around it: frame, parameters, checks, loads, motion, print layout, proving defaults |
+| Document it | **primlib-doc** | One generated page per primitive, current state only, the template, per-primitive overrides |
+| Put it together | **primlib-composite** | Recipes and assemblies: primitives placed together, compiled for FreeCAD (the hybrid case) |
+| Configure it | **primlib-configurator** | A dialog in FreeCAD that sets up a configuration of a composite (draft) |
 
 Load each skill when you reach its step.
 
@@ -53,10 +53,10 @@ Then choose the first option that works:
    this skill doesn't apply.
 2. **Extend an existing primitive.** It does most of it: add the missing
    parameter or feature to it. Keep its printed and tested geometry identical at
-   its old values, and prove that with the baseline (`fc-primitive`, section 3).
+   its old values, and prove that with the baseline (`primlib-primitive`, section 3).
 3. **A new prototype built from existing parts.** The function is new, but
    existing primitives supply the geometry: nest them in a primitive
-   (`b.part`), or place them with a recipe (`fc-composite`).
+   (`b.part`), or place them with a recipe (`primlib-composite`).
 4. **A new prototype from scratch.** Only when nothing above can work. Say why
    each existing candidate doesn't fit.
 
@@ -169,7 +169,7 @@ Before writing any geometry, reuse what's there:
 
 Something already printed and proven beats a new design for the same job.
 Each time, move what the new work shares with existing primitives to where it
-belongs (`fc-primitive`, section 1).
+belongs (`primlib-primitive`, section 1).
 
 ## Tools
 
@@ -214,8 +214,8 @@ Known limits, until they're fixed:
   volumes and times have been reported.
 - `check_portable.py` reports no outside modules, and the sheet alone tailors
   the part.
-- The primitive's own checks are done (`fc-primitive`), and its page is
-  generated and follows `fc-doc`.
+- The primitive's own checks are done (`primlib-primitive`), and its page is
+  generated and follows `primlib-doc`.
 - Reuse was considered, and any refactor was proven, with the baseline, to
   leave printed geometry unchanged.
 - `README.md` (the primitive's section), `docs/PLAN.md` and `TODO.md` are

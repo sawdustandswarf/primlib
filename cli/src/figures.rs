@@ -157,7 +157,7 @@ pub fn shape_svg(groups: &[Vec<Vec<P2>>], lines: &[Vec<P2>]) -> String {
     out
 }
 
-/// Third angle projection (`.claude/skills/fc-third-angle`): each view's
+/// Third angle projection (`.claude/skills/primlib-drawing`): each view's
 /// (u, v) in model coordinates, seen along -(u × v). The front view looks
 /// from the front (-y); the top view goes above it, the right side view to
 /// its right.
@@ -515,7 +515,7 @@ pub fn approve(svg: &str, line: &str) -> String {
 /// edges wide, hidden ones dashed, the round features' centre lines,
 /// `dims`, the views' titles, the border and the title block; a single
 /// view alone, without titles, border or block.
-/// The datum origin symbol at (ox, oy) on the drawing (fc-third-angle, "The
+/// The datum origin symbol at (ox, oy) on the drawing (primlib-drawing, "The
 /// origin"): a circle quartered, the upper right and lower left quarters
 /// filled (`make_docs.origin_symbol`).
 fn origin_symbol(ox: f64, oy: f64) -> String {
@@ -742,7 +742,7 @@ pub fn views_svg(
         }
         if let Some(o) = sheet.origin {
             // The origin first, behind everything: the datum origin symbol
-            // (fc-third-angle, "The origin").
+            // (primlib-drawing, "The origin").
             let (ox, oy) = xy(uv(name, o));
             out.push_str(&origin_symbol(ox, oy));
         }

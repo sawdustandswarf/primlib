@@ -473,7 +473,7 @@ def front_svg(shape, dims=()):
     return shape_svg([], seen, hidden=hidden, dims=placed)
 
 
-# Third angle projection (.claude/skills/fc-third-angle): (u, v) axes in
+# Third angle projection (.claude/skills/primlib-drawing): (u, v) axes in
 # model coordinates, each view looking along -(u x v). The front view looks
 # from the front (-y), the top view goes above it and the right side view
 # to its right.
@@ -731,7 +731,7 @@ def title_block(right, bottom, title, key):
 
 
 def origin_symbol(ox, oy):
-    """The datum origin symbol at (ox, oy) on the drawing (fc-third-angle,
+    """The datum origin symbol at (ox, oy) on the drawing (primlib-drawing,
     "The origin"): a circle quartered, the upper right and lower left
     quarters filled."""
     r = ORIGIN_R
@@ -746,7 +746,7 @@ def origin_symbol(ox, oy):
 def views_svg(shape, dims, width=620.0, max_height=560.0, only=None, letters=None,
               title=None, key=None, origin=None, shade=False):
     """Top, front and right side views of `shape` in third angle projection
-    (.claude/skills/fc-third-angle), with `dims`: (view, kind, p1, p2, at,
+    (.claude/skills/primlib-drawing), with `dims`: (view, kind, p1, p2, at,
     label), the points in model coordinates. Kind "u" or "v" measures
     along that view axis, drawn `at` rows beyond the view (u: + below,
     - above; v: + left, - right); "a" measures p1 to p2 directly, drawn
@@ -898,7 +898,7 @@ def views_svg(shape, dims, width=620.0, max_height=560.0, only=None, letters=Non
                                f'stroke-width="0.6" stroke-linejoin="round"/>')
         if origin is not None:
             # The origin first, behind everything: the datum origin symbol
-            # (fc-third-angle, "The origin").
+            # (primlib-drawing, "The origin").
             out.append(origin_symbol(*xy(_uv(name, origin))))
         # Centre lines of the round features: a cross where the axis points
         # at the viewer, a line along it where it lies across the view.

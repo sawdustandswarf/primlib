@@ -60,10 +60,10 @@ Sheet stock, cut rather than printed. Used for the hybrid case's floor, side and
 
 ## Docs generator
 
-What `make_docs.py` is still missing against the page template (`.claude/skills/fc-doc/template.md`):
+What `make_docs.py` is still missing against the page template (`.claude/skills/primlib-doc/template.md`):
 
 - [x] an isometric view
-- [x] (2026-11-28) the template is now hinge's page (fc-doc `template.md`): the first order parameters, the frame and the print orientation go in the introduction, the drawings and the parameter reference's first group, not sections of their own; `plate` reworked to it
+- [x] (2026-11-28) the template is now hinge's page (primlib-doc `template.md`): the first order parameters, the frame and the print orientation go in the introduction, the drawings and the parameter reference's first group, not sections of their own; `plate` reworked to it
 - [ ] the other pages to hinge's pattern (bold-labelled introduction, grouped parameters, section cutaway), page by page (each needs signing off again); latch done (2026-11-28)
 - [ ] a detail for each part of a primitive with several parts
 - [ ] reading `<key>.doc.md` overrides

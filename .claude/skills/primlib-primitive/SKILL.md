@@ -1,5 +1,5 @@
 ---
-name: fc-primitive
+name: primlib-primitive
 description: >
   How to write or change the Python that builds a part in primlib: a primitive
   (primlib/primitives/<key>.py, a Primitive class built with Builder from expressions over
@@ -8,7 +8,7 @@ description: >
   keeping defaults stable (the baseline), recording for the .prim format, strength sizing,
   motion checks, print checks and what to update afterwards. Use when writing a new
   primitive or prototype script, or changing the geometry or parameters of an existing one;
-  load fc-prototype first to decide whether new geometry is needed at all.
+  load primlib-prototype first to decide whether new geometry is needed at all.
 ---
 
 # Developing a primitive
@@ -19,7 +19,7 @@ plain FreeCAD objects bound to them; recorded, it exports as a `.prim` file that
 other programs build without FreeCAD. The project script around it checks the
 part works and gets it to the printer.
 
-Before starting, `fc-prototype` has decided that new geometry is needed, and how
+Before starting, `primlib-prototype` has decided that new geometry is needed, and how
 much (a new primitive, or extending one). Its shared rules apply here: one
 clearance, a size offset only where absolute size matters, no supports, and a
 saved file that needs no outside code. Read `AGENTS.md` ("How it fits together"),
@@ -32,7 +32,7 @@ README's "Adding a primitive", and the nearest existing primitive before writing
 | `primlib/core.py` | General building blocks: `Builder` methods, `Param`, shared checks. |
 | `primlib/primitives/<key>.py` | The geometry and its rules: parameters, derived values, checks, the build. One general class per file. |
 | `primlib/paths/<key>.py` | An outline more than one primitive draws, declared once (`dovetail`). |
-| `primlib/recipes/`, `primlib/assemblies/` | General patterns of primitives placed together (`fc-composite`). |
+| `primlib/recipes/`, `primlib/assemblies/` | General patterns of primitives placed together (`primlib-composite`). |
 | The project script, in the project that uses primlib | What belongs to one use: the loads, the motion checks, the print layout, the STL, renders. |
 | The project's notes | The record: what was built, values and why, what was checked and printed. |
 
@@ -57,7 +57,7 @@ Anything specific to one design stays in the project, not in primlib.
   - Values set by something outside the design go in `fixed` (read only), as
     rail15's do.
 - **First order set.** Decide which parameters are first order (see
-  `fc-doc`), put them first, and keep them few. Make the rest second order,
+  `primlib-doc`), put them first, and keep them few. Make the rest second order,
   with defaults taken from a print where one exists.
 - **Derived values** carry the working. Write each as a formula with a note, so
   the page and the sheet show it. If a value can be derived ("the largest pin
@@ -93,7 +93,7 @@ Anything specific to one design stays in the project, not in primlib.
 - **Several parts.** Each part is its own object in the result compound
   (`{name}_base`, `{name}_knob`, ...), built in its working position, so a
   project or an assembly can find and place each one (an assembly takes them
-  as pieces: `fc-composite`).
+  as pieces: `primlib-composite`).
 - **Reuse.** Import shared shapes instead of copying them (rotary_latch takes
   rail15's fixed values and shape; the rails share the `dovetail` path). Nest
   another primitive with `b.part(Inner, suffix, bind)` and its
@@ -176,12 +176,12 @@ primlib.
   part as a `.prim` file and render it with view4d (`view4d part.prim --png
   out.png`), or draw PNGs with a z-buffer of your own.
 
-Then run fc-prototype's tools on the saved file: `tools/print_check.py` (PASS)
+Then run primlib-prototype's tools on the saved file: `tools/print_check.py` (PASS)
 and `tools/check_portable.py` (stock FreeCAD only).
 
 ## 5. Afterwards
 
-- Documentation: follow `fc-doc`, and regenerate with
+- Documentation: follow `primlib-doc`, and regenerate with
   `tools/run.sh make_docs.py`.
 - `README.md`: the primitive's line in the layout, and a short section.
 - `docs/PLAN.md` and `TODO.md`: what's done, and anything left open.

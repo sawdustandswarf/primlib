@@ -116,7 +116,7 @@ A definition is one primitive, kept as a tree of operations (version 1), or a re
 |---|---|
 | `format`, `version` | Always `"primlib.prim"` and `1`. A reader refuses any other format, or a version above the ones it knows. |
 | `primitive`, `title` | The library's key for the primitive, and its title. |
-| `params` | In order. `default` is an expression: a number, a formula starting with `=` over the params before it, or a string starting with `'`. `group` is the heading it sits under, or null. `first_order` is true for one a user tailors the part with (overall sizes, counts, keys, what it mates with, `clearance`: `fc-doc`'s class), and left out otherwise; a writer for a target edited by hand puts those first. |
+| `params` | In order. `default` is an expression: a number, a formula starting with `=` over the params before it, or a string starting with `'`. `group` is the heading it sits under, or null. `first_order` is true for one a user tailors the part with (overall sizes, counts, keys, what it mates with, `clearance`: `primlib-doc`'s class), and left out otherwise; a writer for a target edited by hand puts those first. |
 | `fixed`, `derived` | Named expressions, in the order they are evaluated ([EXPRESSIONS.md](EXPRESSIONS.md#names-and-their-order)). |
 | `checks` | Expressions that must be over 0 for a valid part. Each failure's `message` says what to change. A reader shows failed checks and does not build. |
 | `values` | Optional. Parameter values to build at, name → expression, in place of the defaults. |

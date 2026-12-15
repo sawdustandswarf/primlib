@@ -1,5 +1,5 @@
 ---
-name: fc-third-angle
+name: primlib-drawing
 description: >
   The drafting standard for the drawings on primlib's primitive pages: the isometric view
   (just below the introduction, dimensioned with the first order parameters) and the third
@@ -19,12 +19,12 @@ Every primitive page with a drawing has two:
 
 1. **The isometric view**, just below the introduction. It shows the part at
    its defaults, dimensioned with its **first order parameters**, the most
-   important ones (`fc-doc`). Their table is directly under it.
+   important ones (`primlib-doc`). Their table is directly under it.
 2. **The third angle projection** under "Views". It dimensions every
    parameter the views can show. Their table is directly under it.
 
 Both are drawn to one drafting standard, modelled on ISO 128 (lines) and
-ISO 129 (dimensions). `fc-doc` says what else is on the page.
+ISO 129 (dimensions). `primlib-doc` says what else is on the page.
 
 ## 1. The views
 
@@ -40,7 +40,7 @@ to right), y is width (front to rear), z is height (up).
 - In third angle, each view is placed on the side it is seen from: the top above,
   the right side to the right.
 - The views share one scale and stay in line.
-- The primitive's frame is stated in its docstring (`fc-primitive`), and the
+- The primitive's frame is stated in its docstring (`primlib-primitive`), and the
   drawing follows it. Don't turn the drawing to suit a part.
 - A path's page draws its outline alone, as the `side` view, with no border,
   titles or title block.

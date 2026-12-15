@@ -1,5 +1,5 @@
 ---
-name: fc-composite
+name: primlib-composite
 description: >
   How to put primlib primitives together into a composite: a recipe (primlib/recipe.py,
   primlib/recipes/) that places primitives as parts (a row by key, a series, a choice, a
@@ -28,7 +28,7 @@ It records as a `.prim` file (version 2, `docs/FORMAT.md#recipes`) that view4d
 draws live, and `primlib/recipe_freecad.py` compiles it into a FreeCAD document
 that stock FreeCAD recomputes by itself, tailored by editing its sheet.
 
-The parts themselves are primitives (`fc-primitive`). This skill covers putting
+The parts themselves are primitives (`primlib-primitive`). This skill covers putting
 them together. Read `primlib/recipe.py`'s docstrings, then the examples:
 `primlib/recipes/edge_run.py` (a keyed run), `primlib/assemblies/hinged_lid.py`
 (a small assembly with a joint) and `primlib/assemblies/hybrid_case.py` (the
@@ -138,7 +138,7 @@ The user changes the layout by editing values, never by editing the code.
   - FreeCAD drops the brackets in `(a ? 1 : 0) > 0` when it saves: write
     conditions as nested `test ? <<message>> : (...)` with plain comparisons.
     `recipe_check` reopens the saved file to catch this.
-- `tools/check_portable.py` (fc-prototype's tools) must report stock FreeCAD
+- `tools/check_portable.py` (primlib-prototype's tools) must report stock FreeCAD
   only on a saved composite.
 
 ## 6. What the FreeCAD compiler makes

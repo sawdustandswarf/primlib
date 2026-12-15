@@ -1,5 +1,5 @@
 ---
-name: fc-configurator
+name: primlib-configurator
 description: >
   DRAFT, not yet used. How to refine a primlib composite in FreeCAD (a recipe or assembly
   compiled by make_recipe, such as the hybrid case) with a dialog inside FreeCAD that sets
@@ -14,7 +14,7 @@ description: >
 it must keep, and the questions to settle with the author when the first one is
 built. After that, rewrite this skill from what worked.
 
-A composite (`fc-composite`) compiled for FreeCAD is already tailored by editing
+A composite (`primlib-composite`) compiled for FreeCAD is already tailored by editing
 its sheet: every name is a cell aliased `{name}_{x}`, and the `Status` cell says
 OK or what to change. A configurator is a dialog in FreeCAD that makes this
 easier: it shows the choices that matter, checks them, and writes the cells.
