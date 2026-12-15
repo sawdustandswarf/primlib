@@ -93,8 +93,9 @@ impl Composite for HingeRun {
             named("fit_hinge", "max(fit_length; 7)", "the fit hinge built: at least 7"),
         ]
     }
+    /// Two more than an edge run's: the case's hinge row, `'TSMSFSMST`.
     fn slots(&self) -> i64 {
-        7
+        9
     }
     fn checks(&self) -> Vec<Check> {
         key_checks(LETTERS)

@@ -558,7 +558,7 @@
       "fixed": [],
       "derived": [{"name": "raw_fit", "expr": "count(key; <<F>>) > 0 ? (run - (len(key) + 1) * gap - count(key; <<S>>) * small - count(key; <<M>>) * medium - count(key; <<L>>) * large - count(key; <<T>>) * little) / count(key; <<F>>) : 0", "note": "the fit length with the key as typed"}, {"name": "use", "expr": "raw_fit < min_fit ? fallback : key", "note": "the key in use: as typed, or the fallback"}, {"name": "fit_length", "expr": "count(use; <<F>>) > 0 ? (run - (len(use) + 1) * gap - count(use; <<S>>) * small - count(use; <<M>>) * medium - count(use; <<L>>) * large - count(use; <<T>>) * little) / count(use; <<F>>) : 0", "note": "each fit hinge's length"}, {"name": "fit_hinge", "expr": "max(fit_length; 7)", "note": "the fit hinge built: at least 7"}],
       "checks": [{"expr": "count(key; <<S>>) + count(key; <<M>>) + count(key; <<L>>) + count(key; <<F>>) + count(key; <<T>>) == len(key)", "message": "key has a letter other than S M L F T"}, {"expr": "count(fallback; <<S>>) + count(fallback; <<M>>) + count(fallback; <<L>>) + count(fallback; <<F>>) + count(fallback; <<T>>) == len(fallback)", "message": "fallback has a letter other than S M L F T"}, {"expr": "count(fallback; <<F>>)", "message": "fallback needs an F"}, {"expr": "fit_length >= min_fit", "message": "the run is too short, even with the fallback key"}],
-      "slots": 7,
+      "slots": 9,
       "result": 3,
       "motion": [],
       "parts": [

@@ -1,11 +1,11 @@
 """The hybrid case assembly (primlib/assemblies/hybrid_case.py) built in
 FreeCAD against the original FreeCAD model of the case it rewrites
-(HybridCaseComponents10.FCStd, not in this repository): every part shown, by name, the same volume
-and the same bounds where it is placed.
+(BikeBox.FCStd, the hybrid case v11, not in this repository): every part shown, by name, the
+same volume and the same bounds where it is placed.
 
     tools/run.sh tools/case_check.py CASE.FCStd
 
-At the defaults, then with the lid open, other keys and another length,
+At BikeBox's sizes and keys (BIKEBOX: the assembly's own defaults are another box), then with the lid open, other keys and another length,
 the rail off, and a box narrow enough to drop the rail (VARIANTS: the same
 change made to the case's sheets and to the assembly's values). The case
 file is copied to a temporary folder and the copy opened; the original is
@@ -29,13 +29,17 @@ from primlib.recipe_freecad import make_recipe  # noqa: E402
 
 LATER = ()      # the case's parts the assembly doesn't hold yet
 
+# BikeBox's first order values where they aren't the assembly's defaults
+BIKEBOX = {"length": "300", "width": "220", "height": "160", "key_x": "'SMSFSMS", "key_hinge": "'TSMSFSMST",
+           "latch_spacing": "=length / 2"}
+
 # (the assembly's values, the case's cells as (sheet, alias, formula), the case's lid angle)
 VARIANTS = [
     ({}, [], 0),
     ({"open_angle": "60", "key_x": "'SFMF", "key_z_upper": "'SF", "key_rail": "'SFM", "key_hinge": "'TSFMT",
       "length": "400"},
-     [("Corners", "EdgeX_Key", "'SFMF"), ("Corners", "EdgeZUpper_Key", "'SF"), ("Corners", "Rail_Key", "'SFM"),
-      ("Corners", "Hinge_Key", "'TSFMT"),
+     [("PrimaryDimensions", "EdgeX_Key", "'SFMF"), ("PrimaryDimensions", "EdgeZUpper_Key", "'SF"),
+      ("PrimaryDimensions", "Rail_Key", "'SFM"), ("PrimaryDimensions", "Hinge_Key", "'TSFMT"),
       ("PrimaryDimensions", "Length", "=400 mm")], 60),
     ({"rail_on": "0"}, [("Corners", "RailOn", "=0")], 0),
     ({"width": "180"}, [("PrimaryDimensions", "Width", "=180 mm")], 0),
@@ -99,7 +103,7 @@ def compare(case_path, values, cells, angle):
     shutil.rmtree(tmp)
 
     doc = App.newDocument("hybrid_case")
-    group = make_recipe(export("hybrid_case"), doc, "HybridCase", **values)
+    group = make_recipe(export("hybrid_case"), doc, "HybridCase", **{**BIKEBOX, **values})
     got = {case_name(label): v for label, v in measure(group).items()}
     App.closeDocument(doc.Name)
 

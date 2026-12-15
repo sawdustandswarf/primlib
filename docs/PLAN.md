@@ -150,6 +150,19 @@ the print list, joints).
       with other keys (the hinges' too) and length 400, 48 rail off, 53 dropped,
       0 differ. Not yet: the original's tunable parts (odd lengths to print on their own)
       and its print list of whole hinges
+- [ ] 2.2f The case as published, v11 (BikeBox, 2026-12-15): `tools/case_check.py` now
+  compares against `BikeBox.FCStd` at its sizes and keys (300 by 220 by 160, `'SMSFSMS`,
+  `'TSMSFSMST`, the latches `length / 2` apart). The assembly's defaults stay the v10 box.
+  Against v10 the latches no longer match: fc_lib's rotary_latch was reworked after v10
+  was saved (plate 80 to 84 wide, `joint_y` 7.6 to 7.35), and primlib has the rework.
+  - [x] 2.2f1 The hinge row holds 9 hinges (`hinge_run.slots`), as v11's: every hinge
+    matches, the latches too; 7 parts differ at v11's values, all v11's new ones
+  - [ ] 2.2f2 The mounting plate (`rail_mount_plate`) on the rail, under the box
+  - [ ] 2.2f3 The shoulder strap's catches: a `rail_catch` on each end panel of the base,
+    `strap_gap` under the split
+  - [ ] 2.2f4 The tunable parts: an edge, a notched edge, a rail section and a corner
+    hinge, each its own length, to print on their own
+  - [ ] 2.2f5 The print list: a count of each piece the box shows, whole hinges
 
 ## P3 — Paths
 

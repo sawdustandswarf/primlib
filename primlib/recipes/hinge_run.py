@@ -66,7 +66,7 @@ class HingeRun(Recipe):
         ("fit_length", fit("use"), "each fit hinge's length"),
         ("fit_hinge", "max(fit_length; 7)", "the fit hinge built: at least 7"),
     )
-    slots = 7
+    slots = 9   # two more than an edge run's: the case's hinge row, 'TSMSFSMST
     checks = tuple(
         (" + ".join(f"count({k}; <<{c}>>)" for c in LETTERS) + f" == len({k})",
          f"{k} has a letter other than {' '.join(LETTERS)}") for k in ("key", "fallback")
