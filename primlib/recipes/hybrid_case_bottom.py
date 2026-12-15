@@ -111,6 +111,9 @@ class HybridCaseBottom(Recipe):
         Param("mount_bar_size", "10", "cable ties: the bar's diameter, or its width"),
         Param("strap_on", "1", "1 puts a strap catch on each end panel of the base, 0 leaves them off"),
         Param("strap_gap", "1", "each catch's rail plate, its top end below the split"),
+        Param("edge_odd", "12.5", "tunable: an edge piece this long, printed on its own, not placed"),
+        Param("notch_odd", "=edge_odd", "tunable: a notched bottom Y edge piece (the rack's notch, no bottom screws)"),
+        Param("rail_odd", "=edge_odd", "tunable: a rail middle section, to go with the edge piece"),
     )
     first_order = ("length", "width", "height", "panel_t", "key_x", "key_y", "key_z", "rail_on", "key_rail")
     groups = (
@@ -124,6 +127,7 @@ class HybridCaseBottom(Recipe):
         ("Mounting plate", ("mount_on", "mount_length", "mount_width", "mount_fixing", "mount_rows",
                             "mount_row_spacing", "mount_hole_spacing", "mount_bar_type", "mount_bar_size")),
         ("Strap catches", ("strap_on", "strap_gap")),
+        ("Tunable parts", ("edge_odd", "notch_odd", "rail_odd")),
     )
     fixed = (("rail_w", "rail_end.rail_w", "the rail's modelled width (printed narrower by its printer_width_offset)"),
              ("rail_depth", "rail_end.depth", "the rail's tongue, root to tip"),
@@ -207,6 +211,19 @@ class HybridCaseBottom(Recipe):
         Part("strap_housing", "strap_anchor", {"ply": "panel_t", "rail_base": "catch_base"}, pieces=("housing",),
              to_print=True),
         Part("strap_leaves", "strap_anchor", {"ply": "panel_t", "rail_base": "catch_base"}, pieces=("leaf_locked",)),
+        # Tunable: printed on their own at any length; not placed.
+        Part("edge_odd", "box_edge", dict({"length": "edge_odd", "size": "edge_size",
+                                           "nominal_spacing": "nominal_spacing", "min_spacing": "min_spacing"},
+                                          **SECTION, **SCREWS), to_print=True),
+        Part("notch_odd", "box_edge", dict({"length": "notch_odd", "size": "edge_size", "relief": "notch_depth",
+                                            "holes_x": "0", "nominal_spacing": "nominal_spacing",
+                                            "min_spacing": "min_spacing"}, **SECTION, **SCREWS), to_print=True),
+        Part("rail_odd", "topeak_rail", {"length": "rail_odd", "base_width": "-1", "end_taper": "0",
+                                         "base_depth": "rail_base", "printer_width_offset": "0.2",
+                                         "screws": "rail_screws", "screw_y": "rail_screw_y",
+                                         "drill_inset": "drill_inset", "nominal_spacing": "nominal_spacing",
+                                         "min_spacing": "min_spacing", "screw_r": "screw_r", "head_r": "head_r",
+                                         "head_h": "head_h"}, to_print=True),
         Part("panel_floor", "panel", {"length": "panel_l", "width": "panel_w", "thickness": "panel_t"},
              colour=PLYWOOD),
         Part("panel_side", "panel", {"length": "side_h", "width": "panel_w", "thickness": "panel_t"},

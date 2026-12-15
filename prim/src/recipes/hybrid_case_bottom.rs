@@ -128,6 +128,13 @@ impl Composite for HybridCaseBottom {
                 param("mount_bar_size", "10", "cable ties: the bar's diameter, or its width"),
                 param("strap_on", "1", "1 puts a strap catch on each end panel of the base, 0 leaves them off"),
                 param("strap_gap", "1", "each catch's rail plate, its top end below the split"),
+                param("edge_odd", "12.5", "tunable: an edge piece this long, printed on its own, not placed"),
+                param(
+                    "notch_odd",
+                    "=edge_odd",
+                    "tunable: a notched bottom Y edge piece (the rack's notch, no bottom screws)",
+                ),
+                param("rail_odd", "=edge_odd", "tunable: a rail middle section, to go with the edge piece"),
             ],
             &[
                 ("Box", &["length", "width", "height", "panel_t"]),
@@ -179,6 +186,7 @@ impl Composite for HybridCaseBottom {
                     ],
                 ),
                 ("Strap catches", &["strap_on", "strap_gap"]),
+                ("Tunable parts", &["edge_odd", "notch_odd", "rail_odd"]),
             ],
         );
         with_first_order(params, &FIRST_ORDER)
@@ -380,6 +388,51 @@ impl Composite for HybridCaseBottom {
             part("strap_rail", "strap_anchor", &catch).pieces(&["rail"]).print(),
             part("strap_housing", "strap_anchor", &catch).pieces(&["housing"]).print(),
             part("strap_leaves", "strap_anchor", &catch).pieces(&["leaf_locked"]),
+            // Tunable: printed on their own at any length; not placed.
+            part(
+                "edge_odd",
+                "box_edge",
+                &with_section(&[
+                    ("length", "edge_odd"),
+                    ("size", "edge_size"),
+                    ("nominal_spacing", "nominal_spacing"),
+                    ("min_spacing", "min_spacing"),
+                ]),
+            )
+            .print(),
+            part(
+                "notch_odd",
+                "box_edge",
+                &with_section(&[
+                    ("length", "notch_odd"),
+                    ("size", "edge_size"),
+                    ("relief", "notch_depth"),
+                    ("holes_x", "0"),
+                    ("nominal_spacing", "nominal_spacing"),
+                    ("min_spacing", "min_spacing"),
+                ]),
+            )
+            .print(),
+            part(
+                "rail_odd",
+                "topeak_rail",
+                &[
+                    ("length", "rail_odd"),
+                    ("base_width", "-1"),
+                    ("end_taper", "0"),
+                    ("base_depth", "rail_base"),
+                    ("printer_width_offset", "0.2"),
+                    ("screws", "rail_screws"),
+                    ("screw_y", "rail_screw_y"),
+                    ("drill_inset", "drill_inset"),
+                    ("nominal_spacing", "nominal_spacing"),
+                    ("min_spacing", "min_spacing"),
+                    ("screw_r", "screw_r"),
+                    ("head_r", "head_r"),
+                    ("head_h", "head_h"),
+                ],
+            )
+            .print(),
             panel("panel_floor", "panel_l", "panel_w"),
             panel("panel_side", "side_h", "panel_w"),
             panel("panel_front", "panel_l", "side_h"),

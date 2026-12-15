@@ -239,7 +239,9 @@ class _Compiler:
             printed = self.printed or part.get("print", False)
             # Placed only under a choice (or a row's letter): while hidden, bound to
             # its defaults, so it still builds, and its checks don't count.
-            shown = self.shown_cell(part["name"], conditions[part["name"]])
+            # A part to print that is never placed (a tunable piece) is built at its values.
+            placings = conditions[part["name"]]
+            shown = None if not placings and printed else self.shown_cell(part["name"], placings)
             if is_recipe(used):
                 # Its own cells bound to these, its masters; laid out where it's placed.
                 inner = _Compiler(used, self.doc, f"{self.name}_{part['name']}", self.sheet, sh,

@@ -166,8 +166,12 @@ the print list, joints).
     of the base, `strap_gap` under the split, its rail plate, housing and locked leaves
     placed. `tools/case_check.py` against v11: 100 parts at its values, 82 open with other
     keys and length 400, 90 rail off, 96 dropped, 0 differ
-  - [ ] 2.2f4 The tunable parts: an edge, a notched edge, a rail section and a corner
-    hinge, each its own length, to print on their own
+  - [x] 2.2f4 The tunable parts, printed on their own and not placed: an edge piece
+    (`edge_odd`), a notched bottom Y edge piece (`notch_odd`), a rail section (`rail_odd`)
+    and a T hinge (`hinge_odd`). `recipe_freecad` builds a part to print that is never
+    placed at its values (it bound it to its defaults, as a hidden one).
+    `tools/case_check.py` compares them with v11's Tunable parts too: 104 parts at its
+    values, 86, 94 and 100 in the other variants, 0 differ
   - [ ] 2.2f5 The print list: a count of each piece the box shows, whole hinges
 
 ## P3 — Paths

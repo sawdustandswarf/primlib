@@ -10,7 +10,8 @@
 //! `split_height` and turns with the latch plates. The base carries the
 //! mounting plate (`mount_on`, `rail_mount_plate`) on its rail and the
 //! shoulder strap's catches (`strap_on`, `strap_anchor`) on its end panels,
-//! `strap_gap` under the split. **The hinge row**
+//! `strap_gap` under the split. Its tunable parts (`edge_odd`, `notch_odd`,
+//! `rail_odd`, `hinge_odd`) print on their own and aren't placed. **The hinge row**
 //! (`key_hinge`, `hinge_run`) runs between the rear Z edges at the split, and
 //! **two rotary latches** sit on the front across it, `latch_spacing` apart:
 //! they cross the split, so they are the case's (docs/PLAN.md, C6).
@@ -167,7 +168,7 @@ const MOUNT: [&str; 9] = [
     "mount_bar_type",
     "mount_bar_size",
 ];
-const STRAP: [&str; 2] = ["strap_on", "strap_gap"];
+const STRAP: [&str; 5] = ["strap_on", "strap_gap", "edge_odd", "notch_odd", "rail_odd"];
 
 /// A half's binds: the shared names, then its height and Z key, then `more`.
 fn half<'a>(height: &'a str, key_z: &'a str, more: &[&'a str]) -> Vec<(&'a str, &'a str)> {
@@ -250,6 +251,14 @@ impl Composite for HybridCase {
                 param("mount_bar_size", "10", "cable ties: the bar's diameter, or its width"),
                 param("strap_on", "1", "1 puts a strap catch on each end panel of the base, 0 leaves them off"),
                 param("strap_gap", "1", "each catch's rail plate, its top end below the split"),
+                param("edge_odd", "12.5", "tunable: an edge piece this long, printed on its own, not placed"),
+                param(
+                    "notch_odd",
+                    "=edge_odd",
+                    "tunable: a notched bottom Y edge piece (the rack's notch, no bottom screws)",
+                ),
+                param("rail_odd", "=edge_odd", "tunable: a rail middle section, to go with the edge piece"),
+                param("hinge_odd", "13", "tunable: a T hinge this long (its ring pitch and leaves), printed whole"),
                 param(
                     "key_hinge",
                     "'TFT",
@@ -312,6 +321,7 @@ impl Composite for HybridCase {
                     ],
                 ),
                 ("Strap catches", &["strap_on", "strap_gap"]),
+                ("Tunable parts", &["edge_odd", "notch_odd", "rail_odd", "hinge_odd"]),
                 (
                     "Hinges and latches",
                     &["key_hinge", "hinge_pitch", "hinge_side", "hinge_little", "hinge_pitch_little", "latch_spacing"],
@@ -408,6 +418,18 @@ impl Composite for HybridCase {
                     ("open_angle", "-open_angle"),
                 ],
             ),
+            // Tunable: printed on its own, whole, at any length; not placed.
+            part(
+                "hinge_odd",
+                "hinge",
+                &[
+                    ("length", "hinge_odd"),
+                    ("rings", "max(2; floor(hinge_odd / hinge_pitch_little + 0.5))"),
+                    ("side_a", "hinge_a_little"),
+                    ("side_b", "hinge_b_little"),
+                ],
+            )
+            .print(),
             part("latch_base", "rotary_latch", &[]).pieces(&["base"]).print(),
             part("latch_knob", "rotary_latch", &[]).pieces(&["knob"]).colour([0.93, 0.66, 0.18]).print(),
             part("latch_cap", "rotary_latch", &[]).pieces(&["cap"]).print(),

@@ -52,7 +52,7 @@ _RAIL = ("rail_on", "key_rail", "notch_width", "rack_gap", "notch_clear", "drop_
          "drop_chamfer", "rail_screws")
 _MOUNT = ("mount_on", "mount_length", "mount_width", "mount_fixing", "mount_rows", "mount_row_spacing",
           "mount_hole_spacing", "mount_bar_type", "mount_bar_size")
-_STRAP = ("strap_on", "strap_gap")
+_STRAP = ("strap_on", "strap_gap", "edge_odd", "notch_odd", "rail_odd")
 BOTTOM_BIND = dict({n: n for n in _SHARED}, height="split_height", key_z="key_z_lower",
                    **{n: n for n in _RAIL + _MOUNT + _STRAP})
 TOP_BIND = dict({n: n for n in _SHARED}, height="height - split_height", key_z="key_z_upper")
@@ -91,6 +91,11 @@ class HybridCase(Assembly):
     with the strap's back): one on each end panel of the base, centred
     across it, the rails up the panel and the rail plate's top end
     `strap_gap` under the split, so the lid opens with the strap on.
+
+    **Tunable parts**, printed on their own and not placed, each its own
+    length: an edge piece (`edge_odd`), a notched bottom Y edge piece
+    (`notch_odd`), a rail middle section (`rail_odd`) and a T hinge
+    (`hinge_odd`), to fill a gap the keys can't.
 
     **The hinge row** (`key_hinge`, hinge_run) runs between the rear Z
     edges at the split, its axis the lid's: S, M, L and fit hinges, and T,
@@ -163,6 +168,10 @@ class HybridCase(Assembly):
         Param("mount_bar_size", "10", "cable ties: the bar's diameter, or its width"),
         Param("strap_on", "1", "1 puts a strap catch on each end panel of the base, 0 leaves them off"),
         Param("strap_gap", "1", "each catch's rail plate, its top end below the split"),
+        Param("edge_odd", "12.5", "tunable: an edge piece this long, printed on its own, not placed"),
+        Param("notch_odd", "=edge_odd", "tunable: a notched bottom Y edge piece (the rack's notch, no bottom screws)"),
+        Param("rail_odd", "=edge_odd", "tunable: a rail middle section, to go with the edge piece"),
+        Param("hinge_odd", "13", "tunable: a T hinge this long (its ring pitch and leaves), printed whole"),
         Param("key_hinge", "'TFT", "the hinge row, from the left rear Z edge: S, M, L, F, and T the little one"),
         Param("hinge_pitch", "10", "the hinges' ring pitch; rings: the length over it, at least 2"),
         Param("hinge_side", "18", "each hinge leaf beyond its tab"),
@@ -183,6 +192,7 @@ class HybridCase(Assembly):
         ("Mounting plate", ("mount_on", "mount_length", "mount_width", "mount_fixing", "mount_rows",
                             "mount_row_spacing", "mount_hole_spacing", "mount_bar_type", "mount_bar_size")),
         ("Strap catches", ("strap_on", "strap_gap")),
+        ("Tunable parts", ("edge_odd", "notch_odd", "rail_odd", "hinge_odd")),
         ("Hinges and latches", ("key_hinge", "hinge_pitch", "hinge_side", "hinge_little", "hinge_pitch_little",
                                 "latch_spacing")),
     )
@@ -223,6 +233,9 @@ class HybridCase(Assembly):
                                      "pitch_little": "hinge_pitch_little", "side": "hinge_side",
                                      "side_a_little": "hinge_a_little", "side_b_little": "hinge_b_little",
                                      "open_angle": "-open_angle"}),
+        # Tunable: printed on its own, whole, at any length; not placed.
+        Part("hinge_odd", "hinge", {"length": "hinge_odd", "rings": "max(2; floor(hinge_odd / hinge_pitch_little + 0.5))",
+                                    "side_a": "hinge_a_little", "side_b": "hinge_b_little"}, to_print=True),
         Part("latch_base", "rotary_latch", {}, pieces=("base",), to_print=True),
         Part("latch_knob", "rotary_latch", {}, pieces=("knob",), colour=(0.93, 0.66, 0.18), to_print=True),
         Part("latch_cap", "rotary_latch", {}, pieces=("cap",), to_print=True),

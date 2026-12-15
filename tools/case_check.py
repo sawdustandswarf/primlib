@@ -1,7 +1,8 @@
 """The hybrid case assembly (primlib/assemblies/hybrid_case.py) built in
 FreeCAD against the original FreeCAD model of the case it rewrites
 (BikeBox.FCStd, the hybrid case v11, not in this repository): every part shown, by name, the
-same volume and the same bounds where it is placed.
+same volume and the same bounds where it is placed; and its tunable parts (not
+placed), each against the assembly's master of it.
 
     tools/run.sh tools/case_check.py CASE.FCStd
 
@@ -91,6 +92,22 @@ def case_name(label):
     return re.sub(r"/(edge|rail|hinge)_", "_", label)
 
 
+# The case's tunable parts (its TunableParts group, not placed) and the assembly's
+# masters of them, by label.
+TUNABLE = {"Edge piece odd": "HybridCase bottom/edge_odd", "Edge piece notched odd": "HybridCase bottom/notch_odd",
+           "Rail section odd": "HybridCase bottom/rail_odd", "Corner hinge odd": "HybridCase hinge_odd"}
+
+
+def masters(doc, labels):
+    """{label: (volume, bounds)} of each object labelled so, as it is (not placed)."""
+    out = {}
+    for o in doc.Objects:
+        if o.Label in labels:
+            b = o.Shape.BoundBox
+            out[o.Label] = (o.Shape.Volume, (b.XMin, b.YMin, b.ZMin, b.XMax, b.YMax, b.ZMax))
+    return out
+
+
 def compare(case_path, values, cells, angle):
     tmp = tempfile.mkdtemp()
     copy = os.path.join(tmp, "case.FCStd")
@@ -102,12 +119,14 @@ def compare(case_path, values, cells, angle):
     case.getObject("Lid").OpenAngle = angle
     case.recompute()
     want = {CASE_LABELS.get(k, k): v for k, v in measure(case.getObject("Assembly")).items()}
+    want.update({f"tunable {TUNABLE[k]}": v for k, v in masters(case, set(TUNABLE)).items()})
     App.closeDocument(case.Name)
     shutil.rmtree(tmp)
 
     doc = App.newDocument("hybrid_case")
     group = make_recipe(export("hybrid_case"), doc, "HybridCase", **{**BIKEBOX, **values})
     got = {case_name(label): v for label, v in measure(group).items()}
+    got.update({f"tunable {k}": v for k, v in masters(doc, set(TUNABLE.values())).items()})
     App.closeDocument(doc.Name)
 
     later = sorted(k for k in want if LATER and k.startswith(LATER))
