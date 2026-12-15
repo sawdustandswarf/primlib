@@ -52,8 +52,9 @@ _RAIL = ("rail_on", "key_rail", "notch_width", "rack_gap", "notch_clear", "drop_
          "drop_chamfer", "rail_screws")
 _MOUNT = ("mount_on", "mount_length", "mount_width", "mount_fixing", "mount_rows", "mount_row_spacing",
           "mount_hole_spacing", "mount_bar_type", "mount_bar_size")
+_STRAP = ("strap_on", "strap_gap")
 BOTTOM_BIND = dict({n: n for n in _SHARED}, height="split_height", key_z="key_z_lower",
-                   **{n: n for n in _RAIL + _MOUNT})
+                   **{n: n for n in _RAIL + _MOUNT + _STRAP})
 TOP_BIND = dict({n: n for n in _SHARED}, height="height - split_height", key_z="key_z_upper")
 
 
@@ -85,6 +86,11 @@ class HybridCase(Assembly):
     fixed to the bike's rack: centred under the rail while it shows. Its
     flanges step down beyond the notch so the plain bottom Y edges pass
     `notch_clear` over them as the box slides on.
+
+    **The shoulder strap's catches** (`strap_on`, strap_anchor: a rail_catch
+    with the strap's back): one on each end panel of the base, centred
+    across it, the rails up the panel and the rail plate's top end
+    `strap_gap` under the split, so the lid opens with the strap on.
 
     **The hinge row** (`key_hinge`, hinge_run) runs between the rear Z
     edges at the split, its axis the lid's: S, M, L and fit hinges, and T,
@@ -155,6 +161,8 @@ class HybridCase(Assembly):
         Param("mount_hole_spacing", "50", "along each row: as many fixings as fit, centred"),
         Param("mount_bar_type", "0", "cable ties: the rack's bars, 0 round, 1 square"),
         Param("mount_bar_size", "10", "cable ties: the bar's diameter, or its width"),
+        Param("strap_on", "1", "1 puts a strap catch on each end panel of the base, 0 leaves them off"),
+        Param("strap_gap", "1", "each catch's rail plate, its top end below the split"),
         Param("key_hinge", "'TFT", "the hinge row, from the left rear Z edge: S, M, L, F, and T the little one"),
         Param("hinge_pitch", "10", "the hinges' ring pitch; rings: the length over it, at least 2"),
         Param("hinge_side", "18", "each hinge leaf beyond its tab"),
@@ -174,6 +182,7 @@ class HybridCase(Assembly):
                   "drop_chamfer", "rail_screws")),
         ("Mounting plate", ("mount_on", "mount_length", "mount_width", "mount_fixing", "mount_rows",
                             "mount_row_spacing", "mount_hole_spacing", "mount_bar_type", "mount_bar_size")),
+        ("Strap catches", ("strap_on", "strap_gap")),
         ("Hinges and latches", ("key_hinge", "hinge_pitch", "hinge_side", "hinge_little", "hinge_pitch_little",
                                 "latch_spacing")),
     )

@@ -10,7 +10,9 @@
 //! notch drops the rail; too narrow even for that, or with the rail off, the
 //! bottom Y edges are plain edge runs. These choices make what is placed
 //! depend on the values: a recipe under docs/PLAN.md's C5 rule. The mounting
-//! plate (`mount_on`, `rail_mount_plate`) sits on the rail, centred.
+//! plate (`mount_on`, `rail_mount_plate`) sits on the rail, centred. The
+//! strap's catches (`strap_on`, `strap_anchor`) sit on the end panels,
+//! `strap_gap` under the top.
 
 use crate::assemblies::hybrid_case::{
     ALONG_Y, AS_IS, FRONT, Facing, PLYWOOD, Placing, RAIL_ROW, SIDE, corner, edge_run, placing, with_section,
@@ -124,6 +126,8 @@ impl Composite for HybridCaseBottom {
                 param("mount_hole_spacing", "50", "along each row: as many fixings as fit, centred"),
                 param("mount_bar_type", "0", "cable ties: the rack's bars, 0 round, 1 square"),
                 param("mount_bar_size", "10", "cable ties: the bar's diameter, or its width"),
+                param("strap_on", "1", "1 puts a strap catch on each end panel of the base, 0 leaves them off"),
+                param("strap_gap", "1", "each catch's rail plate, its top end below the split"),
             ],
             &[
                 ("Box", &["length", "width", "height", "panel_t"]),
@@ -174,6 +178,7 @@ impl Composite for HybridCaseBottom {
                         "mount_bar_size",
                     ],
                 ),
+                ("Strap catches", &["strap_on", "strap_gap"]),
             ],
         );
         with_first_order(params, &FIRST_ORDER)
@@ -187,6 +192,11 @@ impl Composite for HybridCaseBottom {
             ),
             named("rail_depth", "rail_end.depth", "the rail's tongue, root to tip"),
             named("mount_clear", "mount_plate.clearance", "the mounting plate's gap round the rail"),
+            named(
+                "catch_reach",
+                "strap_rail.screw_l + strap_rail.head_sink - strap_rail.rail_depth + strap_rail.tip_min",
+                "a strap catch's screw, from its rails' tips to the panel's far face, short by its tip_min",
+            ),
             named(
                 "rail_key_hw",
                 "rail_end.width / 2 + rail_end.tip_radius / tan(30) - rail_end.tip_radius - rail_end.depth / tan(60) + 1 / tan(30) - 1",
@@ -251,6 +261,12 @@ impl Composite for HybridCaseBottom {
                 "each screw row off the centre line: midway between the groove and the drop-on key's side",
             ),
             named("n0", "(width - rail_span) / 2", "the notch's front end"),
+            named(
+                "catch_base",
+                "max(1; catch_reach - panel_t)",
+                "a strap catch's rail plate, thick enough that its screws stop short of the panel's far face",
+            ),
+            named("catch_x", "panel_t + catch_base", "a strap catch's rails' root, out from the inside face"),
             named("y0", "(width - rail_w) / 2", "the end piece's front side"),
         ]
     }
@@ -259,6 +275,7 @@ impl Composite for HybridCaseBottom {
     }
     fn parts(&self) -> Vec<Part> {
         let grey = [0.80, 0.80, 0.78];
+        let catch = [("ply", "panel_t"), ("rail_base", "catch_base")];
         let panel = |name: &str, length: &str, width: &str| {
             part(name, "panel", &[("length", length), ("width", width), ("thickness", "panel_t")]).colour(PLYWOOD)
         };
@@ -359,6 +376,10 @@ impl Composite for HybridCaseBottom {
                 ],
             )
             .print(),
+            // The strap's catches: strap_anchor's rail plate, housing (with the strap's back) and leaves locked.
+            part("strap_rail", "strap_anchor", &catch).pieces(&["rail"]).print(),
+            part("strap_housing", "strap_anchor", &catch).pieces(&["housing"]).print(),
+            part("strap_leaves", "strap_anchor", &catch).pieces(&["leaf_locked"]),
             panel("panel_floor", "panel_l", "panel_w"),
             panel("panel_side", "side_h", "panel_w"),
             panel("panel_front", "panel_l", "side_h"),
@@ -420,6 +441,23 @@ impl Composite for HybridCaseBottom {
         let shown = r.group("rail", &rail);
         let hidden = r.group("bottom_y", &plain_y);
         out.push(r.choose("rail_show", shown, Some(hidden)));
+        // A catch on each end panel: its z (from the rails' tips to the panel) out of the
+        // case, its x (down the rails from their top end) down; the right half round.
+        let mut catches = vec![];
+        for (side, x, (fz, fx)) in [("Left", "-catch_x", ("+x", "-z")), ("Right", "length + catch_x", ("-x", "-z"))] {
+            for (piece, part) in [("rail", "strap_rail"), ("housing", "strap_housing"), ("leaf_locked", "strap_leaves")]
+            {
+                let placed = r.instance(
+                    &format!("StrapCatch_{side}_{piece}"),
+                    part,
+                    (x, "width / 2", "height - strap_gap"),
+                    &facing(fz, fx)?,
+                )?;
+                catches.push(placed);
+            }
+        }
+        let strap = r.group("strap", &catches);
+        out.push(r.choose("strap_on", strap, None));
         Ok(r.group("bottom", &out))
     }
 }

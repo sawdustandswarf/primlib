@@ -162,8 +162,10 @@ the print list, joints).
     variant. Dropped, it has no step: v11's narrower step fell inside the slot's block and
     failed the plate's check. `recipe_freecad` now expands a part's formula default over
     its fixed values too (`boss_depth`, `=depth + plate_thickness`)
-  - [ ] 2.2f3 The shoulder strap's catches: a `rail_catch` on each end panel of the base,
-    `strap_gap` under the split
+  - [x] 2.2f3 The shoulder strap's catches (`strap_on`): a `strap_anchor` on each end panel
+    of the base, `strap_gap` under the split, its rail plate, housing and locked leaves
+    placed. `tools/case_check.py` against v11: 100 parts at its values, 82 open with other
+    keys and length 400, 90 rail off, 96 dropped, 0 differ
   - [ ] 2.2f4 The tunable parts: an edge, a notched edge, a rail section and a corner
     hinge, each its own length, to print on their own
   - [ ] 2.2f5 The print list: a count of each piece the box shows, whole hinges

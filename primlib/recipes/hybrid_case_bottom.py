@@ -53,7 +53,9 @@ class HybridCaseBottom(Recipe):
     deepens until the rack passes `notch_clear` under the edges, which
     aren't cut, and the notched pieces go. Too narrow even for that, or with
     the rail off, the bottom Y edges are plain edge runs. The mounting plate
-    (`mount_on`, rail_mount_plate) sits on the rail, centred. These choices make
+    (`mount_on`, rail_mount_plate) sits on the rail, centred. The strap's
+    catches (`strap_on`, strap_anchor) sit on the end panels, `strap_gap`
+    under the top. These choices make
     what is placed depend on the values: it is a recipe under docs/PLAN.md's
     C5 rule."""
 
@@ -107,6 +109,8 @@ class HybridCaseBottom(Recipe):
         Param("mount_hole_spacing", "50", "along each row: as many fixings as fit, centred"),
         Param("mount_bar_type", "0", "cable ties: the rack's bars, 0 round, 1 square"),
         Param("mount_bar_size", "10", "cable ties: the bar's diameter, or its width"),
+        Param("strap_on", "1", "1 puts a strap catch on each end panel of the base, 0 leaves them off"),
+        Param("strap_gap", "1", "each catch's rail plate, its top end below the split"),
     )
     first_order = ("length", "width", "height", "panel_t", "key_x", "key_y", "key_z", "rail_on", "key_rail")
     groups = (
@@ -119,10 +123,13 @@ class HybridCaseBottom(Recipe):
                   "drop_chamfer", "rail_screws")),
         ("Mounting plate", ("mount_on", "mount_length", "mount_width", "mount_fixing", "mount_rows",
                             "mount_row_spacing", "mount_hole_spacing", "mount_bar_type", "mount_bar_size")),
+        ("Strap catches", ("strap_on", "strap_gap")),
     )
     fixed = (("rail_w", "rail_end.rail_w", "the rail's modelled width (printed narrower by its printer_width_offset)"),
              ("rail_depth", "rail_end.depth", "the rail's tongue, root to tip"),
              ("mount_clear", "mount_plate.clearance", "the mounting plate's gap round the rail"),
+             ("catch_reach", "strap_rail.screw_l + strap_rail.head_sink - strap_rail.rail_depth + strap_rail.tip_min",
+              "a strap catch's screw, from its rails' tips to the panel's far face, short by its tip_min"),
              ("rail_key_hw", "rail_end.width / 2 + rail_end.tip_radius / tan(30) - rail_end.tip_radius "
                              "- rail_end.depth / tan(60) + 1 / tan(30) - 1",
               "the rail's root half-width with its radius: the drop-on key's at the neck"))
@@ -149,6 +156,9 @@ class HybridCaseBottom(Recipe):
         ("rail_screw_y", "(19.95 / 2 + rail_key_hw - drop_clear - drop_chamfer) / 2",
          "each screw row off the centre line: midway between the groove and the drop-on key's side"),
         ("n0", "(width - rail_span) / 2", "the notch's front end"),
+        ("catch_base", "max(1; catch_reach - panel_t)",
+         "a strap catch's rail plate, thick enough that its screws stop short of the panel's far face"),
+        ("catch_x", "panel_t + catch_base", "a strap catch's rails' root, out from the inside face"),
         ("y0", "(width - rail_w) / 2", "the end piece's front side"),
     )
     checks = (
@@ -191,6 +201,12 @@ class HybridCaseBottom(Recipe):
                                                  "step_fillet": "notch_clear + gap / 2",
                                                  "step_drop": "max(0; skin + notch_clear - rail_base - mount_clear)"},
              to_print=True),
+        # The strap's catches: strap_anchor's rail plate, housing (with the strap's back) and leaves locked.
+        Part("strap_rail", "strap_anchor", {"ply": "panel_t", "rail_base": "catch_base"}, pieces=("rail",),
+             to_print=True),
+        Part("strap_housing", "strap_anchor", {"ply": "panel_t", "rail_base": "catch_base"}, pieces=("housing",),
+             to_print=True),
+        Part("strap_leaves", "strap_anchor", {"ply": "panel_t", "rail_base": "catch_base"}, pieces=("leaf_locked",)),
         Part("panel_floor", "panel", {"length": "panel_l", "width": "panel_w", "thickness": "panel_t"},
              colour=PLYWOOD),
         Part("panel_side", "panel", {"length": "side_h", "width": "panel_w", "thickness": "panel_t"},
@@ -229,4 +245,14 @@ class HybridCaseBottom(Recipe):
             # Dropped, the notched pieces go: the plain pieces reach the end piece.
             rail.append(r.choose("1 - rail_dropped", r.group(f"notched_{side.lower()}", notched)))
         out.append(r.choose("rail_show", r.group("rail", rail), r.group("bottom_y", plain_y)))
+        # A catch on each end panel: its z (from the rails' tips to the panel) out of the
+        # case, its x (down the rails from their top end) down; the right half round.
+        catches = []
+        for side, x, turns in (("Left", "-catch_x", facing("+x", "-z")),
+                               ("Right", "length + catch_x", facing("-x", "-z"))):
+            for piece, part in (("rail", "strap_rail"), ("housing", "strap_housing"),
+                                ("leaf_locked", "strap_leaves")):
+                catches.append(r.instance(f"StrapCatch_{side}_{piece}", part,
+                                          at=(x, "width / 2", "height - strap_gap"), turn=turns))
+        out.append(r.choose("strap_on", r.group("strap", catches)))
         return r.group("bottom", out)

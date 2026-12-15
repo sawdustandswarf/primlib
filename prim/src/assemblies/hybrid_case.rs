@@ -8,7 +8,9 @@
 //! `hybrid_case_bottom` (the base, with the rail) and `hybrid_case_top` (the
 //! lid), each in its own frame from its floor; the top is placed at
 //! `split_height` and turns with the latch plates. The base carries the
-//! mounting plate (`mount_on`, `rail_mount_plate`) on its rail. **The hinge row**
+//! mounting plate (`mount_on`, `rail_mount_plate`) on its rail and the
+//! shoulder strap's catches (`strap_on`, `strap_anchor`) on its end panels,
+//! `strap_gap` under the split. **The hinge row**
 //! (`key_hinge`, `hinge_run`) runs between the rear Z edges at the split, and
 //! **two rotary latches** sit on the front across it, `latch_spacing` apart:
 //! they cross the split, so they are the case's (docs/PLAN.md, C6).
@@ -165,6 +167,7 @@ const MOUNT: [&str; 9] = [
     "mount_bar_type",
     "mount_bar_size",
 ];
+const STRAP: [&str; 2] = ["strap_on", "strap_gap"];
 
 /// A half's binds: the shared names, then its height and Z key, then `more`.
 fn half<'a>(height: &'a str, key_z: &'a str, more: &[&'a str]) -> Vec<(&'a str, &'a str)> {
@@ -245,6 +248,8 @@ impl Composite for HybridCase {
                 param("mount_hole_spacing", "50", "along each row: as many fixings as fit, centred"),
                 param("mount_bar_type", "0", "cable ties: the rack's bars, 0 round, 1 square"),
                 param("mount_bar_size", "10", "cable ties: the bar's diameter, or its width"),
+                param("strap_on", "1", "1 puts a strap catch on each end panel of the base, 0 leaves them off"),
+                param("strap_gap", "1", "each catch's rail plate, its top end below the split"),
                 param(
                     "key_hinge",
                     "'TFT",
@@ -306,6 +311,7 @@ impl Composite for HybridCase {
                         "mount_bar_size",
                     ],
                 ),
+                ("Strap catches", &["strap_on", "strap_gap"]),
                 (
                     "Hinges and latches",
                     &["key_hinge", "hinge_pitch", "hinge_side", "hinge_little", "hinge_pitch_little", "latch_spacing"],
@@ -378,7 +384,7 @@ impl Composite for HybridCase {
             part(
                 "bottom",
                 "hybrid_case_bottom",
-                &half("split_height", "key_z_lower", &[&RAIL[..], &MOUNT[..]].concat()),
+                &half("split_height", "key_z_lower", &[&RAIL[..], &MOUNT[..], &STRAP[..]].concat()),
             ),
             part("top", "hybrid_case_top", &half("height - split_height", "key_z_upper", &[])),
             part(

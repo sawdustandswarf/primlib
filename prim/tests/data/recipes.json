@@ -1725,6 +1725,18 @@
      "step_fillet": "1.1",
      "step_drop": "3.7"
     },
+    "strap_rail": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
+    "strap_housing": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
+    "strap_leaves": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
     "panel_floor": {
      "length": "344.0",
      "width": "254.0",
@@ -1762,7 +1774,9 @@
     "sections/F",
     "sections/L",
     "sections/M",
-    "sections/S"
+    "sections/S",
+    "strap_housing",
+    "strap_rail"
    ],
    "placed": [
     [
@@ -2465,6 +2479,162 @@
       350.0,
       99.0,
       0.0
+     ]
+    ],
+    [
+     "StrapCatch_Left_rail",
+     "strap_rail",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "StrapCatch_Left_housing",
+     "strap_housing",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "StrapCatch_Left_leaf_locked",
+     "strap_leaves",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "StrapCatch_Right_rail",
+     "strap_rail",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "StrapCatch_Right_housing",
+     "strap_housing",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "StrapCatch_Right_leaf_locked",
+     "strap_leaves",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      130.0,
+      109.0
      ]
     ]
    ]
@@ -3869,6 +4039,18 @@
      "step_fillet": "1.1",
      "step_drop": "3.7"
     },
+    "bottom/strap_rail": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
+    "bottom/strap_housing": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
+    "bottom/strap_leaves": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
     "bottom/panel_floor": {
      "length": "344.0",
      "width": "254.0",
@@ -4219,6 +4401,8 @@
     "bottom/sections/L",
     "bottom/sections/M",
     "bottom/sections/S",
+    "bottom/strap_housing",
+    "bottom/strap_rail",
     "latch_base",
     "latch_cap",
     "latch_knob",
@@ -4938,6 +5122,162 @@
       350.0,
       99.0,
       0.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_rail",
+     "bottom/strap_rail",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_housing",
+     "bottom/strap_housing",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_leaf_locked",
+     "bottom/strap_leaves",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_rail",
+     "bottom/strap_rail",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_housing",
+     "bottom/strap_housing",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_leaf_locked",
+     "bottom/strap_leaves",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      130.0,
+      109.0
      ]
     ],
     [
@@ -6127,6 +6467,18 @@
      "step_fillet": "1.1",
      "step_drop": "3.7"
     },
+    "bottom/strap_rail": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
+    "bottom/strap_housing": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
+    "bottom/strap_leaves": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
     "bottom/panel_floor": {
      "length": "394.0",
      "width": "254.0",
@@ -6477,6 +6829,8 @@
     "bottom/sections/L",
     "bottom/sections/M",
     "bottom/sections/S",
+    "bottom/strap_housing",
+    "bottom/strap_rail",
     "latch_base",
     "latch_cap",
     "latch_knob",
@@ -7352,6 +7706,162 @@
       400.0,
       99.0,
       0.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_rail",
+     "bottom/strap_rail",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_housing",
+     "bottom/strap_housing",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_leaf_locked",
+     "bottom/strap_leaves",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_rail",
+     "bottom/strap_rail",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      409.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_housing",
+     "bottom/strap_housing",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      409.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_leaf_locked",
+     "bottom/strap_leaves",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      409.3,
+      130.0,
+      109.0
      ]
     ],
     [
@@ -8914,6 +9424,18 @@
      "step_fillet": "1.1",
      "step_drop": "3.7"
     },
+    "bottom/strap_rail": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
+    "bottom/strap_housing": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
+    "bottom/strap_leaves": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
     "bottom/panel_floor": {
      "length": "344.0",
      "width": "254.0",
@@ -9264,6 +9786,8 @@
     "bottom/sections/L",
     "bottom/sections/M",
     "bottom/sections/S",
+    "bottom/strap_housing",
+    "bottom/strap_rail",
     "latch_base",
     "latch_cap",
     "latch_knob",
@@ -9723,6 +10247,162 @@
       350.0,
       28.7,
       0.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_rail",
+     "bottom/strap_rail",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_housing",
+     "bottom/strap_housing",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_leaf_locked",
+     "bottom/strap_leaves",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_rail",
+     "bottom/strap_rail",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_housing",
+     "bottom/strap_housing",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      130.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_leaf_locked",
+     "bottom/strap_leaves",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      130.0,
+      109.0
      ]
     ],
     [
@@ -10908,6 +11588,18 @@
      "step_fillet": "1.1",
      "step_drop": "0.0"
     },
+    "bottom/strap_rail": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
+    "bottom/strap_housing": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
+    "bottom/strap_leaves": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
     "bottom/panel_floor": {
      "length": "344.0",
      "width": "174.0",
@@ -11258,6 +11950,8 @@
     "bottom/sections/L",
     "bottom/sections/M",
     "bottom/sections/S",
+    "bottom/strap_housing",
+    "bottom/strap_rail",
     "latch_base",
     "latch_cap",
     "latch_knob",
@@ -11873,6 +12567,162 @@
       350.0,
       59.0,
       0.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_rail",
+     "bottom/strap_rail",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      90.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_housing",
+     "bottom/strap_housing",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      90.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_leaf_locked",
+     "bottom/strap_leaves",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      90.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_rail",
+     "bottom/strap_rail",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      90.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_housing",
+     "bottom/strap_housing",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      90.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_leaf_locked",
+     "bottom/strap_leaves",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      90.0,
+      109.0
      ]
     ],
     [
@@ -13058,6 +13908,18 @@
      "step_fillet": "1.1",
      "step_drop": "0.0"
     },
+    "bottom/strap_rail": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
+    "bottom/strap_housing": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
+    "bottom/strap_leaves": {
+     "ply": "6.5",
+     "rail_base": "2.8000000000000007"
+    },
     "bottom/panel_floor": {
      "length": "344.0",
      "width": "114.0",
@@ -13408,6 +14270,8 @@
     "bottom/sections/L",
     "bottom/sections/M",
     "bottom/sections/S",
+    "bottom/strap_housing",
+    "bottom/strap_rail",
     "latch_base",
     "latch_cap",
     "latch_knob",
@@ -13867,6 +14731,162 @@
       350.0,
       28.7,
       0.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_rail",
+     "bottom/strap_rail",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      60.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_housing",
+     "bottom/strap_housing",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      60.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Left_leaf_locked",
+     "bottom/strap_leaves",
+     [
+      [
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      -9.3,
+      60.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_rail",
+     "bottom/strap_rail",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      60.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_housing",
+     "bottom/strap_housing",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      60.0,
+      109.0
+     ]
+    ],
+    [
+     "Bottom/StrapCatch_Right_leaf_locked",
+     "bottom/strap_leaves",
+     [
+      [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      359.3,
+      60.0,
+      109.0
      ]
     ],
     [
