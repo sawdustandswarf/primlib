@@ -327,7 +327,9 @@ impl Prim {
                 .map(|(k, v)| {
                     let rgb: Option<Vec<f64>> = v.as_array().map(|a| a.iter().filter_map(Json::as_f64).collect());
                     match rgb.as_deref() {
-                        Some(&[r, g, b]) if [r, g, b].iter().all(|c| (0.0..=1.0).contains(c)) => Ok((k.clone(), [r, g, b])),
+                        Some(&[r, g, b]) if [r, g, b].iter().all(|c| (0.0..=1.0).contains(c)) => {
+                            Ok((k.clone(), [r, g, b]))
+                        }
                         _ => Err(Error(format!("colour of {k} is not [r, g, b], each 0 to 1"))),
                     }
                 })

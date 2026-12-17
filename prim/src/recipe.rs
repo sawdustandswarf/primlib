@@ -68,7 +68,7 @@ pub fn build_leaves(leaves: &[&Leaf]) -> Vec<Result<Vec<crate::build::Piece>, Er
 /// What a part uses: a primitive, or (in an assembly) a recipe or assembly.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Used {
-    Primitive(Prim),
+    Primitive(Box<Prim>),
     Recipe(Box<Recipe>),
 }
 
@@ -242,7 +242,7 @@ impl Recipe {
             doc.get("uses").and_then(Json::as_object).ok_or_else(|| Error("\"uses\" is not an object".into()))?
         {
             let used = match crate::kind(sub) {
-                Ok(crate::Kind::Primitive) => Prim::from_json(sub, "ops").map(Used::Primitive),
+                Ok(crate::Kind::Primitive) => Prim::from_json(sub, "ops").map(|p| Used::Primitive(Box::new(p))),
                 Ok(k) => Recipe::from_json(sub, k == crate::Kind::Assembly).map(|r| Used::Recipe(Box::new(r))),
                 Err(e) => Err(e),
             };
