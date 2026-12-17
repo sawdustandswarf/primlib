@@ -24,6 +24,19 @@
 //! clear something (the T hinge under a corner). The result is a compound of three
 //! solids, `{name}_side_a`, `{name}_side_b` and the pins (labelled `{name}_pins`), so a
 //! project can place the sides apart.
+//!
+//! **Dual:** `axis_spacing` over 0 makes it two of these hinges joined in the
+//! middle, each leaf turning on its own axis: axis 1 at x =
+//! `-axis_spacing / 2` and axis 2 at `+axis_spacing / 2`. Side B's leaf turns
+//! on axis 1 and side A's on axis 2, each the single hinge's leaf about its own
+//! axis; between them a `link` carries the first ring and every other on axis 1
+//! and the rest on axis 2, and turns on both. The result is then a compound of
+//! four solids, the sides, the pins (both stacks, labelled `{name}_pins`) and
+//! `{name}_link`. 0, the default, is the single hinge. Each axis turns its
+//! full 180 degrees on its own from `flip_spacing` (the longer leaf's reach
+//! past its axis, plus the far axis's rings and `pin_gap`) up; closer, a leaf
+//! folded right over meets the far axis's rings, and the flip is shared
+//! between the two axes.
 
 use crate::primitive::{Page, Primitive, check, dim, grouped, iso_dim, named, param};
 use crate::record::{Builder, Node};
@@ -51,6 +64,11 @@ impl Primitive for Hinge {
                     param("rings", "4", "rings, side A's the first and every other; at least 2"),
                     param("side_a", "18", "side A's side plate, beyond the tab (VerticalHinge3 18, 3b 7.5)"),
                     param("side_b", "=side_a", "side B's side plate: shorter to clear something on that side"),
+                    param(
+                        "axis_spacing",
+                        "0",
+                        "0 for one axis; else two axes this far apart along x, joined by a link",
+                    ),
                 ],
             ),
             (
@@ -85,6 +103,11 @@ impl Primitive for Hinge {
             named("r_in", "pin_d / 2 + pin_gap", "ring bore radius"),
             named("r_out", "pin_d / 2 + pin_gap + ring_wall", "ring outside radius"),
             named("face", "pin_d / 2 + pin_gap + ring_wall + backset", "axis to the mounting faces"),
+            named(
+                "flip_spacing",
+                "plate / 2 + max(side_a; side_b) + pin_d / 2 + pin_gap + ring_wall + pin_gap",
+                "the least axis_spacing at which each axis turns its full 180 degrees on its own",
+            ),
         ]
     }
     fn checks(&self) -> Vec<Check> {
@@ -98,6 +121,10 @@ impl Primitive for Hinge {
             check("side_a / 2 - head_r - chamfer", "side A's countersinks break out of its leaf's end"),
             check("side_b / 2 - head_r - chamfer", "side B's countersinks break out of its leaf's end"),
             check("length / rings - 2 * head_r", "the countersinks run into each other"),
+            check(
+                "+(axis_spacing > 0 ? axis_spacing - 2 * (pin_d / 2 + pin_gap + ring_wall + pin_gap) : 1)",
+                "the two axes are too close: their rings need axis_spacing over 2 * (r_out + pin_gap)",
+            ),
         ]
     }
     fn shape_on_page(&self) -> bool {
@@ -201,99 +228,162 @@ impl Primitive for Hinge {
         }
     }
     fn build(&self, b: &mut Builder) -> Result<Node, Error> {
-        let (pitch, r_pin, r_in, r_out) = ("(pitch)", "(r_pin)", "(r_in)", "(r_out)");
-        let r_mid = format!("({r_in} + ring_wall / 2)");
-        let r_clear = format!("({r_out} + pin_gap)");
-        let r_flare = format!("({r_pin} + ring_wall / 2)");
-        let tip = "shear / 2";
-        let top = format!("({pitch} - ring_gap)");
-        let rise = "(ring_wall / 2)";
-        let ring = b.revolve(
-            "ring",
-            &pts![
-                (r_mid, "0"),
-                (r_out, rise),
-                (r_out, format!("{top} - {rise} + {tip}")),
-                (format!("{r_mid} + {tip}"), top),
-                (format!("{r_mid} - {tip}"), top),
-                (r_in, format!("{top} - {rise} + {tip}")),
-                (r_in, rise),
-            ],
-            ("0", "360"),
-        );
-        let slice = b.revolve(
-            "pin",
-            &pts![
-                ("0", "0"),
-                (r_flare, "0"),
-                (r_pin, rise),
-                (r_pin, format!("{pitch} - {rise}")),
-                (r_flare, pitch),
-                ("0", pitch)
-            ],
-            ("0", "360"),
-        );
-        // The roll clearance round one ring, half way round: the other side's leaf.
-        let (low, high) = ("(-pin_gap)".to_string(), format!("({top} + pin_gap)"));
-        let flank = format!("({r_clear} - {r_mid} + {tip})");
-        let clearance = pts![
-            (format!("{r_mid} - {tip}"), low),
-            (format!("{r_mid} + {tip}"), low),
-            (r_clear, format!("{low} + {flank}")),
-            (r_clear, format!("{high} - {flank}")),
-            (format!("{r_mid} + {tip}"), high),
-            (format!("{r_mid} - {tip}"), high),
-            (r_pin, format!("{high} - {flank}")),
-            (r_pin, format!("{low} + {flank}")),
-        ];
-        let two = format!("2 * {pitch}");
-        let (count_a, count_b) = ("ceil(rings / 2)", "floor(rings / 2)");
-        let rings_a = b.array("rings_a", ring, "z", count_a, "0", &two);
-        let rings_b = b.array("rings_b", ring, "z", count_b, pitch, &two);
-        let pins = b.array("pins", slice, "z", "rings", "0", pitch);
-        let clear_a = b.revolve("clear_a", &clearance, ("90", "270"));
-        let around_a = b.array("around_a", clear_a, "z", count_a, "0", &two);
-        let clear_b = b.revolve("clear_b", &clearance, ("-90", "90"));
-        let around_b = b.array("around_b", clear_b, "z", count_b, pitch, &two);
-        let core = b.cylinder("core", "z", ("0", "0"), &r_mid, ("0", "length"));
-        let mut tabs = vec![];
-        for (side, sign) in [("a", 1), ("b", -1)] {
-            let reach = format!("(plate / 2 + side_{side})");
-            let x = if sign > 0 {
-                ("plate_gap / 2".to_string(), reach.clone())
-            } else {
-                (format!("-{reach}"), "-plate_gap / 2".to_string())
-            };
-            let y = ("face - plate_t".to_string(), "face".to_string());
-            let leaf = b.box_(&format!("leaf_{side}"), x.clone(), y.clone(), ("0", "length"));
-            let screw_x = format!("{}(plate / 2 + side_{side} / 2)", if sign > 0 { "" } else { "-" });
-            let y0 = "(face - plate_t)";
-            let shank = b.cylinder(
-                &format!("screw_{side}_shank"),
-                "y",
-                (&screw_x, "0"),
-                "screw_r",
-                (y0, format!("{y0} + screw_len")),
-            );
-            let head = b.cone(
-                &format!("screw_{side}_head"),
-                "y",
-                (&screw_x, "0"),
-                "head_r",
-                "0",
-                (y0, format!("{y0} + head_r")),
-            );
-            let screw = b.fuse(&format!("screw_{side}"), &[shank, head]);
-            let holes = b.array(&format!("holes_{side}"), screw, "z", "rings", format!("{pitch} / 2"), pitch);
-            let around = if side == "a" { around_b } else { around_a };
-            let mut tools = vec![core, around, holes];
-            tools.extend(chamfers(b, &format!("leaf_{side}"), [x, y]));
-            tabs.push(b.cut(&format!("tab_{side}"), leaf, &tools));
-        }
-        let side_a = b.fuse("side_a", &[rings_a, tabs[0]]);
-        let side_b = b.fuse("side_b", &[rings_b, tabs[1]]);
-        Ok(b.compound("", &[side_a, side_b, pins]))
+        b.choose("axis_spacing > 0", |b| Ok(dual(b)), |b| Ok(single(b)))
     }
+}
+
+/// One axis, on z: side A's leaf along +x, side B's along -x.
+fn single(b: &mut Builder) -> Node {
+    let j = joint(b, "", None, "a", "b");
+    let tab_a = tab(b, "a", "plate_gap / 2", "(plate / 2 + side_a)", &j.cut_first, Some("(plate / 2 + side_a / 2)"));
+    let tab_b =
+        tab(b, "b", "-(plate / 2 + side_b)", "-plate_gap / 2", &j.cut_second, Some("-(plate / 2 + side_b / 2)"));
+    let side_a = b.fuse("side_a", &[j.rings_first, tab_a]);
+    let side_b = b.fuse("side_b", &[j.rings_second, tab_b]);
+    b.compound("", &[side_a, side_b, j.pins])
+}
+
+/// Two single hinges `axis_spacing` apart, joined in the middle: axis 1 at
+/// x = -axis_spacing / 2 (the link its side A, side B's leaf its side B) and
+/// axis 2 at +axis_spacing / 2 (side A's leaf its side A, the link its side B).
+fn dual(b: &mut Builder) -> Node {
+    let half = "(axis_spacing / 2)";
+    let one = joint(b, "_1", Some(&format!("-{half}")), "link", "b");
+    let two = joint(b, "_2", Some(half), "a", "link");
+    let tab_a = tab(
+        b,
+        "a",
+        &format!("{half} + plate_gap / 2"),
+        &format!("({half} + plate / 2 + side_a)"),
+        &two.cut_first,
+        Some(&format!("({half} + plate / 2 + side_a / 2)")),
+    );
+    let tab_b = tab(
+        b,
+        "b",
+        &format!("-({half} + plate / 2 + side_b)"),
+        &format!("-({half} + plate_gap / 2)"),
+        &one.cut_second,
+        Some(&format!("-({half} + plate / 2 + side_b / 2)")),
+    );
+    let mut link_cuts = one.cut_first.clone();
+    link_cuts.extend(&two.cut_second);
+    let tab_link =
+        tab(b, "link", &format!("-{half} + plate_gap / 2"), &format!("{half} - plate_gap / 2"), &link_cuts, None);
+    let side_a = b.fuse("side_a", &[two.rings_first, tab_a]);
+    let side_b = b.fuse("side_b", &[one.rings_second, tab_b]);
+    let pins = b.fuse("pins", &[one.pins, two.pins]);
+    let link = b.fuse("link", &[one.rings_first, two.rings_second, tab_link]);
+    b.compound("", &[side_a, side_b, pins, link])
+}
+
+/// One axis's rings, pin and roll clearances.
+struct Joint {
+    /// The first ring and every other: side A's place, its tab along +x.
+    rings_first: Node,
+    rings_second: Node,
+    pins: Node,
+    /// What the first's tab is cut by: the core and the second's rings' roll clearance.
+    cut_first: Vec<Node>,
+    cut_second: Vec<Node>,
+}
+
+/// One axis's rings, pin and roll clearances at x = `at` (None: 0), the first
+/// ring and every other owned by `first`, the rest by `second` (their names).
+fn joint(b: &mut Builder, tag: &str, at: Option<&str>, first: &str, second: &str) -> Joint {
+    let (pitch, r_pin, r_in, r_out) = ("(pitch)", "(r_pin)", "(r_in)", "(r_out)");
+    let r_mid = format!("({r_in} + ring_wall / 2)");
+    let r_clear = format!("({r_out} + pin_gap)");
+    let r_flare = format!("({r_pin} + ring_wall / 2)");
+    let tip = "shear / 2";
+    let top = format!("({pitch} - ring_gap)");
+    let rise = "(ring_wall / 2)";
+    let ring = b.revolve(
+        &format!("ring{tag}"),
+        &pts![
+            (r_mid, "0"),
+            (r_out, rise),
+            (r_out, format!("{top} - {rise} + {tip}")),
+            (format!("{r_mid} + {tip}"), top),
+            (format!("{r_mid} - {tip}"), top),
+            (r_in, format!("{top} - {rise} + {tip}")),
+            (r_in, rise),
+        ],
+        ("0", "360"),
+    );
+    let slice = b.revolve(
+        &format!("pin{tag}"),
+        &pts![
+            ("0", "0"),
+            (r_flare, "0"),
+            (r_pin, rise),
+            (r_pin, format!("{pitch} - {rise}")),
+            (r_flare, pitch),
+            ("0", pitch)
+        ],
+        ("0", "360"),
+    );
+    // The roll clearance round one ring, half way round: the other side's tab.
+    let (low, high) = ("(-pin_gap)".to_string(), format!("({top} + pin_gap)"));
+    let flank = format!("({r_clear} - {r_mid} + {tip})");
+    let clearance = pts![
+        (format!("{r_mid} - {tip}"), low),
+        (format!("{r_mid} + {tip}"), low),
+        (r_clear, format!("{low} + {flank}")),
+        (r_clear, format!("{high} - {flank}")),
+        (format!("{r_mid} + {tip}"), high),
+        (format!("{r_mid} - {tip}"), high),
+        (r_pin, format!("{high} - {flank}")),
+        (r_pin, format!("{low} + {flank}")),
+    ];
+    let two = format!("2 * {pitch}");
+    let (count_1, count_2) = ("ceil(rings / 2)", "floor(rings / 2)");
+    let mut rings_1 = b.array(&format!("rings_{first}{tag}"), ring, "z", count_1, "0", &two);
+    let mut rings_2 = b.array(&format!("rings_{second}{tag}"), ring, "z", count_2, pitch, &two);
+    let mut pins = b.array(&format!("pins{tag}"), slice, "z", "rings", "0", pitch);
+    let clear_1 = b.revolve(&format!("clear_{first}{tag}"), &clearance, ("90", "270"));
+    let mut around_1 = b.array(&format!("around_{first}{tag}"), clear_1, "z", count_1, "0", &two);
+    let clear_2 = b.revolve(&format!("clear_{second}{tag}"), &clearance, ("-90", "90"));
+    let mut around_2 = b.array(&format!("around_{second}{tag}"), clear_2, "z", count_2, pitch, &two);
+    let core = b.cylinder(&format!("core{tag}"), "z", (at.unwrap_or("0"), "0"), &r_mid, ("0", "length"));
+    if let Some(at) = at {
+        for o in [&mut rings_1, &mut rings_2, &mut pins, &mut around_1, &mut around_2] {
+            *o = b.move_(*o, [Some(at), None, None]);
+        }
+    }
+    Joint {
+        rings_first: rings_1,
+        rings_second: rings_2,
+        pins,
+        cut_first: vec![core, around_2],
+        cut_second: vec![core, around_1],
+    }
+}
+
+/// Side `side`'s tab, x from `x0` to `x1`, cut by `cuts` and chamfered; with a
+/// countersunk screw hole per ring at x = `screw_x`, unless it is None (the
+/// link has none).
+fn tab(b: &mut Builder, side: &str, x0: &str, x1: &str, cuts: &[Node], screw_x: Option<&str>) -> Node {
+    let x = (x0.to_string(), x1.to_string());
+    let y = ("face - plate_t".to_string(), "face".to_string());
+    let leaf = b.box_(&format!("leaf_{side}"), x.clone(), y.clone(), ("0", "length"));
+    let mut tools = cuts.to_vec();
+    if let Some(screw_x) = screw_x {
+        let y0 = "(face - plate_t)";
+        let shank = b.cylinder(
+            &format!("screw_{side}_shank"),
+            "y",
+            (screw_x, "0"),
+            "screw_r",
+            (y0, format!("{y0} + screw_len")),
+        );
+        let head =
+            b.cone(&format!("screw_{side}_head"), "y", (screw_x, "0"), "head_r", "0", (y0, format!("{y0} + head_r")));
+        let screw = b.fuse(&format!("screw_{side}"), &[shank, head]);
+        tools.push(b.array(&format!("holes_{side}"), screw, "z", "rings", "(pitch) / 2", "(pitch)"));
+    }
+    tools.extend(chamfers(b, &format!("leaf_{side}"), [x, y]));
+    b.cut(&format!("tab_{side}"), leaf, &tools)
 }
 
 /// The 45 degree `chamfer` on the twelve edges of the box spanning `x`, `y`

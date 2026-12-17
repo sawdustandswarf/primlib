@@ -1056,6 +1056,7 @@
      "rings": 4.0,
      "side_a": 18.0,
      "side_b": 18.0,
+     "axis_spacing": 0.0,
      "pin_d": 6.0,
      "pin_gap": 0.5,
      "ring_wall": 3.0,
@@ -1073,7 +1074,8 @@
      "r_pin": 3.0,
      "r_in": 3.5,
      "r_out": 6.5,
-     "face": 7.5
+     "face": 7.5,
+     "flip_spacing": 32.0
     },
     "failed": [],
     "exprs": [
@@ -1086,6 +1088,66 @@
       "(((pitch) - ring_gap) + pin_gap) - (((r_out) + pin_gap) - ((r_in) + ring_wall / 2) + shear / 2)",
       null,
       8.375
+     ],
+     [
+      "((-1) * ((axis_spacing / 2) + plate_gap / 2) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      -0.7071067812
+     ],
+     [
+      "((-1) * ((axis_spacing / 2) + plate_gap / 2) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      -2.4748737342
+     ],
+     [
+      "((-1) * ((axis_spacing / 2) + plate_gap / 2) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      4.5961940778
+     ],
+     [
+      "((-1) * ((axis_spacing / 2) + plate_gap / 2) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      27.577164466800003
+     ],
+     [
+      "((-1) * (-((axis_spacing / 2) + plate / 2 + side_b)) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      17.3241161394
+     ],
+     [
+      "((-1) * (-((axis_spacing / 2) + plate / 2 + side_b)) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      15.5563491864
+     ],
+     [
+      "((-1) * (-((axis_spacing / 2) + plate / 2 + side_b)) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      22.6274169984
+     ],
+     [
+      "((-1) * (-((axis_spacing / 2) + plate / 2 + side_b)) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      45.6083873874
+     ],
+     [
+      "((-1) * (-(axis_spacing / 2) + plate_gap / 2) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      -0.7071067812
+     ],
+     [
+      "((-1) * (-(axis_spacing / 2) + plate_gap / 2) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      -2.4748737342
+     ],
+     [
+      "((-1) * (-(axis_spacing / 2) + plate_gap / 2) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      4.5961940778
+     ],
+     [
+      "((-1) * (-(axis_spacing / 2) + plate_gap / 2) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      27.577164466800003
      ],
      [
       "((-1) * (-(plate / 2 + side_b)) + (-1) * (0) - chamfer) * 0.7071067812",
@@ -1138,6 +1200,46 @@
       27.577164466800003
      ],
      [
+      "((1) * (((axis_spacing / 2) + plate / 2 + side_a)) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      17.3241161394
+     ],
+     [
+      "((1) * (((axis_spacing / 2) + plate / 2 + side_a)) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      15.5563491864
+     ],
+     [
+      "((1) * (((axis_spacing / 2) + plate / 2 + side_a)) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      22.6274169984
+     ],
+     [
+      "((1) * (((axis_spacing / 2) + plate / 2 + side_a)) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      45.6083873874
+     ],
+     [
+      "((1) * ((axis_spacing / 2) - plate_gap / 2) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      -0.7071067812
+     ],
+     [
+      "((1) * ((axis_spacing / 2) - plate_gap / 2) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      -2.4748737342
+     ],
+     [
+      "((1) * ((axis_spacing / 2) - plate_gap / 2) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      4.5961940778
+     ],
+     [
+      "((1) * ((axis_spacing / 2) - plate_gap / 2) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      27.577164466800003
+     ],
+     [
       "((1) * ((plate / 2 + side_a)) + (-1) * (0) - chamfer) * 0.7071067812",
       null,
       17.3241161394
@@ -1156,6 +1258,26 @@
       "((1) * ((plate / 2 + side_a)) + (1) * (length) - chamfer) * 0.7071067812",
       null,
       45.6083873874
+     ],
+     [
+      "((1) * (-((axis_spacing / 2) + plate_gap / 2)) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      -0.7071067812
+     ],
+     [
+      "((1) * (-((axis_spacing / 2) + plate_gap / 2)) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      -2.4748737342
+     ],
+     [
+      "((1) * (-((axis_spacing / 2) + plate_gap / 2)) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      4.5961940778
+     ],
+     [
+      "((1) * (-((axis_spacing / 2) + plate_gap / 2)) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      27.577164466800003
      ],
      [
       "((1) * (-plate_gap / 2) + (-1) * (0) - chamfer) * 0.7071067812",
@@ -1186,6 +1308,16 @@
       "((1) * (face) + (1) * (length) - chamfer) * 0.7071067812",
       null,
       33.2340187164
+     ],
+     [
+      "((axis_spacing / 2) + plate / 2 + side_a / 2)",
+      null,
+      16.0
+     ],
+     [
+      "((axis_spacing / 2) + plate / 2 + side_a)",
+      null,
+      25.0
      ],
      [
       "((pitch) - ring_gap)",
@@ -1231,6 +1363,21 @@
       "(-pin_gap) + (((r_out) + pin_gap) - ((r_in) + ring_wall / 2) + shear / 2)",
       null,
       1.525
+     ],
+     [
+      "(axis_spacing / 2)",
+      null,
+      0.0
+     ],
+     [
+      "(axis_spacing / 2) + plate_gap / 2",
+      null,
+      0.5
+     ],
+     [
+      "(axis_spacing / 2) - plate_gap / 2",
+      null,
+      -0.5
      ],
      [
       "(face - plate_t)",
@@ -1293,6 +1440,31 @@
       1.5
      ],
      [
+      "-((axis_spacing / 2) + plate / 2 + side_b / 2)",
+      null,
+      -16.0
+     ],
+     [
+      "-((axis_spacing / 2) + plate / 2 + side_b)",
+      null,
+      -25.0
+     ],
+     [
+      "-((axis_spacing / 2) + plate_gap / 2)",
+      null,
+      -0.5
+     ],
+     [
+      "-(axis_spacing / 2)",
+      null,
+      -0.0
+     ],
+     [
+      "-(axis_spacing / 2) + plate_gap / 2",
+      null,
+      0.5
+     ],
+     [
       "-(plate / 2 + side_b / 2)",
       null,
       -16.0
@@ -1341,6 +1513,11 @@
       "90",
       null,
       90.0
+     ],
+     [
+      "axis_spacing > 0",
+      null,
+      0.0
      ],
      [
       "ceil(rings / 2)",
@@ -1431,6 +1608,11 @@
       "length / rings - 2 * head_r",
       null,
       3.9000000000000004
+     ],
+     [
+      "+(axis_spacing > 0 ? axis_spacing - 2 * (pin_d / 2 + pin_gap + ring_wall + pin_gap) : 1)",
+      null,
+      1.0
      ]
     ]
    },
@@ -1445,6 +1627,7 @@
      "rings": 5.0,
      "side_a": 18.0,
      "side_b": 12.0,
+     "axis_spacing": 0.0,
      "pin_d": 6.0,
      "pin_gap": 0.5,
      "ring_wall": 3.0,
@@ -1462,7 +1645,8 @@
      "r_pin": 3.0,
      "r_in": 3.5,
      "r_out": 6.5,
-     "face": 7.5
+     "face": 7.5,
+     "flip_spacing": 32.0
     },
     "failed": [],
     "exprs": [
@@ -1475,6 +1659,66 @@
       "(((pitch) - ring_gap) + pin_gap) - (((r_out) + pin_gap) - ((r_in) + ring_wall / 2) + shear / 2)",
       null,
       10.375
+     ],
+     [
+      "((-1) * ((axis_spacing / 2) + plate_gap / 2) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      -0.7071067812
+     ],
+     [
+      "((-1) * ((axis_spacing / 2) + plate_gap / 2) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      -2.4748737342
+     ],
+     [
+      "((-1) * ((axis_spacing / 2) + plate_gap / 2) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      4.5961940778
+     ],
+     [
+      "((-1) * ((axis_spacing / 2) + plate_gap / 2) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      41.719300090800004
+     ],
+     [
+      "((-1) * (-((axis_spacing / 2) + plate / 2 + side_b)) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      13.081475452200001
+     ],
+     [
+      "((-1) * (-((axis_spacing / 2) + plate / 2 + side_b)) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      11.3137084992
+     ],
+     [
+      "((-1) * (-((axis_spacing / 2) + plate / 2 + side_b)) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      18.3847763112
+     ],
+     [
+      "((-1) * (-((axis_spacing / 2) + plate / 2 + side_b)) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      55.507882324200004
+     ],
+     [
+      "((-1) * (-(axis_spacing / 2) + plate_gap / 2) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      -0.7071067812
+     ],
+     [
+      "((-1) * (-(axis_spacing / 2) + plate_gap / 2) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      -2.4748737342
+     ],
+     [
+      "((-1) * (-(axis_spacing / 2) + plate_gap / 2) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      4.5961940778
+     ],
+     [
+      "((-1) * (-(axis_spacing / 2) + plate_gap / 2) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      41.719300090800004
      ],
      [
       "((-1) * (-(plate / 2 + side_b)) + (-1) * (0) - chamfer) * 0.7071067812",
@@ -1527,6 +1771,46 @@
       41.719300090800004
      ],
      [
+      "((1) * (((axis_spacing / 2) + plate / 2 + side_a)) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      17.3241161394
+     ],
+     [
+      "((1) * (((axis_spacing / 2) + plate / 2 + side_a)) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      15.5563491864
+     ],
+     [
+      "((1) * (((axis_spacing / 2) + plate / 2 + side_a)) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      22.6274169984
+     ],
+     [
+      "((1) * (((axis_spacing / 2) + plate / 2 + side_a)) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      59.750523011400006
+     ],
+     [
+      "((1) * ((axis_spacing / 2) - plate_gap / 2) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      -0.7071067812
+     ],
+     [
+      "((1) * ((axis_spacing / 2) - plate_gap / 2) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      -2.4748737342
+     ],
+     [
+      "((1) * ((axis_spacing / 2) - plate_gap / 2) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      4.5961940778
+     ],
+     [
+      "((1) * ((axis_spacing / 2) - plate_gap / 2) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      41.719300090800004
+     ],
+     [
       "((1) * ((plate / 2 + side_a)) + (-1) * (0) - chamfer) * 0.7071067812",
       null,
       17.3241161394
@@ -1545,6 +1829,26 @@
       "((1) * ((plate / 2 + side_a)) + (1) * (length) - chamfer) * 0.7071067812",
       null,
       59.750523011400006
+     ],
+     [
+      "((1) * (-((axis_spacing / 2) + plate_gap / 2)) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      -0.7071067812
+     ],
+     [
+      "((1) * (-((axis_spacing / 2) + plate_gap / 2)) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      -2.4748737342
+     ],
+     [
+      "((1) * (-((axis_spacing / 2) + plate_gap / 2)) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      4.5961940778
+     ],
+     [
+      "((1) * (-((axis_spacing / 2) + plate_gap / 2)) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      41.719300090800004
      ],
      [
       "((1) * (-plate_gap / 2) + (-1) * (0) - chamfer) * 0.7071067812",
@@ -1575,6 +1879,16 @@
       "((1) * (face) + (1) * (length) - chamfer) * 0.7071067812",
       null,
       47.3761543404
+     ],
+     [
+      "((axis_spacing / 2) + plate / 2 + side_a / 2)",
+      null,
+      16.0
+     ],
+     [
+      "((axis_spacing / 2) + plate / 2 + side_a)",
+      null,
+      25.0
      ],
      [
       "((pitch) - ring_gap)",
@@ -1620,6 +1934,21 @@
       "(-pin_gap) + (((r_out) + pin_gap) - ((r_in) + ring_wall / 2) + shear / 2)",
       null,
       1.525
+     ],
+     [
+      "(axis_spacing / 2)",
+      null,
+      0.0
+     ],
+     [
+      "(axis_spacing / 2) + plate_gap / 2",
+      null,
+      0.5
+     ],
+     [
+      "(axis_spacing / 2) - plate_gap / 2",
+      null,
+      -0.5
      ],
      [
       "(face - plate_t)",
@@ -1682,6 +2011,31 @@
       1.5
      ],
      [
+      "-((axis_spacing / 2) + plate / 2 + side_b / 2)",
+      null,
+      -13.0
+     ],
+     [
+      "-((axis_spacing / 2) + plate / 2 + side_b)",
+      null,
+      -19.0
+     ],
+     [
+      "-((axis_spacing / 2) + plate_gap / 2)",
+      null,
+      -0.5
+     ],
+     [
+      "-(axis_spacing / 2)",
+      null,
+      -0.0
+     ],
+     [
+      "-(axis_spacing / 2) + plate_gap / 2",
+      null,
+      0.5
+     ],
+     [
       "-(plate / 2 + side_b / 2)",
       null,
       -13.0
@@ -1730,6 +2084,11 @@
       "90",
       null,
       90.0
+     ],
+     [
+      "axis_spacing > 0",
+      null,
+      0.0
      ],
      [
       "ceil(rings / 2)",
@@ -1820,6 +2179,11 @@
       "length / rings - 2 * head_r",
       null,
       5.9
+     ],
+     [
+      "+(axis_spacing > 0 ? axis_spacing - 2 * (pin_d / 2 + pin_gap + ring_wall + pin_gap) : 1)",
+      null,
+      1.0
      ]
     ]
    },
@@ -1832,6 +2196,7 @@
      "rings": 1.0,
      "side_a": 18.0,
      "side_b": 18.0,
+     "axis_spacing": 0.0,
      "pin_d": 6.0,
      "pin_gap": 0.5,
      "ring_wall": 3.0,
@@ -1849,7 +2214,8 @@
      "r_pin": 3.0,
      "r_in": 3.5,
      "r_out": 6.5,
-     "face": 7.5
+     "face": 7.5,
+     "flip_spacing": 32.0
     },
     "failed": [
      "a hinge needs at least two rings"
@@ -1864,6 +2230,66 @@
       "(((pitch) - ring_gap) + pin_gap) - (((r_out) + pin_gap) - ((r_in) + ring_wall / 2) + shear / 2)",
       null,
       38.375
+     ],
+     [
+      "((-1) * ((axis_spacing / 2) + plate_gap / 2) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      -0.7071067812
+     ],
+     [
+      "((-1) * ((axis_spacing / 2) + plate_gap / 2) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      -2.4748737342
+     ],
+     [
+      "((-1) * ((axis_spacing / 2) + plate_gap / 2) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      4.5961940778
+     ],
+     [
+      "((-1) * ((axis_spacing / 2) + plate_gap / 2) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      27.577164466800003
+     ],
+     [
+      "((-1) * (-((axis_spacing / 2) + plate / 2 + side_b)) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      17.3241161394
+     ],
+     [
+      "((-1) * (-((axis_spacing / 2) + plate / 2 + side_b)) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      15.5563491864
+     ],
+     [
+      "((-1) * (-((axis_spacing / 2) + plate / 2 + side_b)) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      22.6274169984
+     ],
+     [
+      "((-1) * (-((axis_spacing / 2) + plate / 2 + side_b)) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      45.6083873874
+     ],
+     [
+      "((-1) * (-(axis_spacing / 2) + plate_gap / 2) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      -0.7071067812
+     ],
+     [
+      "((-1) * (-(axis_spacing / 2) + plate_gap / 2) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      -2.4748737342
+     ],
+     [
+      "((-1) * (-(axis_spacing / 2) + plate_gap / 2) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      4.5961940778
+     ],
+     [
+      "((-1) * (-(axis_spacing / 2) + plate_gap / 2) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      27.577164466800003
      ],
      [
       "((-1) * (-(plate / 2 + side_b)) + (-1) * (0) - chamfer) * 0.7071067812",
@@ -1916,6 +2342,46 @@
       27.577164466800003
      ],
      [
+      "((1) * (((axis_spacing / 2) + plate / 2 + side_a)) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      17.3241161394
+     ],
+     [
+      "((1) * (((axis_spacing / 2) + plate / 2 + side_a)) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      15.5563491864
+     ],
+     [
+      "((1) * (((axis_spacing / 2) + plate / 2 + side_a)) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      22.6274169984
+     ],
+     [
+      "((1) * (((axis_spacing / 2) + plate / 2 + side_a)) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      45.6083873874
+     ],
+     [
+      "((1) * ((axis_spacing / 2) - plate_gap / 2) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      -0.7071067812
+     ],
+     [
+      "((1) * ((axis_spacing / 2) - plate_gap / 2) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      -2.4748737342
+     ],
+     [
+      "((1) * ((axis_spacing / 2) - plate_gap / 2) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      4.5961940778
+     ],
+     [
+      "((1) * ((axis_spacing / 2) - plate_gap / 2) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      27.577164466800003
+     ],
+     [
       "((1) * ((plate / 2 + side_a)) + (-1) * (0) - chamfer) * 0.7071067812",
       null,
       17.3241161394
@@ -1934,6 +2400,26 @@
       "((1) * ((plate / 2 + side_a)) + (1) * (length) - chamfer) * 0.7071067812",
       null,
       45.6083873874
+     ],
+     [
+      "((1) * (-((axis_spacing / 2) + plate_gap / 2)) + (-1) * (0) - chamfer) * 0.7071067812",
+      null,
+      -0.7071067812
+     ],
+     [
+      "((1) * (-((axis_spacing / 2) + plate_gap / 2)) + (-1) * (face - plate_t) - chamfer) * 0.7071067812",
+      null,
+      -2.4748737342
+     ],
+     [
+      "((1) * (-((axis_spacing / 2) + plate_gap / 2)) + (1) * (face) - chamfer) * 0.7071067812",
+      null,
+      4.5961940778
+     ],
+     [
+      "((1) * (-((axis_spacing / 2) + plate_gap / 2)) + (1) * (length) - chamfer) * 0.7071067812",
+      null,
+      27.577164466800003
      ],
      [
       "((1) * (-plate_gap / 2) + (-1) * (0) - chamfer) * 0.7071067812",
@@ -1964,6 +2450,16 @@
       "((1) * (face) + (1) * (length) - chamfer) * 0.7071067812",
       null,
       33.2340187164
+     ],
+     [
+      "((axis_spacing / 2) + plate / 2 + side_a / 2)",
+      null,
+      16.0
+     ],
+     [
+      "((axis_spacing / 2) + plate / 2 + side_a)",
+      null,
+      25.0
      ],
      [
       "((pitch) - ring_gap)",
@@ -2009,6 +2505,21 @@
       "(-pin_gap) + (((r_out) + pin_gap) - ((r_in) + ring_wall / 2) + shear / 2)",
       null,
       1.525
+     ],
+     [
+      "(axis_spacing / 2)",
+      null,
+      0.0
+     ],
+     [
+      "(axis_spacing / 2) + plate_gap / 2",
+      null,
+      0.5
+     ],
+     [
+      "(axis_spacing / 2) - plate_gap / 2",
+      null,
+      -0.5
      ],
      [
       "(face - plate_t)",
@@ -2071,6 +2582,31 @@
       1.5
      ],
      [
+      "-((axis_spacing / 2) + plate / 2 + side_b / 2)",
+      null,
+      -16.0
+     ],
+     [
+      "-((axis_spacing / 2) + plate / 2 + side_b)",
+      null,
+      -25.0
+     ],
+     [
+      "-((axis_spacing / 2) + plate_gap / 2)",
+      null,
+      -0.5
+     ],
+     [
+      "-(axis_spacing / 2)",
+      null,
+      -0.0
+     ],
+     [
+      "-(axis_spacing / 2) + plate_gap / 2",
+      null,
+      0.5
+     ],
+     [
       "-(plate / 2 + side_b / 2)",
       null,
       -16.0
@@ -2119,6 +2655,11 @@
       "90",
       null,
       90.0
+     ],
+     [
+      "axis_spacing > 0",
+      null,
+      0.0
      ],
      [
       "ceil(rings / 2)",
@@ -2209,6 +2750,11 @@
       "length / rings - 2 * head_r",
       null,
       33.9
+     ],
+     [
+      "+(axis_spacing > 0 ? axis_spacing - 2 * (pin_d / 2 + pin_gap + ring_wall + pin_gap) : 1)",
+      null,
+      1.0
      ]
     ]
    }

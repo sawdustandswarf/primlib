@@ -194,10 +194,19 @@ def _documents():
 
 def compound_pieces(prim):
     """The names of a primitive document's compound pieces, or () if its
-    result isn't a compound."""
+    result isn't a compound. A choice between compounds has the pieces both
+    have, from the first, in order (a hinge's side_a, side_b and pins, single
+    or dual): those are at the same places whichever is built."""
     ops = prim["ops"]
-    result = ops[prim["result"]]
-    return tuple(ops[i]["name"] for i in result["of"]) if result["op"] == "compound" else ()
+
+    def pieces(op):
+        if op["op"] == "choose":
+            a, b = (pieces(ops[op[k]]) if op[k] is not None else () for k in ("then", "otherwise"))
+            n = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+            return a[:n]
+        return tuple(ops[i]["name"] for i in op["of"]) if op["op"] == "compound" else ()
+
+    return pieces(ops[prim["result"]])
 
 
 def record_recipe(cls):

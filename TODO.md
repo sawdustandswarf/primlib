@@ -46,6 +46,17 @@ Once the user has finished hole's page and signed it off, make the code match it
 - [ ] The isometric view's caption still says "the origin ringed" (`iso_section`, Python and Rust); the origin is now the datum origin symbol, drawn first. Change it to "marked" when every page is rebuilt, since it changes every page's text
 - [ ] The datum origin symbol is now always drawn (2026-11-25); each page gets it when next rebuilt, one at a time, and its drawing needs signing off again
 
+## Dual hinge (2026-12-18)
+
+`hinge`'s `axis_spacing`: over 0, two hinges joined in the middle by a `link` (Python and Rust; the baseline unchanged at the defaults).
+
+- [ ] Regenerate hinge's page where FreeCAD is installed: `tools/run.sh make_docs.py hinge`, then `primlib markdown`; `cli/tests/docs.rs` fails until then. Then sign it off again
+- [ ] Build a dual in FreeCAD (`primlib.make("hinge", doc, "H", axis_spacing=30)`): no invalid objects, four pieces, none meeting; `tools/run.sh tools/replay_check.py` and `tools/recipe_check.py`
+- [ ] Drawings for the dual: `axis_spacing` and the link dimensioned (the page draws the defaults, the single hinge)
+- [x] Motion (2026-12-18, Rust meshes, `common` of turned pieces): at 32 (`flip_spacing`) each axis turns past 180° alone, and every pair of turns up to 270° in all is clear; at 30 one axis alone stops at 176° (side A's leaf on the far axis's rings), and 90° + 90° is clear
+- [ ] Print test a dual at `flip_spacing`
+- [ ] The dual is chosen when the hinge is built (`choose`): in FreeCAD, rebuild after changing `axis_spacing` between 0 and over 0
+
 ## Panel
 
 Sheet stock, cut rather than printed. Used for the hybrid case's floor, side and front panels (Python and Rust).

@@ -348,12 +348,26 @@ impl Placer {
 }
 
 /// The names of a primitive document's compound pieces, or none if its
-/// result isn't a compound.
+/// result isn't a compound. A choice between compounds has the pieces both
+/// have, from the first, in order (a hinge's side_a, side_b and pins, single
+/// or dual): those are at the same places whichever is built.
 pub fn compound_pieces(doc: &Json) -> Vec<String> {
     let ops = doc.get("ops").and_then(Json::as_array).unwrap_or_default();
-    let result = doc.get("result").and_then(Json::as_index).and_then(|r| ops.get(r));
-    match result {
-        Some(op) if op.get("op").and_then(Json::as_str) == Some("compound") => op
+    pieces_of(ops, doc.get("result"))
+}
+
+/// The compound pieces of operation `at` (an id) in `ops`, as `compound_pieces`.
+fn pieces_of(ops: &[Json], at: Option<&Json>) -> Vec<String> {
+    let op = at.and_then(Json::as_index).and_then(|r| ops.get(r));
+    match op.and_then(|o| o.get("op")).and_then(Json::as_str) {
+        Some("choose") => {
+            let o = op.unwrap();
+            let a = pieces_of(ops, o.get("then"));
+            let b = pieces_of(ops, o.get("otherwise"));
+            a.into_iter().zip(b).take_while(|(x, y)| x == y).map(|(x, _)| x).collect()
+        }
+        Some("compound") => op
+            .unwrap()
             .get("of")
             .and_then(Json::as_array)
             .unwrap_or_default()

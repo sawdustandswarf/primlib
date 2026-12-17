@@ -85,7 +85,7 @@ HINGE = {"length": "hinge_height", "rings": "rings",
          "ring_wall": "(hinge_diam - pin_diam) / 2 - hinge_tol", "ring_gap": "end_gap",
          "shear": "0.05", "plate": "hinge_diam", "plate_t": "pin_y - wall_gap",
          "plate_gap": "2 * roll_clearance", "backset": "pin_y - wall_gap - hinge_diam / 2",
-         "chamfer": "0.2", "head_r": "0.3", "screw_r": "0.15", "screw_len": "1"}
+         "chamfer": "0.2", "head_r": "0.3", "screw_r": "0.15", "screw_len": "1", "axis_spacing": "0"}
 # The bail hinge: 2 * arms + 1 rings the latch's height -- lever, arm, lever,
 # ... -- so each arm's ring fills a gap between main hinge sections. Only its
 # rings are used: the bolt is its pin, so the rings' bore is `bail_bore`;
