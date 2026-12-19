@@ -1,5 +1,9 @@
 # The `.prim` file format, version 0.1
 
+> **From 0.3 the Rust side reads and writes nodes: see [NODES.md](NODES.md).** Every version below
+> is still read (as a node), and `primlib export --legacy` still writes them, for the Python
+> library and its FreeCAD output, which stay at version 2 for now.
+
 A `.prim` file is a part: which primitive, recipe or assembly of the library it is, its title, and the value of each of its parameters. It doesn't say how the part is built. That is the library's definition: the primitive's code and its page. The file is JSON in UTF-8.
 
 ```json

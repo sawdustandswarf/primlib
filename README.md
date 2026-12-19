@@ -226,6 +226,16 @@ python3 -m primlib check pin.prim --set diam=4            # which checks fail
 
 In FreeCAD, `primlib.prim.replay("pin.prim", doc, "Pin")` builds a file just as `primlib.make` builds the primitive: sheet rows, checks, objects bound to the sheet.
 
+### Nodes (0.3, Rust)
+
+The Rust side (`primlib-prim`, the `primlib` command, view4d, primcad) reads every file as a **node**: a shape, or a composite of other nodes placed, with params, formulas and motion ([docs/NODES.md](docs/NODES.md)). Older files are read as they are; `primlib upgrade PATH` says what each becomes, and `--write` rewrites them:
+
+```sh
+primlib export hybrid_case --set length=330 -o box.prim   # a node using the library's, at values
+primlib mesh box.prim -o box.stl
+primlib upgrade ~/Projects                                # a dry run
+```
+
 ## Adding a primitive
 
 1. Create `primlib/primitives/<key>.py` with one class. It declares `title`, `params`, `derived` and `checks`, and the class docstring becomes the page's description. Choose the base class by shape:
