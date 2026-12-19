@@ -25,6 +25,7 @@ CASES = [
     ("rail15_housing", {"clearance": "0.1", "end_taper": "0.3"}),
     ("topeak_rail_housing", {"clearance": "1.0"}),
     ("rotary_latch", {"clearance": "0.15"}), ("support_half", {"radius": "20"}),
+    ("hinge", {"axis_spacing": "30"}),
 ]
 
 

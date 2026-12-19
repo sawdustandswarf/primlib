@@ -1,0 +1,19 @@
+{
+  "format": "primlib.prim",
+  "version": 1,
+  "primitive": "hex_socket",
+  "title": "Hex socket",
+  "params": [{"name": "depth", "default": "12", "note": "how deep the socket goes below the surface", "group": null, "first_order": true}, {"name": "across_flats", "default": "6.35", "note": "the hex across its flats; ISO 1173 gives 6.292 to 6.350 (1/4 inch)", "group": null}, {"name": "corner_d", "default": "7.15", "note": "across the corners, which are rounded; ISO 1173 gives 7.11 to 7.18 (a sharp hexagon is across_flats / cos 30, 7.33)", "group": null}, {"name": "clearance", "default": "0.2", "note": "the gap round the bit's hex, normal to its faces", "group": null, "first_order": true}, {"name": "lead_in", "default": "0.8", "note": "the 45 degree chamfer at the mouth, its depth", "group": null}, {"name": "overlap", "default": "1", "note": "how far the tool reaches above the surface, for a clean cut", "group": null}],
+  "fixed": [],
+  "derived": [{"name": "hex_r", "expr": "across_flats / sqrt(3)", "note": "the sharp hexagon's corner radius"}, {"name": "corner_r", "expr": "corner_d / 2", "note": "the rounded corners' radius"}, {"name": "hole_r", "expr": "(across_flats + 2 * clearance) / sqrt(3)", "note": "the socket hexagon's sharp corner radius"}, {"name": "hole_corner_r", "expr": "corner_r + clearance", "note": "the socket's rounded corners' radius"}, {"name": "flat_r", "expr": "across_flats / 2 + clearance", "note": "half the socket across its flats"}],
+  "checks": [{"expr": "across_flats", "message": "across_flats must be positive"}, {"expr": "corner_d - across_flats", "message": "corner_d must be more than across_flats"}, {"expr": "across_flats / cos(30) - corner_d + 0.000001", "message": "corner_d is more than a sharp hexagon's corners (across_flats / cos 30)"}, {"expr": "depth", "message": "depth must be positive"}, {"expr": "clearance + 0.000001", "message": "clearance must not be negative"}, {"expr": "lead_in", "message": "lead_in must be positive"}, {"expr": "depth - lead_in", "message": "lead_in must be less than depth"}, {"expr": "overlap", "message": "overlap must be positive"}],
+  "result": 4,
+  "motion": [],
+  "ops": [
+    {"id": 0, "op": "polygon", "name": "hex", "sides": 6, "r": "hole_r", "span": ["-depth", "overlap"]},
+    {"id": 1, "op": "cylinder", "name": "round", "axis": "z", "centre": ["0", "0"], "r": "hole_corner_r", "span": ["-depth - 1", "overlap + 1"]},
+    {"id": 2, "op": "common", "name": "hole", "of": [0, 1]},
+    {"id": 3, "op": "revolve", "name": "lead", "points": [["0", "-lead_in"], ["flat_r", "-lead_in"], ["flat_r + lead_in + overlap", "overlap"], ["0", "overlap"]], "span": ["0", "360"]},
+    {"id": 4, "op": "fuse", "name": null, "of": [2, 3]}
+  ]
+}

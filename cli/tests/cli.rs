@@ -35,7 +35,7 @@ fn scratch(name: &str) -> PathBuf {
 fn export_at_the_defaults_writes_the_python_files() {
     let listed = stdout(&run(&["list"]));
     let keys: Vec<&str> = listed.lines().map(|l| l.split_whitespace().next().unwrap()).collect();
-    assert_eq!(keys.len(), 40, "{listed}");
+    assert_eq!(keys.len(), 43, "{listed}");
     for key in keys {
         let want = std::fs::read_to_string(prim().join(format!("data/{key}.prim"))).unwrap();
         let o = run(&["export", key, "--embed"]);
@@ -130,10 +130,10 @@ fn baseline_compares_with_itself() {
     let o = run(&["baseline", "-o", file.to_str().unwrap()]);
     assert!(o.status.success(), "{}", stderr(&o));
     let text = std::fs::read_to_string(&file).unwrap();
-    assert_eq!(text.lines().count(), 31 + 2, "{text}");
+    assert_eq!(text.lines().count(), 34 + 2, "{text}");
     assert!(text.contains("\"pin\": {\"built\": true, \"valid\": true, \"solids\": 1"), "{text}");
     let o = run(&["baseline", "--against", file.to_str().unwrap()]);
-    assert_eq!(stdout(&o), "same: 31 primitives\n");
+    assert_eq!(stdout(&o), "same: 34 primitives\n");
     std::fs::write(&file, text.replace("\"solids\": 1,", "\"solids\": 7,")).unwrap();
     let o = run(&["baseline", "--against", file.to_str().unwrap()]);
     assert!(!o.status.success());

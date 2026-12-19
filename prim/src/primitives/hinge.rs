@@ -137,6 +137,54 @@ impl Primitive for Hinge {
             section_cutaway: Some(["0", "0"]),
             section_cutaway_parts: vec!["side A", "side B", "the pins"],
             review_notes: vec!["`plate` is to be renamed: the name is relevant to internal processes only."],
+            // The dual, from above at flip_spacing: each leaf about its own
+            // axis, the axes apart, and the gap at the link's end.
+            variants: vec![("dual", vec![("axis_spacing", "32")])],
+            variant_views: vec![(
+                "dual",
+                vec![
+                    dim(
+                        "top",
+                        "u",
+                        ["-(axis_spacing / 2 + plate / 2 + side_b)", "face", "length"],
+                        &[["-(axis_spacing / 2 + plate / 2)", "face", "length"]],
+                        -1.0,
+                        "side_b",
+                    ),
+                    dim(
+                        "top",
+                        "u",
+                        ["axis_spacing / 2 - plate / 2", "face", "length"],
+                        &[["axis_spacing / 2 + plate / 2", "face", "length"]],
+                        -1.0,
+                        "plate",
+                    ),
+                    dim(
+                        "top",
+                        "u",
+                        ["axis_spacing / 2 + plate / 2", "face", "length"],
+                        &[["axis_spacing / 2 + plate / 2 + side_a", "face", "length"]],
+                        -1.0,
+                        "side_a",
+                    ),
+                    dim(
+                        "top",
+                        "u",
+                        ["axis_spacing / 2 - plate_gap / 2", "face", "length"],
+                        &[["axis_spacing / 2 + plate_gap / 2", "face", "length"]],
+                        -2.0,
+                        "plate_gap",
+                    ),
+                    dim(
+                        "top",
+                        "u",
+                        ["-axis_spacing / 2", "-r_out", "length"],
+                        &[["axis_spacing / 2", "-r_out", "length"]],
+                        1.0,
+                        "axis_spacing",
+                    ),
+                ],
+            )],
             iso: vec![
                 iso_dim(
                     ["plate / 2 + side_a", "face", "0"],

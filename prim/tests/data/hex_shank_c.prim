@@ -1,0 +1,19 @@
+{
+  "format": "primlib.prim",
+  "version": 1,
+  "primitive": "hex_shank_c",
+  "title": "Hex shank C6.3",
+  "params": [{"name": "length", "default": "25", "note": "the hex's length along z, from its back end", "group": null, "first_order": true}, {"name": "across_flats", "default": "6.35", "note": "the hex across its flats; ISO 1173 gives 6.292 to 6.350 (1/4 inch)", "group": null}, {"name": "corner_d", "default": "7.15", "note": "across the corners, which are rounded; ISO 1173 gives 7.11 to 7.18 (a sharp hexagon is across_flats / cos 30, 7.33)", "group": null}, {"name": "chamfer", "default": "0.5", "note": "the back end's 45 degree chamfer, at the corners", "group": null}, {"name": "groove_at", "default": "8.2", "note": "the groove's centre, from the back end; ISO 1173 C6.3 gives 8.2 ±0.09", "group": null}, {"name": "groove_d", "default": "6.7", "note": "the groove's diameter at its bottom", "group": null}, {"name": "groove_r", "default": "0.3", "note": "the radius of the groove's sides", "group": null}, {"name": "groove_flat", "default": "0.1", "note": "the flat at the groove's bottom, between its rounded sides", "group": null}],
+  "fixed": [],
+  "derived": [{"name": "hex_r", "expr": "across_flats / sqrt(3)", "note": "the sharp hexagon's corner radius"}, {"name": "corner_r", "expr": "corner_d / 2", "note": "the rounded corners' radius"}, {"name": "groove_lo", "expr": "groove_at - groove_flat / 2 - groove_r", "note": "where the groove starts, from the back end"}, {"name": "groove_hi", "expr": "groove_at + groove_flat / 2 + groove_r", "note": "where the groove ends"}, {"name": "cut_r", "expr": "corner_r + groove_r + 1", "note": "the groove tool's outside radius, past the corners"}],
+  "checks": [{"expr": "across_flats", "message": "across_flats must be positive"}, {"expr": "corner_d - across_flats", "message": "corner_d must be more than across_flats"}, {"expr": "across_flats / cos(30) - corner_d + 0.000001", "message": "corner_d is more than a sharp hexagon's corners (across_flats / cos 30)"}, {"expr": "length", "message": "length must be positive"}, {"expr": "chamfer + 0.000001", "message": "chamfer must not be negative"}, {"expr": "corner_r - chamfer", "message": "chamfer is as wide as the shank"}, {"expr": "groove_d", "message": "groove_d must be positive"}, {"expr": "corner_d - groove_d", "message": "groove_d must be under corner_d, or the groove cuts nothing"}, {"expr": "groove_r", "message": "groove_r must be positive"}, {"expr": "groove_flat", "message": "groove_flat must be positive: the groove's two rounds can't meet in a point"}, {"expr": "groove_lo - chamfer", "message": "the groove runs into the back chamfer: larger groove_at"}, {"expr": "length - groove_hi", "message": "the groove runs past the top: longer length or smaller groove_at"}],
+  "result": 4,
+  "motion": [],
+  "ops": [
+    {"id": 0, "op": "polygon", "name": "hex", "sides": 6, "r": "hex_r", "span": ["0", "length"]},
+    {"id": 1, "op": "revolve", "name": "round", "points": [["0", "-1"], ["corner_r - chamfer - 1", "-1"], ["corner_r", "chamfer"], ["corner_r", "length + 1"], ["0", "length + 1"]], "span": ["0", "360"]},
+    {"id": 2, "op": "common", "name": "body", "of": [0, 1]},
+    {"id": 3, "op": "revolve", "name": "groove", "points": [["groove_d / 2", "groove_lo", "groove_r"], ["groove_d / 2", "groove_hi", "groove_r"], ["cut_r", "groove_hi"], ["cut_r", "groove_lo"]], "span": ["0", "360"]},
+    {"id": 4, "op": "cut", "name": null, "base": 2, "tools": [3]}
+  ]
+}

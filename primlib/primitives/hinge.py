@@ -105,6 +105,23 @@ class Hinge(Primitive):
         ("side", "u", ("plate / 2 + side_a", "face - plate_t", "length - pitch / 2"), ("plate / 2 + side_a", "face - plate_t + head_r", "length - pitch / 2"), -1, "head_r"),
         ("side", "u", ("plate / 2 + side_a", "face - plate_t", "length - pitch / 2"), ("plate / 2 + side_a", "face - plate_t + screw_len", "length - pitch / 2"), -2, "screw_len"),
     )
+    # The dual, from above at flip_spacing: each leaf about its own axis, the
+    # axes apart, and the gap at the link's end.
+    variants = (("dual", {"axis_spacing": "32"}),)
+    variant_views = (
+        ("dual", (
+            ("top", "u", ("-(axis_spacing / 2 + plate / 2 + side_b)", "face", "length"),
+             ("-(axis_spacing / 2 + plate / 2)", "face", "length"), -1, "side_b"),
+            ("top", "u", ("axis_spacing / 2 - plate / 2", "face", "length"),
+             ("axis_spacing / 2 + plate / 2", "face", "length"), -1, "plate"),
+            ("top", "u", ("axis_spacing / 2 + plate / 2", "face", "length"),
+             ("axis_spacing / 2 + plate / 2 + side_a", "face", "length"), -1, "side_a"),
+            ("top", "u", ("axis_spacing / 2 - plate_gap / 2", "face", "length"),
+             ("axis_spacing / 2 + plate_gap / 2", "face", "length"), -2, "plate_gap"),
+            ("top", "u", ("-axis_spacing / 2", "-r_out", "length"), ("axis_spacing / 2", "-r_out", "length"), 1,
+             "axis_spacing"),
+        )),
+    )
     params, groups = grouped(("Main", MAIN), ("Rings and pin", RINGS), ("Leaves and screws", LEAVES))
     derived = (
         ("pitch", "length / rings", "ring pitch"),

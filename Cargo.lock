@@ -19,4 +19,27 @@ dependencies = [
 [[package]]
 name = "termmd-font"
 version = "0.2.0"
-source = "git+https://github.com/sawdustandswarf/termmd#0412c0483841d1fea2c045d5ef2a696956dc5a98"
+
+[[patch.unused]]
+name = "termmd-deflate"
+version = "0.2.0"
+
+[[patch.unused]]
+name = "termmd-forms"
+version = "0.2.0"
+
+[[patch.unused]]
+name = "termmd-scene"
+version = "0.2.0"
+
+[[patch.unused]]
+name = "termmd-surface"
+version = "0.2.0"
+
+[[patch.unused]]
+name = "termmd-vulkan"
+version = "0.2.0"
+
+[[patch.unused]]
+name = "view2dplus-vector"
+version = "0.2.0"

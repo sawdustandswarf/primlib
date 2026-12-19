@@ -7,6 +7,8 @@ pub mod box_corner;
 pub mod box_edge;
 pub mod cone;
 pub mod cylinder;
+pub mod hex_shank;
+pub mod hex_socket;
 pub mod hinge;
 pub mod hole;
 pub mod obround;
@@ -44,6 +46,9 @@ pub fn available() -> Vec<&'static dyn Primitive> {
         &box_edge::BoxEdge,
         &cone::Cone,
         &cylinder::Cylinder,
+        &hex_shank::HexShankC,
+        &hex_shank::HexShankE,
+        &hex_socket::HexSocket,
         &hinge::Hinge,
         &hole::Hole,
         &obround::Obround,

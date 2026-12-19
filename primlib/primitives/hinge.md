@@ -16,6 +16,8 @@ The library's hinge: VerticalHinge3 (and 3b, the same hinge 13 long with 2 rings
 
 **Sides:** `side_b` defaults to `side_a`; set it shorter where side B's leaf has to clear something (the T hinge under a corner). The result is a compound of three solids, `{name}_side_a`, `{name}_side_b` and the pins (labelled `{name}_pins`), so a project can place the sides apart.
 
+**Dual:** `axis_spacing` over 0 makes it two of these hinges joined in the middle, each leaf turning on its own axis: axis 1 at x = `-axis_spacing / 2` and axis 2 at `+axis_spacing / 2`. Side B's leaf turns on axis 1 and side A's on axis 2, each the single hinge's leaf about its own axis; between them a `link` carries the first ring and every other on axis 1 and the rest on axis 2, and turns on both. The result is then a compound of four solids, the sides, the pins (both stacks, labelled `{name}_pins`) and `{name}_link`. 0, the default, is the single hinge. Each axis turns its full 180 degrees on its own from `flip_spacing` (the longer leaf's reach past its axis, plus the far axis's rings and `pin_gap`) up; closer, a leaf folded right over meets the far axis's rings, and the flip is shared between the two axes.
+
 ## Isometric View
 
 ![isometric view](figures/hinge-1.svg)
@@ -26,6 +28,10 @@ The library's hinge: VerticalHinge3 (and 3b, the same hinge 13 long with 2 rings
 
 ![third angle projection](figures/hinge-2.svg)
 
+## 3rd Angle View: dual
+
+![third angle projection](figures/hinge-3.svg)
+
 ## Parameter reference
 
 | name | default | note |
@@ -35,6 +41,7 @@ The library's hinge: VerticalHinge3 (and 3b, the same hinge 13 long with 2 rings
 | `rings` | `4` | rings, side A's the first and every other; at least 2 |
 | `side_a` (C) | `18` | side A's side plate, beyond the tab (VerticalHinge3 18, 3b 7.5) |
 | `side_b` (D) | `=side_a` | side B's side plate: shorter to clear something on that side |
+| `axis_spacing` | `0` | 0 for one axis; else two axes this far apart along x, joined by a link |
 | **Rings and pin** |  |  |
 | `pin_d` (H) | `6` | pin shaft diameter |
 | `pin_gap` | `0.5` | pin to ring, radial; pin\_gap / √2 across the pin's 45 degree flares |
@@ -53,7 +60,7 @@ The library's hinge: VerticalHinge3 (and 3b, the same hinge 13 long with 2 rings
 
 ## Section
 
-![isometric view](figures/hinge-3.svg)
+![isometric view](figures/hinge-4.svg)
 
 *Isometric view at the defaults, from the front, right and above, enlarged, the front right quarter (x > 0, y &lt; 0) cut away: each part in its own colour (side A blue, side B orange, the pins red), the cut faces hatched, the origin marked, the local x, y and z axes beside it.*
 
@@ -68,6 +75,7 @@ Expanded inline into the object expressions; values shown at the defaults.
 | `r_in` | `pin_d / 2 + pin_gap` | 3.5 | ring bore radius |
 | `r_out` | `pin_d / 2 + pin_gap + ring_wall` | 6.5 | ring outside radius |
 | `face` | `pin_d / 2 + pin_gap + ring_wall + backset` | 7.5 | axis to the mounting faces |
+| `flip_spacing` | `plate / 2 + max(side_a; side_b) + pin_d / 2 + pin_gap + ring_wall + pin_gap` | 32 | the least axis\_spacing at which each axis turns its full 180 degrees on its own |
 
 ## Valid range
 
@@ -84,6 +92,7 @@ Checked when the primitive is built; later edits to the sheet are not checked.
 | `side_a / 2 - head_r - chamfer` | side A's countersinks break out of its leaf's end |
 | `side_b / 2 - head_r - chamfer` | side B's countersinks break out of its leaf's end |
 | `length / rings - 2 * head_r` | the countersinks run into each other |
+| <details><summary>expression</summary><code>+(axis_spacing &gt; 0 ? axis_spacing - 2 * (pin_d / 2 + pin_gap + ring_wall + pin_gap) : 1)</code></details> | the two axes are too close: their rings need axis\_spacing over 2 \* (r\_out + pin\_gap) |
 
 ## FreeCAD
 
@@ -120,6 +129,7 @@ Objects created: the spreadsheet rows, the hidden helper objects described above
     "rings": 4,
     "side_a": 18,
     "side_b": 18,
+    "axis_spacing": 0,
     "pin_d": 6,
     "pin_gap": 0.5,
     "ring_wall": 3,
@@ -151,6 +161,7 @@ Objects created: the spreadsheet rows, the hidden helper objects described above
     "rings": 4,
     "side_a": 18,
     "side_b": 18,
+    "axis_spacing": 0,
     "pin_d": 6,
     "pin_gap": 0.5,
     "ring_wall": 3,
@@ -185,5 +196,5 @@ Objects created: the spreadsheet rows, the hidden helper objects described above
 
 |  | signed off |
 | --- | --- |
-| Document | v0.1 RB 2026-11-26 |
-| Drawing | v0.1 RB 2026-11-26 |
+| Document | changed since v0.1 RB 2026-11-26 |
+| Drawing | changed since v0.1 RB 2026-11-26 |

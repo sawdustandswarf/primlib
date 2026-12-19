@@ -49,7 +49,7 @@ VARIANTS = {
     "rail15_housing": [{"end_taper": "0.3", "clearance": "0.1"}],
     "rotary_latch": [{"clearance": "0.15"}],
     "support_half": [{"radius": "20", "trim": "-5"}],
-    "hinge": [{"length": "60", "rings": "5", "side_b": "12"}],
+    "hinge": [{"length": "60", "rings": "5", "side_b": "12"}, {"axis_spacing": "30", "side_b": "12"}],
 }
 
 # Values that fail checks (export refuses them; the reader must name them).
