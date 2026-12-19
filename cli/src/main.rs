@@ -147,7 +147,8 @@ fn export_node(key: &str, values: &[(String, String)], title: Option<&str>, embe
         return Ok(n.to_text());
     }
     let s = |t: &str| Json::String(t.to_string());
-    let mut doc = vec![("format".to_string(), s(node::FORMAT)), ("version".into(), s(node::VERSION)), ("use".into(), s(key))];
+    let mut doc =
+        vec![("format".to_string(), s(node::FORMAT)), ("version".into(), s(node::VERSION)), ("use".into(), s(key))];
     doc.push(("title".into(), s(title.unwrap_or(&node.head.title))));
     if !given.is_empty() {
         doc.push(("values".into(), Json::Object(given.into_iter().map(|(k, v)| (k, Json::String(v))).collect())));

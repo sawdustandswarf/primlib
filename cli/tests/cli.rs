@@ -134,7 +134,9 @@ fn export_refuses_as_the_python_does() {
     assert_eq!(stderr(&o), "primlib: pin: height is too small for the flares\n");
     let o = run(&["export", "pin", "--set", "height"]);
     assert_eq!(stderr(&o), "primlib: --set takes NAME=VALUE, not \"height\"\n");
-    assert!(stderr(&run(&["export", "nope", "--legacy"])).starts_with("primlib: no primitive, recipe or assembly \"nope\""));
+    assert!(
+        stderr(&run(&["export", "nope", "--legacy"])).starts_with("primlib: no primitive, recipe or assembly \"nope\"")
+    );
     assert_eq!(stderr(&run(&["export", "pin", "--set", "heigth=3"])), "primlib: pin has no parameter heigth\n");
     assert_eq!(stderr(&run(&["export", "nope"])), "primlib: the library has no \"nope\"\n");
 }

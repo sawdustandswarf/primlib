@@ -16,7 +16,6 @@ use crate::json::Value as Json;
 use crate::profile::{self, Vertex};
 use crate::text::{self, Flat};
 
-pub mod placed;
 pub mod tree;
 
 /// A built piece: a solid, and the name of the operation that made it
