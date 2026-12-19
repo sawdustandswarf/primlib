@@ -19,7 +19,7 @@ end of the axis. Each operation's `op`, its name in a `.prim` file, is given whe
 - **file**: written in a `.prim` file's operations (and so in Python, `primlib.csg`, which writes them);
 - **placing**: only where a composite or document places a primitive, not inside one;
 - **Python**: only in the library's Python, for library primitives;
-- **missing**: defined here, not yet made.
+- **not in a file**: not available inside a `.prim` file. Whether it should be is not decided.
 
 ## Base primitives
 
@@ -55,8 +55,8 @@ place.
 |---|---|---|---|---|
 | **Move** | dx, dy, dz | It translated | `move` | file; placing (`at`) |
 | **Turn** | an axis; an angle; a pivot (the origin if none) | It turned about the line through the pivot along the axis | `turn` | file about the origin (move, turn, move back for a pivot); placing with a pivot (`turn`, `pivot`) |
-| **Scale** | a factor along each of x, y and z | It stretched along its own axes | none | placing (`scale`); missing in a file |
-| **Mirror** | an axis | It reflected across the plane through its origin normal to the axis | none | placing (a part's `mirror`); missing in a file |
+| **Scale** | a factor along each of x, y and z | It stretched along its own axes | none | placing (`scale`); not in a file |
+| **Mirror** | an axis | It reflected across the plane through its origin normal to the axis | none | placing (a part's `mirror`); not in a file |
 
 **Inside a primitive or outside it.** The same placing changes different things:
 - **Inside** a primitive (a file's `move` and `turn`), it moves a solid relative to the rest. The
@@ -107,7 +107,7 @@ these change any solid.
 | **Compound** | the primitives | One primitive whose pieces are kept apart, not joined: they mesh, colour and print separately | `compound` | file |
 | **Name** | a name | It, with its piece named (`side_a`): how a piece is taken, coloured and listed | every op's `name` | file |
 | **Colour** | a piece's name; r, g, b | The piece drawn in that colour | `colours` | file; placing (a part's `colour`, over every piece) |
-| **Take** | the names of some of its pieces | Only those pieces: a hinge's `side_a` | none | placing (a part's `pieces`); missing in a file |
+| **Take** | the names of some of its pieces | Only those pieces: a hinge's `side_a` | none | placing (a part's `pieces`); not in a file |
 
 ## Use
 
@@ -115,7 +115,7 @@ Puts one primitive inside another: the base of building primitives from primitiv
 
 | Operation | Parameters | Gives | `op` | Status |
 |---|---|---|---|---|
-| **Use** | a primitive (a library key or a `.prim` file); a value for each of its parameters, as expressions over the outer primitive's names | It at those values, as an operation of the outer primitive: its checks join the outer's, its pieces can then be placed, combined, repeated, chosen | none | Python (`b.part`), its operations written out when filed; placing (a part's `node` and `values`); missing in a file |
+| **Use** | a primitive (a library key or a `.prim` file); a value for each of its parameters, as expressions over the outer primitive's names | It at those values, as an operation of the outer primitive: its checks join the outer's, its pieces can then be placed, combined, repeated, chosen | none | Python (`b.part`), its operations written out when filed; placing (a part's `node` and `values`); not in a file |
 
 A file can't yet name another primitive in its operations: a script writes the inner primitive's
 operations out in full, so the file keeps no link to it and doesn't follow a change to it. **Use**
@@ -132,16 +132,19 @@ Animating a value that only places (a lid's angle where the lid is a part placed
 builds nothing. Animating a value inside a primitive rebuilds it at each new value; recent builds
 are kept, so a loop builds each frame once.
 
-## Missing, together
+## Not in a file
 
-What a file can't do yet that the definitions above call for:
+These work where a primitive is placed (by a composite or a document), but not inside a `.prim`
+file. They are left unimplemented there for now; whether a file should support each is not decided.
 
-1. **Use** another primitive by key or file, linked, rather than its operations copied in.
-2. **Scale** and **mirror** inside a primitive.
-3. **Turn** about a pivot in one operation.
-4. **Take** some of a used primitive's pieces.
-5. **Nothing** as a result: a choose with no otherwise, a series of 0, so that on / off needs no
-   second copy of the primitive.
+| Operation | Where it works today | Note |
+|---|---|---|
+| **Use** | placing; in Python as `b.part` | A file built from another primitive copies its operations in, so doesn't follow a change to it |
+| **Take** | placing | Only meaningful together with Use |
+| **Scale** | placing | |
+| **Mirror** | placing | |
+| **Turn about a pivot** | placing | In a file, a move, a turn about the origin and a move back do the same |
 
-With these, every operation available where primitives are placed is also available where they are
-built, and any primitive can be made from others in a file alone.
+**Nothing** as a result is also not available in a file: a choose there needs both sides, and a
+series at least one item. On / off inside a primitive is a choose between it with the feature and
+it without.
