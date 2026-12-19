@@ -41,7 +41,7 @@ fn same_as_old(key: &str, values: &[(&str, &str)]) {
         let what = format!("{key} {values:?}: {}", p.name);
         let leaf = leaves.iter().find(|l| l.path == p.part).unwrap();
         assert_eq!((&i.name, &i.part), (&p.name, &p.part), "{what}");
-        assert_eq!(i.values, leaf.values, "{what}: values");
+        assert_eq!(i.values, super::expand::settled(&i.node, leaf.values.clone()), "{what}: values");
         assert_eq!(i.colour, leaf.colour, "{what}: colour");
         assert_eq!(i.pieces.as_deref(), leaf.pieces, "{what}: pieces");
         assert_eq!(i.prints.as_deref(), leaf.prints, "{what}: prints");
@@ -156,6 +156,31 @@ fn a_value_that_only_moves_builds_nothing_new() {
 }
 
 #[test]
+fn the_same_object_however_its_values_are_written_is_built_once() {
+    // Four pins: the default left out, the default given, as 12.0, and as a formula.
+    let c = r#"{"format": "primlib.node", "version": "0.3", "params": [{"name": "h", "default": "6"}],
+        "parts": [{"name": "a", "node": "pin"}, {"name": "b", "node": "pin", "values": {"height": "10"}},
+                  {"name": "c", "node": "pin", "values": {"height": "10.0"}},
+                  {"name": "d", "node": "pin", "values": {"height": "h + 4"}},
+                  {"name": "e", "node": "pin", "values": {"height": "13"}}],
+        "children": [{"name": "a", "part": "a"}, {"name": "b", "part": "b"}, {"name": "c", "part": "c"},
+                     {"name": "d", "part": "d"}, {"name": "e", "part": "e"}]}"#;
+    let node = library::parse(c, std::path::Path::new(".")).unwrap();
+    let pin = library::get("pin").unwrap();
+    assert_eq!(pin.head.params.iter().find(|p| p.name == "height").unwrap().default, "10", "the pin's default");
+    let laid = node.expand(&[]).unwrap().instances;
+    assert!(
+        laid[1..4].iter().all(|i| i.values == laid[0].values),
+        "{:?}",
+        laid[..4].iter().map(|i| &i.values).collect::<Vec<_>>()
+    );
+    assert_ne!(laid[4].values, laid[0].values);
+    let built = build::instances(&laid);
+    assert!(built[1..4].iter().all(|b| std::sync::Arc::ptr_eq(b, &built[0])), "one build for the four");
+    assert!(!std::sync::Arc::ptr_eq(&built[4], &built[0]));
+}
+
+#[test]
 fn a_place_scales_turns_about_its_pivot_then_moves() {
     let c = r#"{"format": "primlib.node", "version": "0.3", "params": [{"name": "a", "default": "90"}],
         "parts": [{"name": "b", "node": "box"}],
@@ -221,7 +246,7 @@ fn a_primcad_document_upgrades_with_its_groups() {
         [("pin_1", false), ("box_1", true)]
     );
     assert_eq!(e.instances[0].place.t, [5.0, 0.0, 50.0]);
-    assert_eq!(e.instances[0].values, [("height".to_string(), "12.0".to_string())]);
+    assert!(e.instances[0].values.contains(&("height".to_string(), "12.0".to_string())), "{:?}", e.instances[0].values);
 }
 
 #[test]

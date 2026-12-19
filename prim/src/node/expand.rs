@@ -211,6 +211,7 @@ fn shape(
     at: Path,
     out: &mut Out,
 ) {
+    let values = settled(node, values);
     for m in super::build::checks(node, &values).iter() {
         out.fail(format!("{}{m}", at.checks));
     }
@@ -227,6 +228,20 @@ fn shape(
         mirror,
         place,
     });
+}
+
+/// Every one of a shape's params at `values`, worked out, in its params'
+/// order: the same object has the same values however they were written (a
+/// default given or left out, `330` or `330.0`, a formula or its number), so
+/// it is checked and built once ([`super::build`] keeps both by values).
+/// Values that don't work out are kept as given, for the checks to say why.
+pub(crate) fn settled(node: &Node, values: Vec<(String, String)>) -> Vec<(String, String)> {
+    match node.names(&values) {
+        Ok(env) => {
+            node.head.params.iter().filter_map(|p| env.get(&p.name).map(|v| (p.name.clone(), value_text(v)))).collect()
+        }
+        Err(_) => values,
+    }
 }
 
 fn join(prefix: &str, name: &str) -> String {
