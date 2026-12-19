@@ -1,19 +1,22 @@
-//! primlib on the command line: the primitives, recipes and assemblies as
-//! `.prim` files, their checks, and their meshes for a slicer.
+//! primlib on the command line: the library's nodes as files, their checks,
+//! their meshes for a slicer, and older files upgraded to nodes (0.3).
 //!
 //!     primlib list
-//!     primlib export KEY [--set NAME=VALUE ...] [--title TITLE] [--embed | --recipe] [-o FILE.prim]
-//!     primlib check FILE.prim [--set NAME=VALUE ...]
-//!     primlib mesh KEY|FILE.prim [--set NAME=VALUE ...] [--print] -o FILE.stl|FILE.3mf
+//!     primlib export KEY [--set NAME=VALUE ...] [--title TITLE] [--embed] [-o FILE.prim]
+//!     primlib export KEY --legacy [--embed | --recipe] ...   (prim 0.1, 1 and 2, as the Python writes)
+//!     primlib check KEY|FILE [--set NAME=VALUE ...]
+//!     primlib mesh KEY|FILE [--set NAME=VALUE ...] [--print] -o FILE.stl|FILE.3mf
+//!     primlib upgrade PATH ... [--write]
 //!     primlib baseline [-o FILE.json] [--against FILE.json]
 //!     primlib docs [DIR]
 //!     primlib markdown [DIR] [--check]
-//!     primlib fcstd KEY|FILE.prim [--set NAME=VALUE ...] [--name NAME] -o FILE.FCStd
-//!     primlib print-check KEY|FILE.prim [--set NAME=VALUE ...]
+//!     primlib fcstd KEY|FILE [--set NAME=VALUE ...] [--name NAME] -o FILE.FCStd
+//!     primlib print-check KEY|FILE [--set NAME=VALUE ...]
 //!         [--max-overhang 45] [--rate 15] [--density 1.27]
 //!
-//! `list`, `export` and `check` are the Python's `python3 -m primlib`;
-//! `export` writes the same file, byte for byte.
+//! A FILE is any `.prim` or `.pcad`: a node, or an older form read as one.
+//! `export --legacy` writes what the Python's `python3 -m primlib export`
+//! writes, byte for byte.
 
 mod docs;
 mod draw;
@@ -26,28 +29,35 @@ mod spec;
 mod spec_topeak;
 mod zip;
 
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use std::sync::Arc;
 
 use primlib_prim::composite::{Document as Declared, document, record_composite};
 use primlib_prim::json::{self, Value as Json};
 use primlib_prim::mesh::{bounds, closed, steepest_overhang, stl, three_mf, volume};
+use primlib_prim::node::{self, Body, Node, library, upgrade};
 use primlib_prim::record::record;
 use primlib_prim::{Document, Error, assemblies, dumps, primitives, recipes};
 
 const USAGE: &str = "usage: primlib list
-       primlib export KEY [--set NAME=VALUE ...] [--title TITLE] [--embed | --recipe] [-o FILE.prim]
-       primlib check FILE.prim [--set NAME=VALUE ...]
-       primlib mesh KEY|FILE.prim [--set NAME=VALUE ...] [--print] -o FILE.stl|FILE.3mf
+       primlib export KEY [--set NAME=VALUE ...] [--title TITLE] [--embed] [-o FILE.prim]
+       primlib export KEY --legacy [--embed | --recipe] [--set NAME=VALUE ...] [--title TITLE] [-o FILE.prim]
+       primlib check KEY|FILE [--set NAME=VALUE ...]
+       primlib mesh KEY|FILE [--set NAME=VALUE ...] [--print] -o FILE.stl|FILE.3mf
+       primlib upgrade PATH ... [--write]
        primlib baseline [-o FILE.json] [--against FILE.json]
        primlib docs [DIR]
        primlib markdown [DIR] [--check]
-       primlib fcstd KEY|FILE.prim [--set NAME=VALUE ...] [--name NAME] -o FILE.FCStd
-       primlib print-check KEY|FILE.prim [--set NAME=VALUE ...] [--max-overhang 45] [--rate 15] [--density 1.27]";
+       primlib fcstd KEY|FILE [--set NAME=VALUE ...] [--name NAME] -o FILE.FCStd
+       primlib print-check KEY|FILE [--set NAME=VALUE ...] [--max-overhang 45] [--rate 15] [--density 1.27]";
 
 /// A command's arguments: the one positional, `--set`s, `-o`, `--print`.
 #[derive(Debug, Default)]
 struct Args {
     target: Option<String>,
+    /// `upgrade`'s paths after the first.
+    more: Vec<String>,
     values: Vec<(String, String)>,
     output: Option<String>,
     print: bool,
@@ -58,6 +68,10 @@ struct Args {
     recipe: bool,
     /// `markdown --check`: say which Markdown pages are out of date, write nothing.
     check: bool,
+    /// `export --legacy`: the Python's files (prim 0.1, 1 and 2).
+    legacy: bool,
+    /// `upgrade --write`: write each file upgraded (keeping the old as NAME.old).
+    write: bool,
     /// `--against`, `--max-overhang`, `--rate`, `--density`, `--name`, `--title`.
     options: Vec<(String, String)>,
 }
@@ -90,36 +104,62 @@ fn parse(args: &[String]) -> Result<Args, Error> {
             "--embed" => out.embed = true,
             "--recipe" => out.recipe = true,
             "--check" => out.check = true,
+            "--legacy" => out.legacy = true,
+            "--write" => out.write = true,
             "--against" | "--max-overhang" | "--rate" | "--density" | "--name" | "--title" => {
                 let v = next(a)?;
                 out.options.push((a[2..].to_string(), v));
             }
             flag if flag.starts_with('-') && flag.len() > 1 => return Err(Error(format!("no option {flag}"))),
             _ if out.target.is_none() => out.target = Some(a.clone()),
-            _ => return Err(Error(format!("one {} only, not {a:?} too", "target"))),
+            _ => out.more.push(a.clone()),
         }
     }
     Ok(out)
 }
 
 fn list() -> Result<(), Error> {
-    for p in primitives::available() {
-        println!("{:22} {}", p.key(), p.title());
-    }
-    for (kind, all) in [("recipe", recipes::available()), ("assembly", assemblies::available())] {
-        for c in all {
-            println!("{:22} {}  ({kind})", c.key(), c.title());
-        }
+    for e in library::entries() {
+        println!("{:22} {}{}", e.key, e.title, if e.composite { "  (composite)" } else { "" });
     }
     Ok(())
 }
 
-/// `key` recorded, checked at `values`, the values kept in it.
+/// `key` at `values` as a node file: a `use` of the library's node (its
+/// key, title and values), or with `embed` the node itself, its values in it.
+fn export_node(key: &str, values: &[(String, String)], title: Option<&str>, embed: bool) -> Result<String, Error> {
+    let node = library::get(key)?;
+    let mut given: Vec<(String, String)> = vec![];
+    for (k, v) in values {
+        given.retain(|(n, _)| n != k);
+        given.push((k.clone(), v.clone()));
+    }
+    let failed = node.expand(&given)?.failed;
+    if !failed.is_empty() {
+        return Err(Error(format!("{key}: {}", failed.join("; "))));
+    }
+    if embed {
+        let mut n = (*node).clone();
+        n.head.values = given;
+        if let Some(t) = title {
+            n.head.title = t.to_string();
+        }
+        return Ok(n.to_text());
+    }
+    let s = |t: &str| Json::String(t.to_string());
+    let mut doc = vec![("format".to_string(), s(node::FORMAT)), ("version".into(), s(node::VERSION)), ("use".into(), s(key))];
+    doc.push(("title".into(), s(title.unwrap_or(&node.head.title))));
+    if !given.is_empty() {
+        doc.push(("values".into(), Json::Object(given.into_iter().map(|(k, v)| (k, Json::String(v))).collect())));
+    }
+    Ok(node::dumps(&Json::Object(doc)))
+}
+
 /// `key` at `values` as a `.prim` file: a part (version 0.1: its key,
 /// `title` or the definition's, and every parameter's value, `compact`),
 /// or with `embed` the library's definition itself (versions 1 and 2, for a
 /// reader without the library).
-fn export(
+fn legacy_export(
     key: &str,
     values: &[(String, String)],
     title: Option<&str>,
@@ -185,8 +225,7 @@ fn baseline() -> Result<Vec<(String, Json)>, Error> {
     let round = |v: f64| Json::Number((v * 1e6).round() / 1e6 + 0.0);
     let mut out = vec![];
     for p in primitives::available() {
-        let doc = Document::parse(&dumps(&record(p)?)?)?;
-        let measured = doc.names(&[]).and_then(|env| doc.meshes(&env, false));
+        let measured = library::get(p.key()).and_then(|n| n.meshes(&[], false));
         let fields = match measured {
             Ok(meshes) => {
                 let (mut lo, mut hi) = ([f64::INFINITY; 3], [f64::NEG_INFINITY; 3]);
@@ -236,15 +275,10 @@ fn baseline_diff(before: &Json, now: &[(String, Json)]) -> Vec<String> {
 
 /// Each printed part on the bed as modelled: the steepest overhang, size,
 /// volume, mass and a rough time (volume / rate). False if one fails.
-fn print_check(doc: &Document, a: &Args) -> Result<bool, Error> {
+fn print_check(doc: &Node, a: &Args) -> Result<bool, Error> {
     let (limit, rate, density) = (a.number("max-overhang", 45.0)?, a.number("rate", 15.0)?, a.number("density", 1.27)?);
-    let env = doc.names(&a.values)?;
-    let failed_checks = doc.failed_checks(&env)?;
-    if !failed_checks.is_empty() {
-        return Err(Error(format!("{}: {}", doc.key(), failed_checks.join("; "))));
-    }
     let (mut failed, mut total) = (vec![], 0.0);
-    for (m, count) in doc.printed(&env)? {
+    for (m, count) in doc.printed(&a.values)? {
         let name = if m.name.is_empty() { doc.key().to_string() } else { m.name.clone() };
         let Some((lo, hi)) = bounds(&m) else {
             println!("{name}: no solid");
@@ -279,33 +313,100 @@ fn print_check(doc: &Document, a: &Args) -> Result<bool, Error> {
     Ok(failed.is_empty())
 }
 
-/// A key, or a `.prim` file.
-fn load(target: &str) -> Result<Document, Error> {
-    if document(target).is_some() && !std::path::Path::new(target).exists() {
-        return Document::parse(&export(target, &[], None, true, false)?);
+/// A library key, or a file (any form, read as a node).
+fn load(target: &str) -> Result<Arc<Node>, Error> {
+    if library::has(target) && !Path::new(target).exists() {
+        return library::get(target);
     }
-    let text = std::fs::read_to_string(target).map_err(|e| Error(format!("{target}: {e}")))?;
-    Document::parse(&text).map_err(|e| Error(format!("{target}: {e}")))
+    library::read(Path::new(target))
+}
+
+/// The `.prim` and `.pcad` files at `path`: itself, or those under it.
+fn files_under(path: &Path, out: &mut Vec<PathBuf>) -> Result<(), Error> {
+    if path.is_dir() {
+        let mut entries: Vec<PathBuf> = std::fs::read_dir(path)
+            .map_err(|e| Error(format!("{}: {e}", path.display())))?
+            .filter_map(|e| e.ok().map(|e| e.path()))
+            .collect();
+        entries.sort();
+        for p in entries {
+            let hidden = p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with('.') || n == "target");
+            if !hidden {
+                files_under(&p, out)?;
+            }
+        }
+    } else if path.extension().is_some_and(|e| e == "prim" || e == "pcad") {
+        out.push(path.to_path_buf());
+    }
+    Ok(())
+}
+
+/// Each file at `paths` upgraded to a node: said, and with `write`
+/// written in place, the old file kept as NAME.old. False if one won't.
+fn upgrade_files(paths: &[String], write: bool) -> Result<bool, Error> {
+    let mut files = vec![];
+    for p in paths {
+        files_under(Path::new(p), &mut files)?;
+    }
+    let (mut done, mut failed) = (0, 0);
+    for path in &files {
+        let outcome = std::fs::read_to_string(path)
+            .map_err(|e| Error(e.to_string()))
+            .and_then(|t| json::parse(&t))
+            .and_then(|doc| upgrade::upgrade(&doc))
+            .and_then(|(doc, form)| {
+                // Read back as a node: it must stand on its own before it is written.
+                let dir = path.parent().unwrap_or(Path::new("."));
+                Node::from_json(&doc, &library::Files { dir: dir.to_path_buf() })?;
+                Ok((doc, form))
+            });
+        match outcome {
+            Ok((_, upgrade::Form::Node)) => println!("{}: node 0.3 already", path.display()),
+            Ok((doc, form)) => {
+                if write {
+                    let old = PathBuf::from(format!("{}.old", path.display()));
+                    if !old.exists() {
+                        std::fs::copy(path, &old).map_err(|e| Error(format!("{}: {e}", old.display())))?;
+                    }
+                    std::fs::write(path, node::dumps(&doc)).map_err(|e| Error(format!("{}: {e}", path.display())))?;
+                }
+                println!("{}: {} -> node 0.3{}", path.display(), form.describe(), if write { ", written" } else { "" });
+                done += 1;
+            }
+            Err(e) => {
+                println!("{}: won't upgrade: {e}", path.display());
+                failed += 1;
+            }
+        }
+    }
+    let verb = if write { "upgraded" } else { "to upgrade (--write to write them)" };
+    println!("{} files: {done} {verb}, {failed} won't", files.len());
+    Ok(failed == 0)
 }
 
 fn run(args: &[String]) -> Result<ExitCode, Error> {
     let (cmd, rest) = args.split_first().ok_or_else(|| Error(USAGE.into()))?;
     let a = parse(rest)?;
+    if !a.more.is_empty() && cmd != "upgrade" {
+        return Err(Error(format!("one target only, not {:?} too", a.more[0])));
+    }
     let target = || a.target.clone().ok_or_else(|| Error(format!("{cmd} needs a target\n{USAGE}")));
     match cmd.as_str() {
         "list" => list()?,
         "export" => {
-            let text = export(&target()?, &a.values, a.option("title"), a.embed, a.recipe)?;
+            let text = if a.legacy || a.recipe {
+                legacy_export(&target()?, &a.values, a.option("title"), a.embed, a.recipe)?
+            } else {
+                export_node(&target()?, &a.values, a.option("title"), a.embed)?
+            };
             match &a.output {
                 Some(path) => std::fs::write(path, text).map_err(|e| Error(format!("{path}: {e}")))?,
                 None => print!("{text}"),
             }
         }
         "check" => {
-            let file = target()?;
-            let text = std::fs::read_to_string(&file).map_err(|e| Error(format!("{file}: {e}")))?;
-            let doc = Document::parse(&text)?;
-            let failed = doc.failed_checks(&doc.names(&a.values)?)?;
+            let doc = load(&target()?)?;
+            let failed = doc.expand(&a.values)?.failed;
             for message in &failed {
                 println!("{}: {message}", doc.key());
             }
@@ -316,12 +417,7 @@ fn run(args: &[String]) -> Result<ExitCode, Error> {
         "mesh" => {
             let doc = load(&target()?)?;
             let path = a.output.clone().ok_or_else(|| Error("mesh needs -o FILE.stl or FILE.3mf".into()))?;
-            let env = doc.names(&a.values)?;
-            let failed = doc.failed_checks(&env)?;
-            if !failed.is_empty() {
-                return Err(Error(format!("{}: {}", doc.key(), failed.join("; "))));
-            }
-            let meshes = doc.meshes(&env, a.print)?;
+            let meshes = doc.meshes(&a.values, a.print)?;
             let bytes = match path.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase()) {
                 Some(e) if e == "stl" => stl(&meshes),
                 Some(e) if e == "3mf" => three_mf(&meshes),
@@ -378,17 +474,26 @@ fn run(args: &[String]) -> Result<ExitCode, Error> {
                 }
             }
         }
+        "upgrade" => {
+            let mut paths = vec![target()?];
+            paths.extend(a.more.iter().cloned());
+            if !upgrade_files(&paths, a.write)? {
+                return Ok(ExitCode::FAILURE);
+            }
+        }
         "fcstd" => {
-            let Document::Primitive(prim) = load(&target()?)? else {
-                return Err(Error("fcstd: a primitive (recipes come later, R9d)".into()));
+            let doc = load(&target()?)?;
+            let Body::Shape = doc.body else {
+                return Err(Error("fcstd: a shape (composites come later, R9d)".into()));
             };
+            let prim = &doc.head;
             let path = a.output.clone().ok_or_else(|| Error("fcstd needs -o FILE.FCStd".into()))?;
             let name = a.option("name").map_or_else(|| fcstd::default_name(&prim.primitive), String::from);
-            let bytes = fcstd::write(&prim, &a.values, &name)?;
+            let bytes = fcstd::write(prim, &a.values, &name)?;
             std::fs::write(&path, bytes).map_err(|e| Error(format!("{path}: {e}")))?;
         }
         "print-check" => {
-            if !print_check(&load(&target()?)?, &a)? {
+            if !print_check(&*load(&target()?)?, &a)? {
                 return Ok(ExitCode::FAILURE);
             }
         }
