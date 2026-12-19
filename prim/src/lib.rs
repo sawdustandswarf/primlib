@@ -18,6 +18,7 @@ pub mod flat;
 pub mod hash;
 pub mod json;
 pub mod mesh;
+pub mod node;
 pub mod par;
 pub mod paths;
 pub mod primitive;
