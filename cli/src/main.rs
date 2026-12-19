@@ -70,7 +70,7 @@ struct Args {
     check: bool,
     /// `export --legacy`: the Python's files (prim 0.1, 1 and 2).
     legacy: bool,
-    /// `upgrade --write`: write each file upgraded (keeping the old as NAME.old).
+    /// `upgrade --write`: write each file upgraded (keeping the old as NAME.vVERSION).
     write: bool,
     /// `--against`, `--max-overhang`, `--rate`, `--density`, `--name`, `--title`.
     options: Vec<(String, String)>,
@@ -342,8 +342,20 @@ fn files_under(path: &Path, out: &mut Vec<PathBuf>) -> Result<(), Error> {
     Ok(())
 }
 
+/// Where an older file is kept when it is upgraded: beside it, named by the
+/// version it was (`lid.prim.v2`, `bikebox_1.prim.v0.1`, `kit.pcad.v1`).
+fn kept_as(path: &Path, old: &Json) -> PathBuf {
+    let version = match old.get("version") {
+        Some(Json::String(v)) => v.clone(),
+        Some(Json::Int(n)) => format!("{n}"),
+        Some(Json::Number(n)) => format!("{n}"),
+        _ => "0".into(),
+    };
+    PathBuf::from(format!("{}.v{version}", path.display()))
+}
+
 /// Each file at `paths` upgraded to a node: said, and with `write`
-/// written in place, the old file kept as NAME.old. False if one won't.
+/// written in place, the old file kept beside it (`kept_as`). False if one won't.
 fn upgrade_files(paths: &[String], write: bool) -> Result<bool, Error> {
     let mut files = vec![];
     for p in paths {
@@ -354,24 +366,25 @@ fn upgrade_files(paths: &[String], write: bool) -> Result<bool, Error> {
         let outcome = std::fs::read_to_string(path)
             .map_err(|e| Error(e.to_string()))
             .and_then(|t| json::parse(&t))
-            .and_then(|doc| upgrade::upgrade(&doc))
-            .and_then(|(doc, form)| {
+            .and_then(|old| {
+                let (doc, form) = upgrade::upgrade(&old)?;
                 // Read back as a node: it must stand on its own before it is written.
                 let dir = path.parent().unwrap_or(Path::new("."));
                 Node::from_json(&doc, &library::Files { dir: dir.to_path_buf() })?;
-                Ok((doc, form))
+                Ok((doc, form, kept_as(path, &old)))
             });
         match outcome {
-            Ok((_, upgrade::Form::Node)) => println!("{}: node 0.3 already", path.display()),
-            Ok((doc, form)) => {
+            Ok((_, upgrade::Form::Node, _)) => println!("{}: node 0.3 already", path.display()),
+            Ok((doc, form, kept)) => {
                 if write {
-                    let old = PathBuf::from(format!("{}.old", path.display()));
-                    if !old.exists() {
-                        std::fs::copy(path, &old).map_err(|e| Error(format!("{}: {e}", old.display())))?;
+                    // An earlier copy of the same version is the same file: keep the first.
+                    if !kept.exists() {
+                        std::fs::copy(path, &kept).map_err(|e| Error(format!("{}: {e}", kept.display())))?;
                     }
                     std::fs::write(path, node::dumps(&doc)).map_err(|e| Error(format!("{}: {e}", path.display())))?;
                 }
-                println!("{}: {} -> node 0.3{}", path.display(), form.describe(), if write { ", written" } else { "" });
+                let note = if write { format!(", written; the old kept as {}", kept.display()) } else { String::new() };
+                println!("{}: {} -> node 0.3{note}", path.display(), form.describe());
                 done += 1;
             }
             Err(e) => {

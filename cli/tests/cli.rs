@@ -97,7 +97,7 @@ fn upgrade_reports_then_writes() {
     assert!(out.ends_with("2 files: 2 to upgrade (--write to write them), 0 won't\n"), "{out}");
     let o = run(&["upgrade", dir.to_str().unwrap(), "--write"]);
     assert!(o.status.success(), "{}", stdout(&o));
-    assert!(dir.join("lid.prim.old").exists() && dir.join("kit.pcad.old").exists());
+    assert!(dir.join("lid.prim.v1").exists() && dir.join("kit.pcad.v1").exists());
     assert!(std::fs::read_to_string(dir.join("kit.pcad")).unwrap().contains("\"format\": \"primlib.node\""));
     let o = run(&["upgrade", dir.to_str().unwrap()]);
     assert!(stdout(&o).contains("kit.pcad: node 0.3 already"), "{}", stdout(&o));

@@ -141,7 +141,7 @@ turned about a `pivot`; `group` its contents (a named group stays one).
 
 ```sh
 primlib upgrade ~/Projects                 # what each file is and what it becomes; writes nothing
-primlib upgrade ~/Projects --write         # writes them, each old file kept as NAME.old
+primlib upgrade ~/Projects --write         # writes them, each old file kept as NAME.vVERSION (lid.prim.v2)
 ```
 
 Each file is read back as a node before anything is written. A file that won't is named and left.
