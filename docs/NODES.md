@@ -148,6 +148,37 @@ Each file is read back as a node before anything is written. A file that won't i
 Older files open as they are, so upgrading is a choice, not a need. Don't upgrade a file a script
 still writes: the script would write it again.
 
+## Versions
+
+The reader identifies a file by `format` first, then `version`. `"primlib.node"` is a different
+format from the older `"primlib.prim"` and `"primcad"`, so node version 1 or 2 can never be taken
+for `.prim` version 1 or 2. Node versions are text (`"0.3"`); the older formats wrote numbers.
+
+**A reader reads exactly one node version** (`node::VERSION`). It refuses a node of any other
+version, naming it, rather than reading part of a format it doesn't know. A file from a newer
+primlib therefore won't open in an older primcad until primcad is rebuilt.
+
+**A key the reader doesn't know is ignored.** This rule decides when the version must change:
+
+| Change | Version |
+|---|---|
+| A new optional key that an older reader can safely ignore: what is built and where it is placed stay the same (a note, a hint for an editor) | stays |
+| A new key that changes what is built or placed, which an older reader would quietly get wrong | raised |
+| An existing key changing meaning, a key renamed or removed, a change of structure | raised |
+| A library node's own definition changing | stays: that is the library, not the format |
+
+**Raising the version:**
+1. Set `VERSION` in `prim/src/node/mod.rs`.
+2. In `node/upgrade.rs`, add a step that converts a node of the previous version into the new
+   form. Older files then pass through every step in order (for example `.prim` version 1, then
+   0.3, then the new version), so every file ever written still opens, and `primlib upgrade`
+   rewrites them.
+3. Add tests that upgrade a file of the previous version and read it back.
+4. Describe the change here, and add a row to [Older files](#older-files).
+
+An inline node (a part's `"node": {…}`) belongs to the file that holds it: it is read at that
+file's version and isn't checked on its own.
+
 ## The command line
 
 ```sh
