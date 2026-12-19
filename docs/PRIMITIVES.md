@@ -77,11 +77,11 @@ operation and it is another.
 A primitive is built by running its operations ([OPERATIONS.md](OPERATIONS.md)), in order, each made from
 those before it. The last gives the primitive's pieces.
 
-**In one go.** Everything in a primitive is one build. Its solids can be fused, cut and intersected
+**In one go.** Everything in a primitive is one build. Its solids can be joined by union, difference and intersection
 with each other freely, whatever they came from. This is what a composite can't do.
 
 **Other primitives inside it.** A primitive may be built from others: `plate` cuts a grid of
-`hole`s out of a box, `rail_end` fuses a `box_edge` to a `topeak_rail`, `latch` uses the `hinge`.
+`hole`s out of a box, `rail_end` joins a `box_edge` and a `topeak_rail` by union, `latch` uses the `hinge`.
 The inner primitive's operations become part of the outer one's, its parameters bound to the outer
 one's expressions, and its checks become the outer one's ([Use](OPERATIONS.md#use)). Once built there is no
 seam: the result is one primitive, merged.

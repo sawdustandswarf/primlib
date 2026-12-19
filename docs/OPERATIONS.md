@@ -7,8 +7,8 @@ The operations that make a primitive. What a primitive is, and what it costs to 
 Operations make a primitive from other primitives. **Every operation takes primitives and gives a
 primitive**, so a primitive is a tree of operations whose leaves are
 [base primitives](#base-primitives), and whatever an operation gives can be the input of another.
-A `plate` is a [cut](#combining) of a box by an [array](#repeating) of holes; a `hinge` is a
-[compound](#pieces) of [fused](#combining) rings, leaves and a pin. Each of those is itself a
+A `plate` is the [difference](#combining) of a box and an [array](#repeating) of holes; a `hinge`
+is a [compound](#pieces) of the [union](#combining) of rings, leaves and a pin. Each of those is itself a
 primitive, and could be filed, named and reused as one.
 
 Every operation's numbers are expressions over the primitive's names
@@ -35,7 +35,7 @@ local coordinate system, at the place its parameters put it.
 | **Sphere** | centre; radius | A ball | `sphere` | file |
 | **Slot** | as cylinder, plus a direction and a travel | A cylinder stretched along a direction (an obround) | `slot` | file |
 | **Polygon prism** | number of sides; radius to the corners; span along z | A regular prism, a corner on +x | `polygon` | file |
-| **Half-space** | a plane (normal and distance) | Everything beyond the plane: only to cut with | `beyond` | file |
+| **Half-space** | a plane (normal and distance) | Everything beyond the plane: only as a difference's tool | `beyond` | file |
 | **Profile prism** | a polygon (corners, each optionally rounded); a plane; a span along its normal | The polygon extruded straight | `prism` | file |
 | **Revolve** | an (r, z) polygon; an angle span | The polygon turned about z | `revolve` | file |
 | **Loft** | polygons, each at a distance along a plane's normal, corner for corner | A ruled solid through them | `loft` | file |
@@ -66,17 +66,18 @@ place.
 
 ## Combining
 
-Several primitives in, one out, merged into one solid.
+Several primitives in, one out, merged into one solid. Each `op` is the name in today's files:
+they are to be renamed `union`, `difference` and `intersection` ([TODO.md](../TODO.md)).
 
 | Operation | Parameters | Gives | `op` | Status |
 |---|---|---|---|---|
-| **Fuse** | the primitives | Their union: everything in any of them | `fuse` | file |
-| **Cut** | a base; the tools | The base less everything in any tool | `cut` | file |
+| **Union** | the primitives | Everything inside any of them | `fuse` | file |
+| **Difference** | a base; the tools | The base less everything inside any tool | `cut` | file |
 | **Intersection** | the primitives | Only what is inside all of them | `common` | file |
 
 ## Repeating
 
-One primitive in, many copies of it out, fused into one.
+One primitive in, many copies of it out, joined into one by a union.
 
 | Operation | Parameters | Gives | `op` | Status |
 |---|---|---|---|---|
@@ -93,8 +94,8 @@ built.
 |---|---|---|---|---|
 | **Choose** | a guard; a primitive for over 0; one otherwise | The first if the guard is over 0, else the second | `choose` | file (both needed); placing (a child's `when`: it, or nothing) |
 
-**On / off** inside a primitive is a choose between it with the feature and it without (a rail cut
-by its screw holes, or not cut). Where a primitive is placed, `when` places it or nothing.
+**On / off** inside a primitive is a choose between it with the feature and it without (a rail less
+its screw holes, or the rail whole). Where a primitive is placed, `when` places it or nothing.
 
 ## Pieces
 
@@ -103,7 +104,7 @@ these change any solid.
 
 | Operation | Parameters | Gives | `op` | Status |
 |---|---|---|---|---|
-| **Compound** | the primitives | One primitive whose pieces are kept apart, not fused: they mesh, colour and print separately | `compound` | file |
+| **Compound** | the primitives | One primitive whose pieces are kept apart, not joined: they mesh, colour and print separately | `compound` | file |
 | **Name** | a name | It, with its piece named (`side_a`): how a piece is taken, coloured and listed | every op's `name` | file |
 | **Colour** | a piece's name; r, g, b | The piece drawn in that colour | `colours` | file; placing (a part's `colour`, over every piece) |
 | **Take** | the names of some of its pieces | Only those pieces: a hinge's `side_a` | none | placing (a part's `pieces`); missing in a file |

@@ -2,6 +2,10 @@
 
 Smaller open work. Milestones are in [docs/PLAN.md](docs/PLAN.md).
 
+## 0.4: to do once the definitions are agreed (docs/PRIMITIVES.md, docs/OPERATIONS.md)
+
+- [ ] Rename the combining operations in the node format: `fuse` → `union`, `cut` → `difference`, `common` → `intersection`. Node version 0.4 (docs/NODES.md, Versions): the reader reads 0.4, `node::upgrade` turns 0.3 files' ops into the new names, `primlib upgrade --write` rewrites every file in `~/Projects` (the old kept as `NAME.v0.3`), and `primlib.csg` writes the new names. `--legacy` keeps the old names for the Python and FreeCAD.
+
 ## Rust: next session (plan R in docs/PLAN.md)
 
 primlib is to be **Rust only**. The Python is a mistake of the copy from fc_lib and stays only as the reference until Rust replaces it. The one exception is the FreeCAD wrapper (R10). R1 is done (2026-11-18): `prim/` is the crate `primlib-prim`, copied from view4d's `view4d-prim`; 49 tests pass, clippy and fmt clean.
