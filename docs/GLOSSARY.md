@@ -96,6 +96,10 @@ the z axis for a revolved part.
   merged, defined by its parameters: the hinged lid, the hybrid case, an edge run
   ([ASSEMBLIES.md](ASSEMBLIES.md)). Its parts may vary with its values (a row by a
   key, a repeat, on / off).
+- **filed assembly:** an assembly written in its own file or in the library, used by path or
+  key from any file.
+- **inline assembly:** an assembly written inside the file that uses it, as a part's node, with
+  parameters and checks of its own; used only in that file.
 - **group:** an arrangement of parts inside an assembly, placed together, with no
   parameters of its own.
 - **document:** an assembly opened and edited in primcad (`.pcad`).

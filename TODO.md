@@ -7,6 +7,7 @@ Smaller open work. Milestones are in [docs/PLAN.md](docs/PLAN.md).
 - [ ] Rename the combining operations in the node format: `fuse` → `union`, `cut` → `difference`, `common` → `intersection`. Node version 0.4 (docs/NODES.md, Versions): the reader reads 0.4, `node::upgrade` turns 0.3 files' ops into the new names, `primlib upgrade --write` rewrites every file in `~/Projects` (the old kept as `NAME.v0.3`), and `primlib.csg` writes the new names. `--legacy` keeps the old names for the Python and FreeCAD.
 - [ ] Named points (docs/ASSEMBLIES.md, Named points): defined on an assembly or a primitive, read in expressions as `part.point.x`, and a placement that puts a point of its own on a part's point.
 - [ ] Opacity (docs/ASSEMBLIES.md, Placing an assembly): per placement, 0 to 1, multiplied down, drawn by view4d and primcad, not exported.
+- [ ] Inline assemblies used more than once (docs/ASSEMBLIES.md, Filed and inline assemblies): an inline assembly written once in a file and used by several of its parts at different values, without copying it. primcad to make and edit them.
 - [ ] Words: "composite" becomes "assembly" in the code, CLI (`primlib list`) and primcad; "recipe" goes.
 
 ## Rust: next session (plan R in docs/PLAN.md)

@@ -38,7 +38,7 @@ What an assembly is wherever it is used: its definition.
 
 | Property | What it holds |
 |---|---|
-| **Name** (key) | Its name in the library (`hybrid_case`), or its file. |
+| **Name** (key) | Its name in the library (`hybrid_case`), its file, or, inline, its `key`. |
 | **Title** | What it's called on screen. |
 | **Description** | What it is and how to use it. |
 | **Parameters** | As a primitive's ([PRIMITIVES.md](PRIMITIVES.md#parameters)): each a name, a default, a note, a group and whether it is first order. |
@@ -101,6 +101,41 @@ part to be made, change its parameters.
 
 A scaled copy still shares its build with unscaled copies at the same values: scale is placement,
 worked out per copy.
+
+## Filed and inline assemblies
+
+An assembly is written down one of two ways. Both are the same thing once read: the same
+parameters, checks, parts and placements, laid out and built the same way.
+
+| | Filed | Inline |
+|---|---|---|
+| Where it is written | Its own file (`ice_cream.pcad`), or the library by key | Inside the assembly or document that uses it, as the part's `"node"` |
+| Used by | Any assembly or document, by path or key | Only the file it is written in |
+| A change to it | Reaches every file that uses it | Reaches only that file |
+| Parameters, checks | Yes | Yes |
+| Values for this use | The part's `values` | The part's `values` |
+
+A part that uses a filed assembly holds a reference; one that uses an inline assembly holds the
+assembly itself:
+
+```json
+{"name": "plain", "node": "ice_cream.pcad", "values": {"scoops": "1"}}
+
+{"name": "plain", "values": {"scoops": "1"}, "node": {
+  "key": "ice_cream",
+  "params": [{"name": "cone_h", "default": "110"}, {"name": "scoop_d", "default": "55"},
+             {"name": "scoops", "default": "2"}],
+  "parts": [ ... ], "children": [ ... ]
+}}
+```
+
+Use an inline assembly for an arrangement that belongs to one document and is still worth giving
+parameters; file it when a second document wants it. An inline assembly is read at the version of
+the file that holds it ([NODES.md](NODES.md#versions)).
+
+**Not yet:** a part's values belong to the part, so a second copy at other values is a second part,
+and today that part must hold its own copy of the inline assembly. An inline assembly is to be
+written once in a file and used by any number of its parts.
 
 ## Groups
 
