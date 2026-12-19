@@ -85,7 +85,8 @@ impl Track {
         Ok(Value::Number(a + (b - a) * u))
     }
 
-    pub(crate) fn from_json(v: &Json) -> Result<Track, Error> {
+    /// A track as a node document writes it: `{param, keys: [[seconds, value]], ease, repeat}`.
+    pub fn from_json(v: &Json) -> Result<Track, Error> {
         let param = v.get("param").and_then(Json::as_str).ok_or_else(|| Error("a track: no \"param\"".into()))?;
         let what = format!("track {param}");
         let keys = v
@@ -122,7 +123,7 @@ impl Track {
         Ok(Track { param: param.to_string(), keys, ease, repeat })
     }
 
-    pub(crate) fn to_json(&self) -> Json {
+    pub fn to_json(&self) -> Json {
         let keys = self.keys.iter().map(|(t, f)| {
             let v = f.constant().map_or_else(|| Json::String(f.text().to_string()), Json::Number);
             Json::Array(vec![Json::Number(*t), v])
