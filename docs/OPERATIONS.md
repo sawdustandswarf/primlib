@@ -72,7 +72,7 @@ Several primitives in, one out, merged into one solid.
 |---|---|---|---|---|
 | **Fuse** | the primitives | Their union: everything in any of them | `fuse` | file |
 | **Cut** | a base; the tools | The base less everything in any tool | `cut` | file |
-| **Common** | the primitives | Their intersection: only what is in all of them | `common` | file |
+| **Intersection** | the primitives | Only what is inside all of them | `common` | file |
 
 ## Repeating
 
