@@ -18,16 +18,16 @@ The library's index ([index.md](../index.md)) lists them: `box`, `cylinder`, `co
 
 ### What a primitive is not
 
-| | Primitive | Composite (recipe, assembly) | Document (`.pcad`) |
+| | Primitive | Assembly | Document (`.pcad`) |
 |---|---|---|---|
-| Built | **In one go**, from operations | Each part built on its own, then **placed** | As a composite |
+| Built | **In one go**, from operations | Each part built on its own, then **placed** | As an assembly |
 | Its contents merged | Yes: one build, booleans between anything in it | Never: parts sit side by side | Never |
 | Has a position | No: its local coordinate system | No: its local coordinate system | It is the scene |
 | Example | `pin`, `plate`, `mug_1.prim` | `edge_run`, `hybrid_case` | `popsbikebox_1.pcad` |
 
-A composite also has parameters, checks and a local coordinate system, and is placed the same
-way, but it holds no geometry of its own: follow any composite down and every branch ends in
-primitives. A primitive is where geometry is made.
+An assembly also has parameters, checks and a local coordinate system, and is placed the same
+way, but it holds no geometry of its own: follow any assembly down and every branch ends in
+primitives. A primitive is where geometry is made. Assemblies are in [ASSEMBLIES.md](ASSEMBLIES.md).
 
 ## Parameters
 
@@ -48,7 +48,7 @@ an expression over them ([EXPRESSIONS.md](EXPRESSIONS.md)).
 replaces the default; anything not given keeps it.
 
 **Checks.** A primitive whose checks fail at the values given is not built. The reader says which
-checks failed, by their messages. In a composite or document, the parts placed beside it still
+checks failed, by their messages. In an assembly or document, the parts placed beside it still
 build: only it is refused.
 
 ## Where it is defined
@@ -78,7 +78,7 @@ A primitive is built by running its operations ([OPERATIONS.md](OPERATIONS.md)),
 those before it. The last gives the primitive's pieces.
 
 **In one go.** Everything in a primitive is one build. Its solids can be joined by union, difference and intersection
-with each other freely, whatever they came from. This is what a composite can't do.
+with each other freely, whatever they came from. This is what an assembly can't do.
 
 **Other primitives inside it.** A primitive may be built from others: `plate` cuts a grid of
 `hole`s out of a box, `rail_end` joins a `box_edge` and a `topeak_rail` by union, `latch` uses the `hinge`.
@@ -101,7 +101,7 @@ and z directions. Everything in it is measured from these. It has no position of
   modelling guide's convention.
 
 **Placing** a primitive means putting its local coordinate system somewhere in another's: by
-whatever holds it, a composite or a document. A placement is a move (`at`), turns (`turn`, about a
+whatever holds it, an assembly or a document. A placement is a move (`at`), turns (`turn`, about a
 `pivot`), a `scale` along its own axes and a `mirror`, each of which may be an expression. The
 primitive itself never changes for being placed.
 
@@ -122,7 +122,7 @@ uses that to build as little as possible.
 **A build is kept by (primitive, values).** The first time a primitive is needed at some values it
 is built, and the build is kept. Every later use at the same values, anywhere, takes the kept one.
 The cache is shared by everything in one program: every object in a document, every part of every
-composite, and every frame of an animation.
+assembly, and every frame of an animation.
 
 | What changes | What is built |
 |---|---|
@@ -160,22 +160,22 @@ built once and placed many times. Opening its lid builds nothing.
 ## One primitive per `.prim` file
 
 **Proposed rule:** a `.prim` file holds exactly one primitive: a definition (parameters and
-operations), or a library primitive at values. A composite (parts placed) goes in a `.pcad` file.
+operations), or a library primitive at values. An assembly (parts placed) goes in a `.pcad` file.
 The extension then says what a file is: a `.prim` is built in one go; a `.pcad` is laid out.
 
 **Where things stand (2026-12-19):**
 
 | | Follows the rule |
 |---|---|
-| The `.prim` files in `~/Projects` | 57 of 58. The exception is `PopsBikeBox/primcad/parts/bikebox_1.prim`, which uses `hybrid_case`, a composite |
-| `primlib export KEY` | For a primitive, yes. For a composite (`hybrid_case`), it writes a `.prim` too |
-| primcad's make part (`M`) | No: it writes the group, a composite, as a `.prim` |
+| The `.prim` files in `~/Projects` | 57 of 58. The exception is `PopsBikeBox/primcad/parts/bikebox_1.prim`, which uses `hybrid_case`, an assembly |
+| `primlib export KEY` | For a primitive, yes. For an assembly (`hybrid_case`), it writes a `.prim` too |
+| primcad's make part (`M`) | No: it writes the group, an assembly, as a `.prim` |
 | primlib and primcad reading | Either extension holds either kind today; the contents decide |
 
 **To make the rule hold:**
 
-1. `primlib export` writes a composite as `.pcad`, and refuses `-o x.prim` for one, naming the rule.
+1. `primlib export` writes an assembly as `.pcad`, and refuses `-o x.prim` for one, naming the rule.
 2. primcad's make part writes `.pcad`.
-3. Readers refuse a composite in a `.prim`, saying to rename it `.pcad`; `primlib upgrade` renames
+3. Readers refuse an assembly in a `.prim`, saying to rename it `.pcad`; `primlib upgrade` renames
    such files (keeping the old as `NAME.vVERSION`) and the documents that name them.
 4. `bikebox.py` writes `bikebox_N.pcad`.

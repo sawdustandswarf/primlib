@@ -17,7 +17,7 @@ end of the axis. Each operation's `op`, its name in a `.prim` file, is given whe
 
 **Status** says where each can be used today:
 - **file**: written in a `.prim` file's operations (and so in Python, `primlib.csg`, which writes them);
-- **placing**: only where a composite or document places a primitive, not inside one;
+- **placing**: only where an assembly or document places a primitive, not inside one;
 - **Python**: only in the library's Python, for library primitives;
 - **not in a file**: not available inside a `.prim` file. Whether it should be is not decided.
 
@@ -61,7 +61,7 @@ place.
 **Inside a primitive or outside it.** The same placing changes different things:
 - **Inside** a primitive (a file's `move` and `turn`), it moves a solid relative to the rest. The
   primitive's shape changes, so changing its value means a rebuild.
-- **Outside** (a composite or document placing the primitive), it moves the whole primitive. Its
+- **Outside** (an assembly or document placing the primitive), it moves the whole primitive. Its
   shape doesn't change, so changing its value builds nothing ([cost](PRIMITIVES.md#same-values-same-object-what-it-costs)).
 
 ## Combining
@@ -128,13 +128,13 @@ built from the library's `hole` at those values, and rebuilt when it changes.
 |---|---|---|---|
 | **Animate** | a parameter; keys (seconds, value); an ease; once, loop or pingpong | The parameter's value at each moment, and the primitive at that value | a document's `motion` ([NODES.md](NODES.md#motion)): the document holds the clock, the primitive's own tracks play only when it is opened on its own |
 
-Animating a value that only places (a lid's angle where the lid is a part placed by a composite)
+Animating a value that only places (a lid's angle where the lid is a part placed by an assembly)
 builds nothing. Animating a value inside a primitive rebuilds it at each new value; recent builds
 are kept, so a loop builds each frame once.
 
 ## Not in a file
 
-These work where a primitive is placed (by a composite or a document), but not inside a `.prim`
+These work where a primitive is placed (by an assembly or a document), but not inside a `.prim`
 file. They are left unimplemented there for now; whether a file should support each is not decided.
 
 | Operation | Where it works today | Note |

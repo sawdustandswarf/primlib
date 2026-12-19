@@ -89,11 +89,18 @@ the z axis for a revolved part.
 
 ## The library
 
-- **primitive:** a part built from operations (`ops`): a box, a rail, a hinge.
-- **recipe:** parts whose set is worked out from its values (`row` by a key,
-  `series`, `choose`): an edge run, the case's bottom with its rail.
-- **assembly:** a fixed set of parts placed rigidly (`instance`, `group`, `move`,
-  `joint`, a part's `mirror`): the hinged lid, the hybrid case.
+- **primitive:** a 3D object built in one go from operations, defined by its
+  parameters: a box, a rail, a hinge ([PRIMITIVES.md](PRIMITIVES.md)). The
+  operations are in [OPERATIONS.md](OPERATIONS.md).
+- **assembly:** a 3D object made of parts (primitives and assemblies) placed, not
+  merged, defined by its parameters: the hinged lid, the hybrid case, an edge run
+  ([ASSEMBLIES.md](ASSEMBLIES.md)). Its parts may vary with its values (a row by a
+  key, a repeat, on / off).
+- **group:** an arrangement of parts inside an assembly, placed together, with no
+  parameters of its own.
+- **document:** an assembly opened and edited in primcad (`.pcad`).
+- **recipe:** an earlier name for an assembly whose parts vary with its values. Not
+  used for new work.
 - **first order parameter:** one a user tailors a part with (`first_order`): its
   sizes, keys, on / off choices.
 - **FreeCAD wrapper:** the FreeCAD addon that imports `.prim` files by calling the
