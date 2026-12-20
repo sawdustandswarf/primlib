@@ -41,7 +41,7 @@ A node is JSON in UTF-8:
 |---|---|
 | `format`, `version` | `"primlib.node"`, `"0.3"`. |
 | `key`, `title` | Its name in the library (`hinge`), if it has one, and what to call it. |
-| `params` | `{name, default, note, group, first_order}`: as in version 1 ([FORMAT.md](FORMAT.md#the-document)). `group` is the heading it sits under; `first_order` marks one a user tailors the part with. |
+| `params` | `{name, title, default, note, group, first_order}`: as in version 1 ([FORMAT.md](FORMAT.md#the-document)). `title` is what it is called on screen ("Lid opening angle"), if not its name; `group` is the heading it sits under; `first_order` marks one a user tailors the part with. |
 | `fixed`, `derived`, `checks` | As in version 1: names worked out from the params, and expressions that must be over 0, with what to change. |
 | `values` | Its own values, in place of the params' defaults. |
 | `ops`, `result`, `colours` | **A shape**: the operations of version 1 ([FORMAT.md](FORMAT.md#operations)), the one that is the part, and named pieces' colours. |
@@ -63,7 +63,7 @@ A part is a node used at values, placed by any number of children:
 |---|---|
 | `name` | Unique in the composite. |
 | `node` | A library key (`"hinge"`), a file (`"parts/lid.prim"`, relative to this file: any `.prim`, `.pcad` or `.node`, of any version), or a node written out in place. |
-| `values` | Its params' values: expressions over the composite's names (a param not given keeps its default). |
+| `values` | Its params' values: expressions over the composite's names (a param not given keeps its default). A value may also read the part's own params, given or at their defaults, where the composite has no such name (`"latch_spacing": "length / 4"`: the part's `length`); the composite's names come first, and values that read each other are refused. |
 | `mirror` | `"x"`, `"y"` or `"z"`: mirrored across the plane through its origin normal to that axis. |
 | `colour` | `[r, g, b]`, 0 to 1: every shape in it, unless one has its own. |
 | `pieces` | Of a compound, the names of the pieces it takes (a hinge's `side_a`); all if none. |
@@ -84,6 +84,7 @@ A child places a part, or a group of children, or a row:
 | `repeat` | `{"count": …, "index": "i"}`: placed `count` times (truncated), `i` bound to 0, 1, … in everything in it, its place and its parts' values included. |
 | `when` | Placed only while this is over 0. |
 | `hidden` | Laid out and checked, but neither drawn nor exported. |
+| `opacity` | How solid it is drawn, 0 (not seen) to 1 (solid, when none), a formula like any other; multiplied down to what it holds (0.5 holding 0.5 shows 0.25). For viewing only: exports and prints ignore it. |
 
 **A row** places a piece for each letter of a text key, end to end along an axis of the parent's
 frame, from where the child's own place puts the first: `{"key": "use", "along": "z" (or "-z", …),

@@ -72,7 +72,7 @@ The same properties place a primitive.
 | **Scale** | A factor along each of its own axes. Stretches the geometry and ignores the parameters: [Scale](#scale). | done (`scale`) |
 | **Mirror** | Reflected across the plane through its origin normal to an axis: a left-hand copy of a right-hand assembly. | done (a part's `mirror`) |
 | **Colour override** | Every piece in it drawn in one colour, over the pieces' own. | done (a part's `colour`) |
-| **Opacity** | 0 (invisible) to 1 (solid, the default): see-through, to look inside a closed box. For viewing only: it doesn't change what is exported or printed. | not yet |
+| **Opacity** | 0 (invisible) to 1 (solid, the default): see-through, to look inside a closed box. For viewing only: it doesn't change what is exported or printed. | done (`opacity`) |
 | **Visible / hidden** | Hidden: laid out and checked, but neither drawn nor exported. | done (`hidden`) |
 | **On / off** | Present only while an expression is over 0: a rail switched off places nothing. | done (`when`) |
 | **Repeat** | Placed a number of times, with an index (`i`) that its position, values and the rest can use. | done (`repeat`) |
@@ -133,9 +133,10 @@ Use an inline assembly for an arrangement that belongs to one document and is st
 parameters; file it when a second document wants it. An inline assembly is read at the version of
 the file that holds it ([NODES.md](NODES.md#versions)).
 
-**Not yet:** a part's values belong to the part, so a second copy at other values is a second part,
-and today that part must hold its own copy of the inline assembly. An inline assembly is to be
-written once in a file and used by any number of its parts.
+An inline assembly is used once. To use it again, at other values or in another document, file it
+(primcad's **File it**, `M`); primcad's **Embed it** (`L`) turns a filed assembly back into an
+inline copy. In primcad every arrangement is an inline assembly: what was a group is written as
+one, with the document's names it reads passed to it.
 
 ## Groups
 

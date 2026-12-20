@@ -80,6 +80,9 @@ pub(crate) fn child(c: &Child) -> Json {
     if c.hidden {
         o.push(("hidden".into(), Json::Bool(true)));
     }
+    if let Some(op) = &c.opacity {
+        o.push(("opacity".into(), f(op)));
+    }
     Json::Object(o)
 }
 
@@ -126,7 +129,11 @@ impl Node {
                 .params
                 .iter()
                 .map(|p| {
-                    let mut q = vec![("name".to_string(), s(&p.name)), ("default".into(), s(&p.default))];
+                    let mut q = vec![("name".to_string(), s(&p.name))];
+                    if let Some(t) = &p.title {
+                        q.push(("title".into(), s(t)));
+                    }
+                    q.push(("default".into(), s(&p.default)));
                     if !p.note.is_empty() {
                         q.push(("note".into(), s(&p.note)));
                     }

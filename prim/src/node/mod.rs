@@ -221,12 +221,24 @@ pub struct Child {
     pub when: Option<Formula>,
     /// Laid out and checked, but not drawn or exported.
     pub hidden: bool,
+    /// How solid it is drawn, 0 (not seen) to 1 (solid, when none): for
+    /// viewing only, multiplied down to what it holds; exports and prints
+    /// ignore it.
+    pub opacity: Option<Formula>,
 }
 
 impl Child {
     /// A child of `what` at the origin.
     pub fn new(name: &str, what: What) -> Child {
-        Child { name: name.to_string(), what, place: Place::default(), repeat: None, when: None, hidden: false }
+        Child {
+            name: name.to_string(),
+            what,
+            place: Place::default(),
+            repeat: None,
+            when: None,
+            hidden: false,
+            opacity: None,
+        }
     }
 }
 
@@ -333,6 +345,7 @@ fn head(doc: &Json, shape: bool) -> Result<Prim, Error> {
                 note: opt_text(p, "note"),
                 group: p.get("group").and_then(Json::as_str).map(String::from),
                 first_order: p.get("first_order") == Some(&Json::Bool(true)),
+                title: p.get("title").and_then(Json::as_str).map(String::from),
                 name,
             })
         })
@@ -497,7 +510,11 @@ fn child(c: &Json, parts: &[Part]) -> Result<Child, Error> {
         None | Some(Json::Null) => None,
         w => Some(formula(w, "when")?),
     };
-    Ok(Child { name, what: kind, place, repeat, when, hidden: c.get("hidden") == Some(&Json::Bool(true)) })
+    let opacity = match c.get("opacity") {
+        None | Some(Json::Null) => None,
+        o => Some(formula(o, "opacity")?),
+    };
+    Ok(Child { name, what: kind, place, repeat, when, hidden: c.get("hidden") == Some(&Json::Bool(true)), opacity })
 }
 
 impl Node {
@@ -632,6 +649,9 @@ impl Node {
                 }
                 if let Some(w) = &c.when {
                     add(w);
+                }
+                if let Some(o) = &c.opacity {
+                    add(o);
                 }
                 match &c.what {
                     What::Group(cs) => walk(cs, add),

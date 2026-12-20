@@ -181,6 +181,78 @@ fn the_same_object_however_its_values_are_written_is_built_once() {
 }
 
 #[test]
+fn opacity_multiplies_down_and_reads_back() {
+    let c = r#"{"format": "primlib.node", "version": "0.3", "params": [{"name": "see", "default": "0.5"}],
+        "parts": [{"name": "b", "node": "box"},
+                  {"name": "inner", "node": {"parts": [{"name": "b", "node": "box"}],
+                                             "children": [{"name": "b", "part": "b", "opacity": "0.5"}]}}],
+        "children": [{"name": "solid", "part": "b"}, {"name": "half", "part": "b", "opacity": "see"},
+                     {"name": "both", "part": "inner", "opacity": "see"}, {"name": "over", "part": "b", "opacity": "2"}]}"#;
+    let node = library::parse(c, Path::new(".")).unwrap();
+    let o: Vec<f64> = node.expand(&[]).unwrap().instances.iter().map(|i| i.opacity).collect();
+    assert_eq!(o, [1.0, 0.5, 0.25, 1.0], "1 when none; multiplied down; at most 1");
+    let again = library::parse(&node.to_text(), Path::new(".")).unwrap();
+    assert_eq!(again, node, "written and read back");
+    assert!(node.to_text().contains("\"opacity\": \"see\""));
+}
+
+#[test]
+fn a_param_has_a_title_on_screen() {
+    let c = r#"{"format": "primlib.node", "version": "0.3",
+        "params": [{"name": "lid", "title": "Lid opening angle", "default": "0"}, {"name": "n", "default": "1"}]}"#;
+    let node = library::parse(c, Path::new(".")).unwrap();
+    let labels: Vec<&str> = node.head.params.iter().map(|p| p.label()).collect();
+    assert_eq!(labels, ["Lid opening angle", "n"]);
+    assert_eq!(library::parse(&node.to_text(), Path::new(".")).unwrap(), node);
+    let case = library::get("hybrid_case").unwrap();
+    let open = case.head.params.iter().find(|p| p.name == "open_angle").unwrap();
+    assert_eq!(open.label(), "Lid opening angle", "the library's titles");
+    assert!(
+        !crate::dumps(
+            &crate::composite::record_composite(match crate::composite::document("hybrid_case") {
+                Some(crate::composite::Document::Composite(c)) => c,
+                _ => unreachable!(),
+            })
+            .unwrap()
+        )
+        .unwrap()
+        .contains("Lid opening"),
+        "not in the files the Python reads"
+    );
+}
+
+#[test]
+fn a_parts_value_may_read_its_own_params() {
+    let lay = |values: &str, params: &str| {
+        let c = format!(
+            r#"{{"format": "primlib.node", "version": "0.3", "params": [{params}],
+                "parts": [{{"name": "b", "node": "box", "values": {{{values}}}}}],
+                "children": [{{"name": "b", "part": "b"}}]}}"#
+        );
+        library::parse(&c, Path::new(".")).and_then(|n| n.expand(&[])).map(|e| {
+            let v = &e.instances[0].values;
+            let get = |k: &str| v.iter().find(|(n, _)| n == k).unwrap().1.clone();
+            (get("length"), get("width"))
+        })
+    };
+    let box_length = library::get("box").unwrap().head.params[0].default.clone();
+    // Its own length, given (from the holder's names) or its default.
+    assert_eq!(lay(r#""length": "l", "width": "length / 2""#, r#"{"name": "l", "default": "50"}"#).unwrap().1, "25.0");
+    assert_eq!(
+        lay(r#""width": "length / 2""#, "").unwrap().1,
+        format!("{:?}", box_length.parse::<f64>().unwrap() / 2.0)
+    );
+    // Given in either order.
+    assert_eq!(lay(r#""width": "length / 2", "length": "l""#, r#"{"name": "l", "default": "50"}"#).unwrap().1, "25.0");
+    // The holder's name first.
+    assert_eq!(lay(r#""width": "length""#, r#"{"name": "length", "default": "7"}"#).unwrap().1, "7.0");
+    let e = lay(r#""length": "width", "width": "length""#, "").unwrap_err().0;
+    assert!(e.contains("read each other"), "{e}");
+    let e = lay(r#""width": "nope""#, r#"{"name": "box_length", "default": "330"}"#).unwrap_err().0;
+    assert!(e.contains("unknown name nope") && e.contains("the names here: box_length"), "{e}");
+}
+
+#[test]
 fn a_place_scales_turns_about_its_pivot_then_moves() {
     let c = r#"{"format": "primlib.node", "version": "0.3", "params": [{"name": "a", "default": "90"}],
         "parts": [{"name": "b", "node": "box"}],

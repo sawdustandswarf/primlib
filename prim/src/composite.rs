@@ -169,6 +169,11 @@ pub trait Composite: Sync {
         Kind::Recipe
     }
     fn params(&self) -> Vec<Param>;
+    /// Titles for its params on screen (param, title). Given to its node
+    /// only, not to the files the Python reads.
+    fn titles(&self) -> &'static [(&'static str, &'static str)] {
+        &[]
+    }
     fn fixed(&self) -> Vec<Named> {
         vec![]
     }

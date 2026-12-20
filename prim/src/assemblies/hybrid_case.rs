@@ -191,6 +191,25 @@ impl Composite for HybridCase {
     fn kind(&self) -> Kind {
         Kind::Assembly
     }
+    fn titles(&self) -> &'static [(&'static str, &'static str)] {
+        &[
+            ("length", "Inside length"),
+            ("width", "Inside width"),
+            ("height", "Inside height"),
+            ("split_height", "Lid split height"),
+            ("open_angle", "Lid opening angle"),
+            ("panel_t", "Panel thickness"),
+            ("key_x", "Edge pieces along the length"),
+            ("key_y", "Edge pieces along the width"),
+            ("key_z_lower", "Edge pieces, base corners"),
+            ("key_z_upper", "Edge pieces, lid corners"),
+            ("rail_on", "Rail fitted"),
+            ("key_rail", "Rail pieces"),
+            ("key_hinge", "Hinge pieces"),
+            ("latch_spacing", "Latch spacing"),
+        ]
+    }
+
     fn params(&self) -> Vec<Param> {
         let params = with_groups(
             vec![

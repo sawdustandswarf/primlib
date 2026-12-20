@@ -61,7 +61,7 @@ impl std::fmt::Debug for dyn Primitive {
 
 /// A parameter with no group.
 pub fn param(name: &str, default: &str, note: &str) -> Param {
-    Param { name: name.into(), default: default.into(), note: note.into(), group: None, first_order: false }
+    Param { name: name.into(), default: default.into(), note: note.into(), ..Param::default() }
 }
 
 /// A fixed or derived value.

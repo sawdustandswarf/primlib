@@ -129,6 +129,9 @@ pub struct Instance {
     pub colour: Option<[f64; 3]>,
     pub print: bool,
     pub hidden: bool,
+    /// How solid it is drawn, 0 to 1: the opacities of what placed it,
+    /// multiplied. For viewing only.
+    pub opacity: f64,
     /// Its part's own mirror (across the plane through the part's origin
     /// normal to this axis), already in `place`: how it prints.
     pub mirror: Option<usize>,
@@ -153,6 +156,7 @@ struct Path<'a> {
     colour: Option<[f64; 3]>,
     print: bool,
     hidden: bool,
+    opacity: f64,
 }
 
 struct Out {
@@ -174,7 +178,7 @@ impl Node {
     /// the checks that fail. A shape is one instance of itself.
     pub fn expand(&self, values: &[(String, String)]) -> Result<Expanded, Error> {
         let mut out = Out { instances: vec![], failed: vec![], seen: HashSet::new() };
-        let root = Path { name: "", part: "", checks: "", colour: None, print: false, hidden: false };
+        let root = Path { name: "", part: "", checks: "", colour: None, print: false, hidden: false, opacity: 1.0 };
         match &self.body {
             Body::Shape => {
                 let node = Arc::new(self.clone());
@@ -225,6 +229,7 @@ fn shape(
         colour: at.colour,
         print: at.print,
         hidden: at.hidden,
+        opacity: at.opacity,
         mirror,
         place,
     });
@@ -250,7 +255,7 @@ fn join(prefix: &str, name: &str) -> String {
 
 /// A child of `c`, at its parent's `env` and place.
 fn child(c: &Composite, ch: &Child, env: &Env, parent: &Affine, at: Path, out: &mut Out) -> Result<(), Error> {
-    let err = |e: Error| Error(format!("{}: {}", join(at.name, &ch.name), e.0));
+    let err = |e: Error| Error(format!("{}: {}", join(at.name, &ch.name), explained(e, env).0));
     match &ch.repeat {
         None => one(c, ch, env, parent, at, out).map_err(err),
         Some(r) => {
@@ -273,7 +278,11 @@ fn one(c: &Composite, ch: &Child, env: &Env, parent: &Affine, at: Path, out: &mu
     }
     let local = ch.place.affine(env)?;
     let here = parent.then(&local);
-    let at = Path { hidden: at.hidden || ch.hidden, ..at };
+    let opacity = match &ch.opacity {
+        Some(o) => at.opacity * o.num(env)?.clamp(0.0, 1.0),
+        None => at.opacity,
+    };
+    let at = Path { hidden: at.hidden || ch.hidden, opacity, ..at };
     match &ch.what {
         What::Part(p) => use_part(c.part(p).expect("parts checked on read"), env, here, &ch.name, at, out),
         What::Group(cs) => cs.iter().try_for_each(|g| child(c, g, env, &here, at, out)),
@@ -303,14 +312,69 @@ fn one(c: &Composite, ch: &Child, env: &Env, parent: &Affine, at: Path, out: &mu
     }
 }
 
+/// `e`, and if it is about a name not known, the names that are.
+pub(crate) fn explained(e: Error, env: &Env) -> Error {
+    if !e.0.contains("unknown name") {
+        return e;
+    }
+    let mut names: Vec<&str> = env.iter().map(|(n, _)| n).filter(|n| !n.contains('.')).collect();
+    names.sort_unstable();
+    let more = names.len().saturating_sub(16);
+    names.truncate(16);
+    let tail = if more > 0 { format!(" and {more} more") } else { String::new() };
+    Error(format!("{} (the names here: {}{tail})", e.0, names.join(", ")))
+}
+
+/// A part's values worked out at its holder's `env`. A value may also read
+/// the part's own params (`latch_spacing = length / 4`: the part's
+/// `length`, given or its default) where the holder has no such name: the
+/// holder's names come first.
+fn part_values(part: &Part, env: &Env) -> Result<Vec<(String, String)>, Error> {
+    let say = |k: &str, e: Error, env: &Env| Error(format!("part {}: {k}: {}", part.name, explained(e, env).0));
+    let mut done: Vec<(String, String)> = Vec::with_capacity(part.values.len());
+    let mut todo: Vec<&(String, super::Formula)> = vec![];
+    for v in &part.values {
+        match v.1.eval(env) {
+            Ok(x) => done.push((v.0.clone(), value_text(&x))),
+            Err(_) => todo.push(v),
+        }
+    }
+    let own = |n: &str| part.node.head.params.iter().any(|p| p.name == n) && env.get(n).is_none();
+    while !todo.is_empty() {
+        // The part's own names at the values worked out so far, under the holder's.
+        let mut both = part.node.names(&done).unwrap_or_default();
+        for (n, v) in env.iter() {
+            both.set_value(n, v.clone());
+        }
+        let before = todo.len();
+        let mut left = vec![];
+        for v in todo {
+            let mut reads = vec![];
+            v.1.names(&mut reads);
+            // Only once every own value it reads is worked out.
+            let waits = reads
+                .iter()
+                .any(|n| own(n) && part.values.iter().any(|(k, _)| k == n) && !done.iter().any(|(k, _)| k == n));
+            match (waits, v.1.eval(&both)) {
+                (false, Ok(x)) => done.push((v.0.clone(), value_text(&x))),
+                _ => left.push(v),
+            }
+        }
+        todo = left;
+        if todo.len() == before {
+            let (k, f) = todo[0];
+            return Err(match f.eval(&both) {
+                Err(e) => say(k, e, &both),
+                Ok(_) => Error(format!("part {}: {k} and the values it reads read each other", part.name)),
+            });
+        }
+    }
+    // In the part's own order, as given.
+    Ok(part.values.iter().filter_map(|(k, _)| done.iter().find(|(d, _)| d == k).cloned()).collect())
+}
+
 fn use_part(part: &Part, env: &Env, place: Affine, name: &str, at: Path, out: &mut Out) -> Result<(), Error> {
-    let values = part
-        .values
-        .iter()
-        .map(|(k, f)| {
-            Ok((k.clone(), value_text(&f.eval(env).map_err(|e| Error(format!("part {}: {k}: {}", part.name, e.0)))?)))
-        })
-        .collect::<Result<Vec<_>, Error>>()?;
+    let values = part_values(part, env)?;
     let place = match part.mirror {
         Some(m) => place.then(&Affine::mirror(m)),
         None => place,
@@ -325,6 +389,7 @@ fn use_part(part: &Part, env: &Env, place: Affine, name: &str, at: Path, out: &m
         colour: part.colour.or(at.colour),
         print: at.print || part.print,
         hidden: at.hidden,
+        opacity: at.opacity,
     };
     match &part.node.body {
         Body::Shape => {

@@ -50,13 +50,22 @@ pub fn get(key: &str) -> Result<Arc<Node>, Error> {
     if let Some(n) = library().lock().unwrap_or_else(|e| e.into_inner()).get(key) {
         return Ok(n.clone());
     }
-    let doc = match composite::document(key) {
-        Some(Document::Primitive(p)) => crate::record::record(p)?,
-        Some(Document::Composite(c)) => composite::record_composite(c)?,
+    let (doc, titles) = match composite::document(key) {
+        Some(Document::Primitive(p)) => (crate::record::record(p)?, &[][..]),
+        Some(Document::Composite(c)) => (composite::record_composite(c)?, c.titles()),
         None => return Err(Error(format!("the library has no {key:?}"))),
     };
     let (doc, _) = upgrade::upgrade(&doc)?;
-    let node = Arc::new(Node::from_json(&doc, &Library).map_err(|e| Error(format!("{key}: {e}")))?);
+    let mut node = Node::from_json(&doc, &Library).map_err(|e| Error(format!("{key}: {e}")))?;
+    for p in &mut node.head.params {
+        if let Some((_, t)) = titles.iter().find(|(n, _)| *n == p.name) {
+            p.title = Some(t.to_string());
+        }
+    }
+    if !titles.is_empty() {
+        node.id = node.content_id();
+    }
+    let node = Arc::new(node);
     library().lock().unwrap_or_else(|e| e.into_inner()).insert(key.to_string(), node.clone());
     Ok(node)
 }

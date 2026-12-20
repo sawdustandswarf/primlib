@@ -59,7 +59,7 @@ pub const VERSION: u32 = 2;
 
 /// A parameter: its default is an expression (a formula when it starts
 /// with `=`, over the parameters before it), or a text starting with `'`.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct Param {
     pub name: String,
     pub default: String,
@@ -68,6 +68,15 @@ pub struct Param {
     pub group: Option<String>,
     /// One a user tailors the part with (FORMAT.md, `first_order`).
     pub first_order: bool,
+    /// What it is called on screen ("Lid opening angle"), if not its name.
+    pub title: Option<String>,
+}
+
+impl Param {
+    /// What it is called on screen: its title, or its name.
+    pub fn label(&self) -> &str {
+        self.title.as_deref().unwrap_or(&self.name)
+    }
 }
 
 /// A fixed or derived value.
@@ -279,6 +288,7 @@ impl Prim {
                     note: opt_text(p, "note"),
                     group: p.get("group").and_then(Json::as_str).map(String::from),
                     first_order: p.get("first_order") == Some(&Json::Bool(true)),
+                    title: p.get("title").and_then(Json::as_str).map(String::from),
                     name,
                 })
             })
