@@ -146,8 +146,9 @@ coordinate system. Groups nest.
 
 - A group doesn't add to the names of what is in it: a part `pin` in group `Lid` is `pin`.
 - A group is not a part: it can't be used anywhere else. To use an arrangement elsewhere, make it an
-  assembly: primcad's **make part** (`M`) writes a group to a file as an assembly, taking the
-  holder's parameters it reads as its own.
+  assembly: primcad's **File it** (`M`) writes a group to a `.pcad` as an assembly, taking the
+  holder's parameters it reads as its own. (primcad itself saves each group as an inline assembly,
+  the names it reads passed by name; older documents' groups are read as above.)
 
 ## Structure that depends on values
 

@@ -169,13 +169,13 @@ The extension then says what a file is: a `.prim` is built in one go; a `.pcad` 
 |---|---|
 | The `.prim` files in `~/Projects` | 57 of 58. The exception is `PopsBikeBox/primcad/parts/bikebox_1.prim`, which uses `hybrid_case`, an assembly |
 | `primlib export KEY` | For a primitive, yes. For an assembly (`hybrid_case`), it writes a `.prim` too |
-| primcad's make part (`M`) | No: it writes the group, an assembly, as a `.prim` |
+| primcad's File it (`M`) | Yes, from primcad 0.31: it writes the group, an assembly, as a `.pcad` |
 | primlib and primcad reading | Either extension holds either kind today; the contents decide |
 
 **To make the rule hold:**
 
 1. `primlib export` writes an assembly as `.pcad`, and refuses `-o x.prim` for one, naming the rule.
-2. primcad's make part writes `.pcad`.
+2. ~~primcad's make part writes `.pcad`.~~ Done in primcad 0.31 (File it, `M`).
 3. Readers refuse an assembly in a `.prim`, saying to rename it `.pcad`; `primlib upgrade` renames
    such files (keeping the old as `NAME.vVERSION`) and the documents that name them.
 4. `bikebox.py` writes `bikebox_N.pcad`.
